@@ -1,13 +1,28 @@
-"use client";
+import { ExternalLink, Github, Linkedin, Mail, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
-import { useState } from "react";
-
-export default function Header() {
+export default function Header({ isScrolled }: { isScrolled: boolean }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isMobileMenuOpen]);
 
   const menuItems = [
     { href: "#home", label: "Home" },
@@ -15,99 +30,173 @@ export default function Header() {
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
     { href: "#studies", label: "Studies" },
-    { href: "#cv", label: "CV" },
-    { href: "#contact", label: "Contact" },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white transition-shadow duration-300 backdrop-blur-sm border-b border-slate-200">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo + Nombre */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center shadow-md">
-              <span className="text-white font-bold text-lg">DF</span>
+    <>
+      {/* Header */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          !isScrolled
+            ? "bg-transparent"
+            : "bg-white/50 backdrop-blur-md shadow-lg border-b border-slate-200/50"
+        }`}
+      >
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            {/* Logo + Nombre */}
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                <span className="text-white font-bold text-lg">DF</span>
+              </div>
+              <div>
+                <h1
+                  className={`font-bold leading-tight ${
+                    isMobileMenuOpen ? "text-white" : "text-slate-900"
+                  }`}
+                >
+                  David Freixes
+                </h1>
+                <p className={`text-sm font-medium text-slate-500`}>
+                  Software Developer
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="font-semibold text-slate-900 leading-tight">
-                David Freixes
-              </h1>
-              <p className="text-sm text-slate-500">Software Developer</p>
-            </div>
-          </div>
 
-          {/* Menú Desktop */}
-          <div className="hidden md:flex items-center space-x-12">
-            {menuItems.map((item) => (
+            {/* Menú Desktop */}
+            <div className="hidden md:flex items-center space-x-8">
+              {menuItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`relative flex items-center space-x-2 font-medium transition-all duration-300 group ${
+                    !isScrolled
+                      ? "text-slate-900 hover:text-blue-800"
+                      : "text-slate-700 hover:text-blue-600"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute left-0 bottom-[-4px] w-0 h-[2px] bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-300 group-hover:w-full ${
+                      !isScrolled
+                        ? "from-blue-200 to-purple-200"
+                        : "from-blue-600 to-purple-600"
+                    }`}
+                  ></span>
+                </a>
+              ))}
+            </div>
+
+            {/* Desktop Contact Button */}
+            <div className="hidden md:block">
               <a
-                key={item.href}
-                href={item.href}
-                className="relative text-slate-700 font-medium hover:text-blue-600 transition-colors duration-200
-                  after:absolute after:left-0 after:bottom-[-4px] after:w-0 after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
+                href="#contact"
+                className="inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
               >
-                {item.label}
+                <Mail className="w-4 h-4 mr-2" />
+                Contact Me
               </a>
-            ))}
-          </div>
+            </div>
 
-          {/* Botón Menú Móvil */}
-          <div className="md:hidden">
-            <button
-              onClick={toggleMobileMenu}
-              className="text-slate-700 hover:text-blue-600 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors duration-200"
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMobileMenuOpen}
-            >
-              <svg
-                className={`w-6 h-6 transition-transform duration-200 ${
-                  isMobileMenuOpen ? "rotate-90" : ""
+            {/* Botón Menú Móvil */}
+            <div className="md:hidden">
+              <button
+                onClick={toggleMobileMenu}
+                className={`p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors duration-200 ${
+                  !isScrolled
+                    ? "text-slate-900 hover:text-blue-200"
+                    : "text-slate-700 hover:text-blue-600"
                 }`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
               >
                 {isMobileMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
+                  <X className="w-6 h-6" />
                 ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
+                  <Menu className="w-6 h-6" />
                 )}
-              </svg>
-            </button>
+              </button>
+            </div>
           </div>
-        </div>
+        </nav>
+      </header>
 
-        {/* Menú Móvil */}
-        <div
-          className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${
-            isMobileMenuOpen
-              ? "max-h-96 opacity-100 pb-4"
-              : "max-h-0 opacity-0 pb-0"
-          }`}
-        >
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-slate-100">
-            {menuItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md transition-colors duration-200"
-              >
-                {item.label}
-              </a>
-            ))}
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-40">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-slate-900/95 backdrop-blur-md"
+            onClick={closeMobileMenu}
+          ></div>
+
+          {/* Menu Content */}
+          <div className="relative z-50 flex flex-col h-full">
+            {/* Spacer for header */}
+            <div className="h-16"></div>
+
+            {/* Menu Items */}
+            <div className="flex-1 flex flex-col justify-center px-6">
+              <div className="space-y-8 text-center">
+                {menuItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="flex items-center justify-center space-x-3 text-2xl font-semibold text-white hover:text-blue-300 transition-all duration-300 transform hover:scale-105"
+                    onClick={closeMobileMenu}
+                  >
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+
+                {/* Mobile Contact Button */}
+                <div className="pt-8">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-full text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                    onClick={closeMobileMenu}
+                  >
+                    <Mail className="w-5 h-5 mr-2" />
+                    Get In Touch
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Contact Info */}
+            <div className="px-6 pb-8">
+              <div className="border-t border-white/20 pt-6">
+                <div className="text-center space-y-3">
+                  <p className="text-white/80 text-sm">Ready to collaborate?</p>
+                  <div className="flex justify-center space-x-4">
+                    <a
+                      href="#"
+                      className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-all duration-300"
+                      aria-label="LinkedIn"
+                    >
+                      <Linkedin className="w-5 h-5" />
+                    </a>
+                    <a
+                      href="#"
+                      className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-slate-700 transition-all duration-300"
+                      aria-label="GitHub"
+                    >
+                      <Github className="w-5 h-5" />
+                    </a>
+                    <a
+                      href="#"
+                      className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-green-600 transition-all duration-300"
+                      aria-label="Portfolio"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </nav>
-    </header>
+      )}
+    </>
   );
 }
