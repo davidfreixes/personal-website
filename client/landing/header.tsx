@@ -1,3 +1,4 @@
+import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { ExternalLink, Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -25,11 +26,11 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
   }, [isMobileMenuOpen]);
 
   const menuItems = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-    { href: "#studies", label: "Studies" },
+    { href: NAVIGATION_LINKS.HOME, label: "Home" },
+    { href: NAVIGATION_LINKS.ABOUT, label: "About" },
+    { href: NAVIGATION_LINKS.EXPERIENCE, label: "Experience" },
+    { href: NAVIGATION_LINKS.PROJECTS, label: "Projects" },
+    { href: NAVIGATION_LINKS.STUDIES, label: "Studies" },
   ];
 
   return (
@@ -90,7 +91,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             {/* Desktop Contact Button */}
             <div className="hidden md:block">
               <a
-                href="#contact"
+                href={NAVIGATION_LINKS.CONTACT}
                 className="inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
               >
                 <Mail className="w-4 h-4 mr-2" />

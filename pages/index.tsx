@@ -1,5 +1,6 @@
 "use client";
 
+import Hero from "@/client/home/hero";
 import Header from "@/client/landing/header";
 import {
   Briefcase,
@@ -50,6 +51,7 @@ export default function Home() {
   return (
     <>
       <Header isScrolled={isScrolled} />
+      <Hero />
 
       {/* Hero Section */}
       <section
