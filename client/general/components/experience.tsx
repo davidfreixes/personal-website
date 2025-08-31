@@ -32,20 +32,7 @@ const experiences = [
     ],
     current: true,
   },
-  {
-    company: "Fundación Esplai - Ciudadanía Comprometida",
-    position: "Java Web Fullstack Developer (376h)",
-    period: "mayo 2024 - agosto 2024",
-    location: "Barcelona, Cataluña, España",
-    description: [
-      "Desarrollo de proyectos en equipo con Java utilizando GitHub",
-      "Desarrollo de APIs REST con Java y Spring Boot",
-      "Creación de interfaces de usuario con React",
-      "Gestión de bases de datos con MySQL",
-      "Aplicación de los principios del desarrollo orientado a objetos con Java (POO)",
-    ],
-    current: false,
-  },
+
   {
     company: "CET10 / Fundació CET10",
     position: "Coordinador de campus",

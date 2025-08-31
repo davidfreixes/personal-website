@@ -2,10 +2,10 @@
 
 import { motion } from "framer-motion";
 import {
-  GraduationCap,
-  Calendar,
   BookOpen,
+  Calendar,
   Briefcase as Certificate,
+  GraduationCap,
 } from "lucide-react";
 
 const education = [
@@ -28,12 +28,27 @@ const education = [
       "Master's degree focused on secondary education teaching methodologies and pedagogical approaches.",
   },
   {
+    institution: "Fundación Esplai - Ciudadanía Comprometida",
+    degree: "Java Web Fullstack Developer (376h)",
+    period: "mayo 2024 - agosto 2024",
+    status: "Completed",
+    type: "Bootcamp certificate",
+    description: [
+      "Desarrollo de proyectos en equipo con Java utilizando GitHub",
+      "Desarrollo de APIs REST con Java y Spring Boot",
+      "Creación de interfaces de usuario con React",
+      "Gestión de bases de datos con MySQL",
+      "Aplicación de los principios del desarrollo orientado a objetos con Java (POO)",
+    ],
+    current: false,
+  },
+  {
     institution: "EAE Business School",
     degree:
       "Programa en Transformación Digital enfocado a Empresas PYMEs (150h)",
     period: "septiembre 2023 - enero 2024",
     status: "Completed",
-    type: "program",
+    type: "intensive program",
     description:
       "Specialized program in digital transformation for small and medium enterprises, covering business strategy and technology implementation.",
   },

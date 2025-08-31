@@ -1,10 +1,27 @@
 import Contact from "@/client/general/components/contact";
 import Header from "@/client/landing/header";
+import { useEffect, useState } from "react";
 
 export default function Contacto() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 20;
+      setIsScrolled(scrolled);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <>
-      <Header isScrolled={false} />
+      <Header isScrolled={isScrolled} />
       <Contact />
     </>
   );

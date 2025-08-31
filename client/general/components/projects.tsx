@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code, ExternalLink, Github, Plus, Rocket, Star } from "lucide-react";
+import { Code, ExternalLink, Github, Rocket } from "lucide-react";
 import { useState } from "react";
 
 const projects = [
@@ -12,10 +12,8 @@ const projects = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     status: "Live",
     category: "Web Development",
-    image: "/yacht-website-mockup.png",
-    github: "#",
-    live: "#",
-    featured: true,
+    image: "/img/myb.webp",
+    live: "https://menorcabrokers.com",
   },
   {
     title: "ENVIO x ENVIO Platform",
@@ -24,10 +22,8 @@ const projects = [
     technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
     status: "In Development",
     category: "Full Stack",
-    image: "/logistics-dashboard.png",
-    github: "#",
-    live: "#",
-    featured: true,
+    image: "/img/exe.webp",
+    live: "https://envioxenvio.es",
   },
   {
     title: "Java REST API Project",
@@ -36,10 +32,9 @@ const projects = [
     technologies: ["Java", "Spring Boot", "MySQL", "React", "REST API"],
     status: "Completed",
     category: "Backend",
-    image: "/java-spring-boot-api.png",
-    github: "#",
-    live: "#",
-    featured: false,
+    image: "/img/spent.webp",
+    github: "https://github.com/Jaranag/Spent-API",
+    live: "https://spent-alpha.vercel.app/",
   },
 ];
 
@@ -84,7 +79,7 @@ export default function Projects() {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 cursor-pointer ${
                   selectedCategory === category
                     ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -106,28 +101,14 @@ export default function Projects() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden hover:shadow-2xl transition-all duration-300"
             >
-              {project.featured && (
+              {/* {project.featured && (
                 <div className="absolute top-4 left-4 z-10">
                   <div className="flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-sm font-medium rounded-full">
                     <Star className="w-3 h-3" />
                     Featured
                   </div>
                 </div>
-              )}
-
-              <div className="absolute top-4 right-4 z-10">
-                <span
-                  className={`px-3 py-1 text-sm font-medium rounded-full ${
-                    project.status === "Live"
-                      ? "bg-green-100 text-green-800"
-                      : project.status === "In Development"
-                      ? "bg-blue-100 text-blue-800"
-                      : "bg-slate-100 text-slate-800"
-                  }`}
-                >
-                  {project.status}
-                </span>
-              </div>
+              )} */}
 
               <div className="aspect-video bg-gradient-to-br from-slate-100 to-slate-200 relative overflow-hidden">
                 <img
@@ -139,11 +120,24 @@ export default function Projects() {
               </div>
 
               <div className="p-6">
-                <div className="flex items-center gap-2 mb-3">
-                  <Code className="w-4 h-4 text-blue-600" />
-                  <span className="text-sm font-medium text-blue-600">
-                    {project.category}
-                  </span>
+                <div className="flex justify-between items-center gap-2 mb-3">
+                  <div className="flex justify-between items-center gap-2">
+                    <Code className="w-4 h-4 text-blue-600" />
+                    <span className="text-sm font-medium text-blue-600">
+                      {project.category}
+                    </span>
+                  </div>
+                  <div
+                    className={`px-3 py-1 text-sm font-medium rounded-full ${
+                      project.status === "Live"
+                        ? "bg-green-100 text-green-800"
+                        : project.status === "In Development"
+                        ? "bg-blue-100 text-blue-800"
+                        : "bg-slate-100 text-slate-800"
+                    }`}
+                  >
+                    {project.status}
+                  </div>
                 </div>
 
                 <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
@@ -166,13 +160,15 @@ export default function Projects() {
                 </div>
 
                 <div className="flex gap-3">
-                  <a
-                    href={project.github}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors duration-300"
-                  >
-                    <Github className="w-4 h-4" />
-                    Code
-                  </a>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors duration-300"
+                    >
+                      <Github className="w-4 h-4" />
+                      Code
+                    </a>
+                  )}
                   <a
                     href={project.live}
                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg transition-all duration-300"
@@ -184,27 +180,6 @@ export default function Projects() {
               </div>
             </motion.div>
           ))}
-
-          {/* Add New Project Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: filteredProjects.length * 0.1 }}
-            className="group relative bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl shadow-xl border-2 border-dashed border-slate-300 hover:border-blue-400 overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer"
-            onClick={() => setShowAddProject(true)}
-          >
-            <div className="aspect-video flex items-center justify-center">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                  <Plus className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-700 mb-2">
-                  Add New Project
-                </h3>
-                <p className="text-slate-500">Showcase your latest work</p>
-              </div>
-            </div>
-          </motion.div>
         </div>
 
         {/* Call to Action */}

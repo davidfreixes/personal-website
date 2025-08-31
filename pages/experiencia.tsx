@@ -1,10 +1,27 @@
 import Experience from "@/client/general/components/experience";
 import Header from "@/client/landing/header";
+import { useEffect, useState } from "react";
 
 export default function Experiencia() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 20;
+      setIsScrolled(scrolled);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <>
-      <Header isScrolled={false} />
+      <Header isScrolled={isScrolled} />
       <Experience />
     </>
   );
