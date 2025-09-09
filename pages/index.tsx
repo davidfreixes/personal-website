@@ -1,6 +1,11 @@
 "use client";
 
 import Hero from "@/client/home/hero";
+import MiniContact from "@/client/home/mini-contact";
+import MiniExperience from "@/client/home/mini-experience";
+import MiniProjects from "@/client/home/mini-projects";
+import MiniStudies from "@/client/home/mini-studies";
+import Skills from "@/client/home/skills";
 import Header from "@/client/landing/header";
 import { useEffect, useState } from "react";
 
@@ -21,25 +26,15 @@ export default function Home() {
     };
   }, []);
 
-  const skills = [
-    { name: "React", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "Next.js", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "TypeScript", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "Node.js", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "Python", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "Docker", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "AWS", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "MongoDB", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "PostgreSQL", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "Git", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "Figma", logo: "/placeholder.svg?height=40&width=40" },
-    { name: "Tailwind", logo: "/placeholder.svg?height=40&width=40" },
-  ];
-
   return (
     <>
       <Header isScrolled={isScrolled} />
       <Hero />
+      <Skills />
+      <MiniExperience />
+      <MiniProjects />
+      <MiniStudies />
+      <MiniContact />
 
       {/* Footer */}
       <footer className="py-12 border-t border-slate-200 bg-white/80 backdrop-blur-sm">

@@ -1,0 +1,77 @@
+"use client";
+
+import { NAVIGATION_LINKS } from "@/utils/navigation";
+import { motion } from "framer-motion";
+import { Briefcase, Building2, Calendar } from "lucide-react";
+
+export default function MiniExperience() {
+  const experiences = [
+    {
+      company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
+      position: "Junior Full Stack Developer",
+      period: "octubre 2024 - Present",
+      bullets: [
+        "React, Next.js, GraphQL, Cypher",
+        "UI components con Mantine, MUI y Tailwind",
+      ],
+    },
+    {
+      company: "Menorca Yacht Brokers",
+      position: "IT Developer & Co-Owner",
+      period: "noviembre 2024 - Present",
+      bullets: [
+        "Desarrollo y evolución de la web oficial",
+        "Gestión tecnológica y mejora continua",
+      ],
+    },
+  ];
+
+  return (
+    <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3 mb-8">
+          <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
+            <Briefcase className="w-6 h-6 text-white" />
+          </div>
+          <h2 className="text-3xl font-bold text-slate-900">Experiencia</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {experiences.map((exp, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className="bg-white rounded-2xl shadow-md border border-slate-100 p-6"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <Building2 className="w-4 h-4 text-blue-600" />
+                <h3 className="text-lg font-semibold text-slate-900">{exp.company}</h3>
+              </div>
+              <p className="text-blue-700 font-medium mb-2">{exp.position}</p>
+              <div className="flex items-center gap-2 text-slate-600 text-sm mb-4">
+                <Calendar className="w-4 h-4" />
+                <span>{exp.period}</span>
+              </div>
+              <ul className="list-disc pl-5 space-y-1 text-slate-700">
+                {exp.bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-8 text-center">
+        <a
+          href={NAVIGATION_LINKS.EXPERIENCE}
+          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-purple-700 transition-all"
+        >
+          Ver toda la experiencia
+        </a>
+      </div>
+    </section>
+  );
+}

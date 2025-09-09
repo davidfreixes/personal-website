@@ -27,7 +27,6 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
 
   const menuItems = [
     { href: NAVIGATION_LINKS.HOME, label: "Home" },
-    { href: NAVIGATION_LINKS.ABOUT, label: "About" },
     { href: NAVIGATION_LINKS.EXPERIENCE, label: "Experience" },
     { href: NAVIGATION_LINKS.PROJECTS, label: "Projects" },
     { href: NAVIGATION_LINKS.STUDIES, label: "Studies" },

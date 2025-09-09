@@ -1,13 +1,10 @@
 import { motion } from "framer-motion";
 import {
-  Briefcase,
-  Code,
   Download,
   Github,
-  GraduationCap,
   Linkedin,
   Mail,
-  MapPin,
+  MapPin
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -53,20 +50,7 @@ export default function Home() {
     };
   }, []);
 
-  const skills = [
-    { name: "Java", logo: "/img/logos/java.svg" },
-    { name: "Spring Boot", logo: "/img/logos/spring-boot.svg" },
-    { name: "React", logo: "/img/logos/react.svg" },
-    { name: "Next.js", logo: "/img/logos/next-js.svg" },
-    { name: "TypeScript", logo: "/img/logos/typescript.svg" },
-    { name: "PostgreSQL", logo: "/img/logos/postgresql.svg" },
-    { name: "MySQL", logo: "/img/logos/mysql.svg" },
-    { name: "GraphQL", logo: "/img/logos/graphql.svg" },
-    { name: "Tailwind CSS", logo: "/img/logos/tailwind-css.svg" },
-    { name: "Git", logo: "/img/logos/git.svg" },
-    { name: "C++", logo: "/img/logos/cpp.svg" },
-    { name: "C#", logo: "/img/logos/csharp.svg" },
-  ];
+
 
   return (
     <>
@@ -245,74 +229,10 @@ export default function Home() {
         </main>
       </section>
 
-      {/* Skills Section with Animated Logos */}
-      <section className="py-20 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-              Tecnologías & Herramientas
-            </h2>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              Trabajo con tecnologías modernas para construir soluciones
-              escalables y eficientes
-            </p>
-          </motion.div>
-
-          <div className="relative">
-            <div className="flex overflow-hidden">
-              <motion.div
-                animate={{ x: "-50%" }}
-                transition={{
-                  duration: 30,
-                  repeat: Number.POSITIVE_INFINITY,
-                  ease: "linear",
-                }}
-                className="flex space-x-8"
-              >
-                {/* First set of skills */}
-                {skills.map((skill, index) => (
-                  <div
-                    key={`first-${index}`}
-                    className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
-                  >
-                    <Image
-                      src={skill.logo || "/placeholder.svg"}
-                      alt={`${skill.name} logo`}
-                      width={50}
-                      height={50}
-                      className="mb-2"
-                    />
-                  </div>
-                ))}
-                {/* Duplicate set for seamless loop */}
-                {skills.map((skill, index) => (
-                  <div
-                    key={`second-${index}`}
-                    className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
-                  >
-                    <Image
-                      src={skill.logo || "/placeholder.svg"}
-                      alt={`${skill.name} logo`}
-                      width={50}
-                      height={50}
-                      className="mb-2"
-                    />
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
+     
 
       {/* About Section */}
-      <section
+      {/* <section
         id="about"
         className="py-20 bg-gradient-to-br from-slate-50 to-blue-50"
       >
@@ -415,7 +335,7 @@ export default function Home() {
             </motion.div>
           </div>
         </div>
-      </section>
+      </section> */}
     </>
   );
 }

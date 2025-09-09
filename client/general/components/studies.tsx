@@ -28,7 +28,7 @@ const education = [
       "Master's degree focused on secondary education teaching methodologies and pedagogical approaches.",
   },
   {
-    institution: "Fundación Esplai - Ciudadanía Comprometida",
+    institution: "Bootcamp Java Web Fullstack Developer",
     degree: "Java Web Fullstack Developer (376h)",
     period: "mayo 2024 - agosto 2024",
     status: "Completed",

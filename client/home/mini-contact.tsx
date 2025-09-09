@@ -1,0 +1,67 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+
+export default function MiniContact() {
+  return (
+    <section className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="bg-white rounded-2xl shadow-md border border-slate-100 p-6"
+        >
+          <div className="mb-6">
+            <h2 className="text-3xl font-bold text-slate-900 mb-2">Contacto</h2>
+            <p className="text-slate-600">
+              ¿Tienes una propuesta o quieres colaborar? Escríbeme y hablamos.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center">
+                <Mail className="w-5 h-5 text-white" />
+              </div>
+              <a
+                href="mailto:dfreixes32@gmail.com"
+                className="text-blue-700 font-medium hover:underline"
+              >
+                dfreixes32@gmail.com
+              </a>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center">
+                <MapPin className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-slate-700">Barcelona, España</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <a
+                href="https://www.linkedin.com/in/david-freixes"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-white"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a
+                href="https://github.com/davidfreixes"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-900 flex items-center justify-center text-white"
+                aria-label="GitHub"
+              >
+                <Github className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
