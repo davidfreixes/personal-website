@@ -54,18 +54,18 @@ export default function Home() {
   }, []);
 
   const skills = [
-    { name: "Java", logo: "/java-logo.png" },
-    { name: "Spring Boot", logo: "/spring-boot-logo.png" },
-    { name: "React", logo: "/react-logo.png" },
-    { name: "Next.js", logo: "/nextjs-logo.png" },
-    { name: "TypeScript", logo: "/typescript-logo.png" },
-    { name: "PostgreSQL", logo: "/postgresql-logo.png" },
-    { name: "MySQL", logo: "/mysql-logo.png" },
-    { name: "GraphQL", logo: "/graphql-logo.png" },
-    { name: "Tailwind CSS", logo: "/tailwind-css-logo.png" },
-    { name: "Git", logo: "/git-logo.png" },
-    { name: "C++", logo: "/cpp-logo.png" },
-    { name: "C#", logo: "/csharp-logo.png" },
+    { name: "Java", logo: "/img/logos/java.svg" },
+    { name: "Spring Boot", logo: "/img/logos/spring-boot.svg" },
+    { name: "React", logo: "/img/logos/react.svg" },
+    { name: "Next.js", logo: "/img/logos/next-js.svg" },
+    { name: "TypeScript", logo: "/img/logos/typescript.svg" },
+    { name: "PostgreSQL", logo: "/img/logos/postgresql.svg" },
+    { name: "MySQL", logo: "/img/logos/mysql.svg" },
+    { name: "GraphQL", logo: "/img/logos/graphql.svg" },
+    { name: "Tailwind CSS", logo: "/img/logos/tailwind-css.svg" },
+    { name: "Git", logo: "/img/logos/git.svg" },
+    { name: "C++", logo: "/img/logos/cpp.svg" },
+    { name: "C#", logo: "/img/logos/csharp.svg" },
   ];
 
   return (
@@ -279,36 +279,30 @@ export default function Home() {
                 {skills.map((skill, index) => (
                   <div
                     key={`first-${index}`}
-                    className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-slate-100"
+                    className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
                   >
                     <Image
                       src={skill.logo || "/placeholder.svg"}
                       alt={`${skill.name} logo`}
-                      width={40}
-                      height={40}
+                      width={50}
+                      height={50}
                       className="mb-2"
                     />
-                    <span className="text-xs font-medium text-slate-700 text-center">
-                      {skill.name}
-                    </span>
                   </div>
                 ))}
                 {/* Duplicate set for seamless loop */}
                 {skills.map((skill, index) => (
                   <div
                     key={`second-${index}`}
-                    className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-slate-100"
+                    className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
                   >
                     <Image
                       src={skill.logo || "/placeholder.svg"}
                       alt={`${skill.name} logo`}
-                      width={40}
-                      height={40}
+                      width={50}
+                      height={50}
                       className="mb-2"
                     />
-                    <span className="text-xs font-medium text-slate-700 text-center">
-                      {skill.name}
-                    </span>
                   </div>
                 ))}
               </motion.div>
