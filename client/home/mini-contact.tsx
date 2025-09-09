@@ -1,5 +1,6 @@
 "use client";
 
+import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 
@@ -41,7 +42,7 @@ export default function MiniContact() {
             </div>
             <div className="flex items-center gap-3">
               <a
-                href="https://www.linkedin.com/in/david-freixes"
+                href={NAVIGATION_LINKS.LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-white"
@@ -50,7 +51,7 @@ export default function MiniContact() {
                 <Linkedin className="w-5 h-5" />
               </a>
               <a
-                href="https://github.com/davidfreixes"
+                href={NAVIGATION_LINKS.GITHUB}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-900 flex items-center justify-center text-white"

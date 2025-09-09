@@ -2,15 +2,16 @@
 
 import type React from "react";
 
+import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import {
+  ExternalLink,
+  Github,
+  Linkedin,
   Mail,
   MapPin,
-  Linkedin,
-  Github,
-  ExternalLink,
-  Send,
   MessageCircle,
+  Send,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -291,7 +292,7 @@ export default function Contact() {
                 Start Discussion
               </a>
               <a
-                href="https://www.linkedin.com/in/david-freixes"
+                href={NAVIGATION_LINKS.LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center px-8 py-4 bg-white hover:bg-slate-50 text-slate-700 font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 border border-slate-200"

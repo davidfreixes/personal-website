@@ -4,5 +4,6 @@ export const NAVIGATION_LINKS = {
   PROJECTS: "/proyectos",
   EXPERIENCE: "/experiencia",
   CONTACT: "/contacto",
-  ABOUT: "/quienes-somos",
+  LINKEDIN: "https://www.linkedin.com/in/david-freixes",
+  GITHUB: "https://github.com/davidfreixes",
 };

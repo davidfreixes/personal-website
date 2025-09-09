@@ -1,3 +1,4 @@
+import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import {
   Download,
@@ -150,7 +151,7 @@ export default function Home() {
                   className="flex justify-center lg:justify-start space-x-3 lg:space-x-4 mb-6 lg:mb-0"
                 >
                   <a
-                    href="https://www.linkedin.com/in/david-freixes"
+                    href={NAVIGATION_LINKS.LINKEDIN}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group w-12 h-12 lg:w-14 lg:h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-blue-600 hover:text-white hover:bg-blue-600 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
@@ -159,7 +160,7 @@ export default function Home() {
                     <Linkedin className="w-5 h-5 lg:w-6 lg:h-6 group-hover:scale-110 transition-transform duration-200" />
                   </a>
                   <a
-                    href="https://github.com/davidfreixes"
+                    href={NAVIGATION_LINKS.GITHUB}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group w-12 h-12 lg:w-14 lg:h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-slate-700 hover:text-white hover:bg-slate-800 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"

@@ -152,7 +152,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                 {/* Mobile Contact Button */}
                 <div className="pt-8">
                   <a
-                    href="#contact"
+                    href="/contacto"
                     className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-full text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
                     onClick={closeMobileMenu}
                   >
@@ -177,14 +177,14 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                       <Linkedin className="w-5 h-5" />
                     </a>
                     <a
-                      href="#"
+                      href={NAVIGATION_LINKS.GITHUB}
                       className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-slate-700 transition-all duration-300"
                       aria-label="GitHub"
                     >
                       <Github className="w-5 h-5" />
                     </a>
                     <a
-                      href="#"
+                      href={NAVIGATION_LINKS.GITHUB}
                       className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-green-600 transition-all duration-300"
                       aria-label="Portfolio"
                     >
