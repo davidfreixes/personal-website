@@ -57,7 +57,7 @@ export default function Skills() {
                     src={skill.logo || "/placeholder.svg"}
                     alt={`${skill.name} logo`}
                     width={50}
-                    height={50}
+                    height={50} 
                     className="mb-2"
                   />
                 </div>
@@ -66,7 +66,7 @@ export default function Skills() {
               {skills.map((skill, index) => (
                 <div
                   key={`second-${index}`}
-                  className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+                  className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-white rounded-2xl"
                 >
                   <Image
                     src={skill.logo || "/placeholder.svg"}
