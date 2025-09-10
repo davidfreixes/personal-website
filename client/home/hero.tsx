@@ -1,15 +1,8 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
-import {
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin
-} from "lucide-react";
+import { Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import Header from "../landing/header";
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -51,12 +44,8 @@ export default function Home() {
     };
   }, []);
 
-
-
   return (
     <>
-      <Header isScrolled={isScrolled} />
-
       {/* Hero Section */}
       <section
         id="home"
@@ -229,8 +218,6 @@ export default function Home() {
           </div>
         </main>
       </section>
-
-     
 
       {/* About Section */}
       {/* <section

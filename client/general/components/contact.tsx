@@ -22,11 +22,58 @@ export default function Contact() {
     subject: "",
     message: "",
   });
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
+  const [feedback, setFeedback] = useState<string>("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
+    try {
+      setStatus("submitting");
+      setFeedback("");
+
+      const response = await fetch(
+        "https://formsubmit.co/ajax/dfreixes32@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+          }),
+        }
+      );
+
+      const data = await response.json().catch(() => null);
+
+      if (
+        response.ok &&
+        data &&
+        (data.success === true || data.success === "true")
+      ) {
+        setStatus("success");
+        setFeedback("Mensaje enviado correctamente. ¡Gracias por contactarme!");
+        // Reset form
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatus("error");
+        setFeedback(
+          (data && (data.message as string)) ||
+            "No se pudo enviar el mensaje. Por favor, inténtalo de nuevo más tarde."
+        );
+      }
+    } catch (err) {
+      setStatus("error");
+      setFeedback(
+        "Ocurrió un error inesperado. Por favor, inténtalo nuevamente."
+      );
+    }
   };
 
   const handleChange = (
@@ -193,7 +240,7 @@ export default function Contact() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                       placeholder="Your name"
                     />
                   </div>
@@ -211,7 +258,7 @@ export default function Contact() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -231,7 +278,7 @@ export default function Contact() {
                     required
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                     placeholder="Project inquiry, collaboration, etc."
                   />
                 </div>
@@ -250,17 +297,35 @@ export default function Contact() {
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                     placeholder="Tell me about your project, timeline, and how I can help..."
                   />
                 </div>
+                {feedback && (
+                  <div
+                    className={`p-4 rounded-lg border text-sm font-medium ${
+                      status === "success"
+                        ? "bg-green-50 border-green-200 text-green-800"
+                        : status === "error"
+                        ? "bg-red-50 border-red-200 text-red-800"
+                        : ""
+                    }`}
+                  >
+                    {feedback}
+                  </div>
+                )}
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
+                  disabled={status === "submitting"}
+                  className={`w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg shadow-lg transform transition-all duration-300 ${
+                    status === "submitting"
+                      ? "opacity-70 cursor-not-allowed"
+                      : "hover:from-blue-700 hover:to-purple-700 hover:shadow-xl hover:-translate-y-0.5"
+                  }`}
                 >
                   <Send className="w-5 h-5" />
-                  Send Message
+                  {status === "submitting" ? "Enviando..." : "Send Message"}
                 </button>
               </form>
             </div>
