@@ -1,10 +1,34 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { Code, ExternalLink, Github, Rocket } from "lucide-react";
 import { useState } from "react";
 
 const projects = [
+  {
+    title: "Personal Portfolio Website",
+    description:
+      "Modern portfolio website showcasing my development skills and projects with responsive design and smooth animations.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    status: "Live",
+    category: "Web Development",
+    image: "/img/personal-website.webp",
+    live: "https://dfreixes.vercel.app/",
+  },
+  {
+    title: "Stabiaoil Company Website",
+    description:
+      "Corporate website for Stabiaoil company featuring modern design, company information, and professional presentation.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    status: "Live",
+    category: "Web Development",
+    image: "/img/stabiaoil.webp",
+    live: "https://stabiaoil.vercel.app/",
+  },
   {
     title: "Menorca Yacht Brokers Website",
     description:

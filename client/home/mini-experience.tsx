@@ -2,7 +2,7 @@
 
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
-import { Briefcase, Building2, Calendar } from "lucide-react";
+import { Building2, Calendar } from "lucide-react";
 
 export default function MiniExperience() {
   const experiences = [
@@ -29,12 +29,20 @@ export default function MiniExperience() {
   return (
     <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
-            <Briefcase className="w-6 h-6 text-white" />
-          </div>
-          <h2 className="text-3xl font-bold text-slate-900">Experiencia</h2>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Experiencia
+          </h2>
+          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+            Experiencia laboral en desarrollo web y aplicaciones full stack.
+          </p>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {experiences.map((exp, idx) => (
@@ -48,7 +56,9 @@ export default function MiniExperience() {
             >
               <div className="flex items-center gap-2 mb-2">
                 <Building2 className="w-4 h-4 text-blue-600" />
-                <h3 className="text-lg font-semibold text-slate-900">{exp.company}</h3>
+                <h3 className="text-lg font-semibold text-slate-900">
+                  {exp.company}
+                </h3>
               </div>
               <p className="text-blue-700 font-medium mb-2">{exp.position}</p>
               <div className="flex items-center gap-2 text-slate-600 text-sm mb-4">

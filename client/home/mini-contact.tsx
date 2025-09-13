@@ -9,19 +9,26 @@ export default function MiniContact() {
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Contacto
+          </h2>
+          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+            ¿Tienes una propuesta o quieres colaborar? Escríbeme y hablamos.
+          </p>
+        </motion.div>
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="bg-white rounded-2xl shadow-md border border-slate-100 p-6"
         >
-          <div className="mb-6">
-            <h2 className="text-3xl font-bold text-slate-900 mb-2">Contacto</h2>
-            <p className="text-slate-600">
-              ¿Tienes una propuesta o quieres colaborar? Escríbeme y hablamos.
-            </p>
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center">
