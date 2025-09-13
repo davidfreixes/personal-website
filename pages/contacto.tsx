@@ -1,4 +1,5 @@
 import Contact from "@/client/general/components/contact";
+import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
 import { useEffect, useState } from "react";
 
@@ -23,6 +24,7 @@ export default function Contacto() {
     <>
       <Header isScrolled={isScrolled} />
       <Contact />
+      <Footer />
     </>
   );
 }

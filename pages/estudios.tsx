@@ -1,4 +1,5 @@
 import Studies from "@/client/general/components/studies";
+import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
 import { useEffect, useState } from "react";
 
@@ -23,6 +24,7 @@ export default function Estudios() {
     <>
       <Header isScrolled={isScrolled} />
       <Studies />
+      <Footer />
     </>
   );
 }

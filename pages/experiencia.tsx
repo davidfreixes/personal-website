@@ -1,4 +1,5 @@
 import Experience from "@/client/general/components/experience";
+import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
 import { useEffect, useState } from "react";
 
@@ -23,6 +24,7 @@ export default function Experiencia() {
     <>
       <Header isScrolled={isScrolled} />
       <Experience />
+      <Footer />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Projects from "@/client/general/components/projects";
+import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
 import { useEffect, useState } from "react";
 
@@ -23,6 +24,7 @@ export default function Proyectos() {
     <>
       <Header isScrolled={isScrolled} />
       <Projects />
+      <Footer />
     </>
   );
 }
