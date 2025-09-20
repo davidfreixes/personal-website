@@ -181,16 +181,20 @@ export default function Home() {
                   Sobre Mí
                 </h2>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 mb-4 sm:mb-6 xl:mb-6">
-                  Soy un programador full-stack formado en Ingeniería
-                  Informática. Mi pasión por la informática comenzó en la
-                  universidad, donde descubrí mi interés por el desarrollo de
-                  software. Desde entonces, he perfeccionado mis habilidades en
-                  lenguajes y herramientas como Java, C++, C# y React.
+                  Soy desarrollador full-stack con foco en TypeScript, React y
+                  Next.js, construyendo aplicaciones web modernas con GraphQL y
+                  sistemas de diseño (Mantine, MUI y Tailwind). Combino visión
+                  de producto y experiencia práctica: formo parte del equipo de
+                  ENVIO x ENVIO y soy co-fundador técnico en Menorca Yacht
+                  Brokers, donde impulso la evolución de su web.
                 </p>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 hidden xl:block">
-                  Me especializo en el desarrollo de software, combinando un
-                  enfoque integral en back-end y front-end, para crear
-                  soluciones completas, funcionales y escalables.
+                  Vengo de una base sólida en ingeniería (UOC) y me
+                  he formado en desarrollo Java Full-Stack. Además, mi
+                  trayectoria previa y el Máster del Profesorado refuerzan mi
+                  capacidad de comunicación, liderazgo y aprendizaje continuo.
+                  Mi objetivo: crear soluciones escalables, usables y orientadas
+                  a impacto real.
                 </p>
               </div>
 

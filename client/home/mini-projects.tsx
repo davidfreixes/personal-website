@@ -1,5 +1,3 @@
-"use client";
-
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
@@ -18,7 +16,7 @@ export default function MiniProjects() {
       description:
         "Plataforma digital de freight forwarding con GraphQL y UI moderna.",
       technologies: ["React", "Next.js", "GraphQL"],
-      status: "In Development",
+      status: "In Dev",
       live: "https://envioxenvio.es",
     },
     {
@@ -26,13 +24,13 @@ export default function MiniProjects() {
       description:
         "Corporate website for Stabiaoil company featuring modern design.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      status: "In Development",
+      status: "In Dev",
       live: "https://stabiaoil.vercel.app/",
     },
     {
       title: "Personal Portfolio Website",
       description:
-        "Modern portfolio website showcasing my development skills and projects with responsive design.",
+        "Modern portfolio website showcasing my development skills and projects with responsive design and smooth animations.",
       technologies: [
         "Next.js",
         "React",
