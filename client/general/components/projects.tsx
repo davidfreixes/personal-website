@@ -5,6 +5,16 @@ import { useState } from "react";
 
 const projects = [
   {
+    title: "Divuit Studio Clothing Store",
+    description:
+      "Fashion e-commerce with a minimalist design, dynamic product catalog, and an optimized shopping experience.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Stripe", "Shadcn UI", "Resend", "React Email"],
+    status: "Live",
+    category: "Full Stack",
+    image: "/img/divuit-studio.webp", 
+    live: "https://divuit-studio.vercel.app/",
+  },
+  {
     title: "Personal Portfolio Website",
     description:
       "Modern portfolio website showcasing my development skills and projects with responsive design and smooth animations.",
@@ -74,6 +84,8 @@ const categories = [
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [showAddProject, setShowAddProject] = useState(false);
+  // Track expanded technologies per project card by index
+  const [expandedTechs, setExpandedTechs] = useState<Record<number, boolean>>({});
 
   const filteredProjects =
     selectedCategory === "All"
@@ -173,8 +185,11 @@ export default function Projects() {
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
+                <div className="flex flex-wrap items-center gap-2 mb-6">
+                  {(expandedTechs[index]
+                    ? project.technologies
+                    : project.technologies.slice(0, 5)
+                  ).map((tech, techIndex) => (
                     <span
                       key={techIndex}
                       className="px-3 py-1 bg-slate-100 text-slate-700 text-sm rounded-full"
@@ -182,6 +197,23 @@ export default function Projects() {
                       {tech}
                     </span>
                   ))}
+
+                  {project.technologies.length > 5 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedTechs((prev) => ({
+                          ...prev,
+                          [index]: !prev[index],
+                        }))
+                      }
+                      className="cursor-pointer hover:border-slate-300 px-3 py-1 text-sm rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
+                    >
+                      {expandedTechs[index]
+                        ? "Ver menos"
+                        : `Ver más (${project.technologies.length - 5})`}
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex gap-3">
