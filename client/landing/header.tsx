@@ -1,5 +1,6 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { ExternalLink, Github, Linkedin, Mail, Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function Header({ isScrolled }: { isScrolled: boolean }) {
@@ -45,7 +46,10 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo + Nombre */}
-            <div className="flex items-center space-x-3">
+            <Link
+              className="flex items-center space-x-3"
+              href={NAVIGATION_LINKS.HOME}
+            >
               <div className="relative group">
                 <div className="w-12 h-12 bg-blue-600 bg-gradient-to-br from-blue-500 via-purple-600 to-indigo-700 rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border border-white/20">
                   <span className="text-white font-medium text-xl tracking-tight drop-shadow-sm">
@@ -68,7 +72,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                   Software Developer
                 </p>
               </div>
-            </div>
+            </Link>
 
             {/* Menú Desktop */}
             <div className="hidden md:flex items-center space-x-8">
