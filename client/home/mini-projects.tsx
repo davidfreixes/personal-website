@@ -21,6 +21,28 @@ export default function MiniProjects() {
       status: "In Development",
       live: "https://envioxenvio.es",
     },
+    {
+      title: "Stabiaoil Company Website",
+      description:
+        "Corporate website for Stabiaoil company featuring modern design.",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      status: "In Development",
+      live: "https://stabiaoil.vercel.app/",
+    },
+    {
+      title: "Personal Portfolio Website",
+      description:
+        "Modern portfolio website showcasing my development skills and projects with responsive design.",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+      ],
+      status: "Live",
+      live: "https://dfreixes.vercel.app/",
+    },
   ];
 
   return (
