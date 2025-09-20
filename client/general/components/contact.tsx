@@ -58,20 +58,20 @@ export default function Contact() {
         (data.success === true || data.success === "true")
       ) {
         setStatus("success");
-        setFeedback("Mensaje enviado correctamente. ¡Gracias por contactarme!");
+        setFeedback("Message sent successfully. Thanks for reaching out!");
         // Reset form
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         setStatus("error");
         setFeedback(
           (data && (data.message as string)) ||
-            "No se pudo enviar el mensaje. Por favor, inténtalo de nuevo más tarde."
+            "The message could not be sent. Please try again later."
         );
       }
     } catch (err) {
       setStatus("error");
       setFeedback(
-        "Ocurrió un error inesperado. Por favor, inténtalo nuevamente."
+        "An unexpected error occurred. Please try again."
       );
     }
   };
@@ -143,7 +143,7 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-slate-900">Location</h3>
                     <p className="text-slate-600">
-                      Barcelona, Cataluña, España
+                      Barcelona, Catalonia, Spain
                     </p>
                   </div>
                 </div>
@@ -325,7 +325,7 @@ export default function Contact() {
                   }`}
                 >
                   <Send className="w-5 h-5" />
-                  {status === "submitting" ? "Enviando..." : "Send Message"}
+                  {status === "submitting" ? "Sending..." : "Send Message"}
                 </button>
               </form>
             </div>

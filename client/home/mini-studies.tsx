@@ -6,26 +6,26 @@ export default function MiniStudies() {
   const education = [
     {
       institution: "Universitat Oberta de Catalunya",
-      degree: "Grado en Ingeniería Informática",
-      period: "septiembre 2020 - julio 2026",
+      degree: "Bachelor's in Computer Engineering",
+      period: "September 2020 - July 2026",
       status: "In Progress",
     },
     {
       institution: "Universidad UDIMA",
-      degree: "Máster en Formación del Profesorado de Educación Secundaria",
-      period: "febrero 2023 - febrero 2024",
+      degree: "Master's in Teacher Training for Secondary Education",
+      period: "February 2023 - February 2024",
       status: "Completed",
     },
     {
       institution: "Bootcamp Java Web Fullstack Developer",
-      degree: "Java Web Fullstack Developer (376h)",
-      period: "mayo 2024 - agosto 2024",
+      degree: "Java Web Full‑Stack Developer (376h)",
+      period: "May 2024 - August 2024",
       status: "Completed",
     },
     {
       institution: "Universitat de Barcelona",
-      degree: "Grado en Ciencias de la Actividad Física y Deporte",
-      period: "septiembre 2017 - junio 2021",
+      degree: "Bachelor's in Physical Activity and Sports Sciences",
+      period: "September 2017 - June 2021",
       status: "Completed",
     },
   ];
@@ -41,10 +41,10 @@ export default function MiniStudies() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Estudios
+            Studies
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Estudios realizados para adquirir conocimientos en este campo.
+            Education and training completed to develop expertise in this field.
           </p>
         </motion.div>
 
@@ -86,7 +86,7 @@ export default function MiniStudies() {
             href={NAVIGATION_LINKS.STUDIES}
             className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-purple-700 transition-all"
           >
-            Ver todos los estudios
+            View all studies
           </a>
         </div>
       </div>

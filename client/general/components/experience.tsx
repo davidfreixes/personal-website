@@ -8,8 +8,8 @@ const experiences = [
   {
     company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
     position: "Junior Full Stack Developer",
-    period: "octubre 2024 - Present",
-    location: "Barcelona, Cataluña, España",
+    period: "October 2024 - Present",
+    location: "Barcelona, Catalonia, Spain",
     description: [
       "Develop and maintain web applications using React and Next.js",
       "Create reusable components and engaging user interfaces with Mantine, MaterialUI, and TailwindUI",
@@ -23,8 +23,8 @@ const experiences = [
   {
     company: "Menorca Yacht Brokers",
     position: "IT Developer & Co-Owner",
-    period: "noviembre 2024 - Present",
-    location: "Barcelona, Cataluña, España",
+    period: "November 2024 - Present",
+    location: "Barcelona, Catalonia, Spain",
     description: [
       "Co-owner and developer of the official Menorca Yacht Brokers website",
       "IT manager, overseeing the company's technological infrastructure",
@@ -35,39 +35,39 @@ const experiences = [
 
   {
     company: "CET10 / Fundació CET10",
-    position: "Coordinador de campus",
-    period: "junio 2023 - julio 2023",
-    location: "Barcelona, Cataluña, España",
+    position: "Camp Coordinator",
+    period: "June 2023 - July 2023",
+    location: "Barcelona, Catalonia, Spain",
     description: [
-      "Supervisión a un equipo de profesionales",
-      "Diseño de programas y actividades deportivas",
-      "Comunicación constante y efectiva con las familias, equipo de monitores y con los participantes",
-      "Responsabilidad de resolución de conflictos para mantener un ambiente positivo y productivo",
+      "Supervised a team of professionals",
+      "Designed sports programs and activities",
+      "Maintained effective communication with families, staff, and participants",
+      "Handled conflict resolution to maintain a positive and productive environment",
     ],
     current: false,
   },
   {
     company: "CET10 / Fundació CET10",
-    position: "Coordinador de actividades extraescolares",
-    period: "enero 2023 - abril 2023",
-    location: "Barcelona, Cataluña, España",
+    position: "After-school Activities Coordinator",
+    period: "January 2023 - April 2023",
+    location: "Barcelona, Catalonia, Spain",
     description: [
-      "Coordinación y supervisión a un equipo de personal cualificado para llevar a cabo actividades extraescolares",
-      "Planificación y gestión de programas y actividades educativas",
-      "Comunicación constante y abierta con las familias, el profesorado y el alumnado",
+      "Coordinated and supervised a team delivering after-school activities",
+      "Planned and managed educational programs and activities",
+      "Maintained open communication with families, teachers, and students",
     ],
     current: false,
   },
   {
     company: "Clubs Claror",
-    position: "Técnico de Fitness",
-    period: "septiembre 2021 - mayo 2022",
-    location: "Barcelona, Cataluña, España",
+    position: "Fitness Technician",
+    period: "September 2021 - May 2022",
+    location: "Barcelona, Catalonia, Spain",
     description: [
-      "Asesoramiento profesional a los socios y supervisando las instalaciones",
-      "Orientación y supervisión a los socios durante su entrenamiento",
-      "Mantenimiento de los equipos de fitness",
-      "Coordinación con el equipo de técnicos para garantizar un servicio de alta calidad",
+      "Provided professional guidance to members and supervised facilities",
+      "Guided and supervised members during training",
+      "Maintained fitness equipment",
+      "Coordinated with the technical team to ensure high-quality service",
     ],
     current: false,
   },
@@ -184,7 +184,7 @@ export default function Experience() {
               your team.
             </p>
             <Link
-              href="/contacto"
+              href="/contact"
               className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
             >
               <ExternalLink className="w-4 h-4 mr-2" />

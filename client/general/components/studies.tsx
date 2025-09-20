@@ -6,13 +6,14 @@ import {
   Calendar,
   Briefcase as Certificate,
   GraduationCap,
+  Languages,
 } from "lucide-react";
 
 const education = [
   {
     institution: "Universitat Oberta de Catalunya",
-    degree: "Grado en Ingeniería Informática",
-    period: "septiembre 2020 - julio 2026",
+    degree: "Bachelor's in Computer Engineering",
+    period: "September 2020 - July 2026",
     status: "In Progress",
     type: "degree",
     description:
@@ -20,8 +21,8 @@ const education = [
   },
   {
     institution: "Universidad UDIMA",
-    degree: "Máster en Formación del Profesorado de Educación Secundaria",
-    period: "febrero 2023 - febrero 2024",
+    degree: "Master's in Teacher Training for Secondary Education",
+    period: "February 2023 - February 2024",
     status: "Completed",
     type: "master",
     description:
@@ -29,24 +30,24 @@ const education = [
   },
   {
     institution: "Bootcamp Java Web Fullstack Developer",
-    degree: "Java Web Fullstack Developer (376h)",
-    period: "mayo 2024 - agosto 2024",
+    degree: "Java Web Full‑Stack Developer (376h)",
+    period: "May 2024 - August 2024",
     status: "Completed",
     type: "Bootcamp certificate",
     description: [
-      "Desarrollo de proyectos en equipo con Java utilizando GitHub",
-      "Desarrollo de APIs REST con Java y Spring Boot",
-      "Creación de interfaces de usuario con React",
-      "Gestión de bases de datos con MySQL",
-      "Aplicación de los principios del desarrollo orientado a objetos con Java (POO)",
+      "Team-based project development in Java using GitHub",
+      "REST API development with Java and Spring Boot",
+      "User interface creation with React",
+      "Database management with MySQL",
+      "Application of object-oriented programming principles in Java (OOP)",
     ],
     current: false,
   },
   {
     institution: "EAE Business School",
     degree:
-      "Programa en Transformación Digital enfocado a Empresas PYMEs (150h)",
-    period: "septiembre 2023 - enero 2024",
+      "Digital Transformation Program focused on SMEs (150h)",
+    period: "September 2023 - January 2024",
     status: "Completed",
     type: "intensive program",
     description:
@@ -54,8 +55,8 @@ const education = [
   },
   {
     institution: "Universitat de Barcelona",
-    degree: "Grado en Ciencias de la Actividad Física y Deporte",
-    period: "septiembre 2017 - junio 2021",
+    degree: "Bachelor's in Physical Activity and Sports Sciences",
+    period: "September 2017 - June 2021",
     status: "Completed",
     type: "degree",
     description:
@@ -68,38 +69,33 @@ const certifications = [
     name: "Microsoft Certified: Azure Fundamentals",
     issuer: "Microsoft",
     type: "Cloud Computing",
-    icon: "☁️",
   },
   {
-    name: "Creación y Mantenimiento de Páginas Web (nivel avanzado)",
+    name: "Creation and Maintenance of Websites (advanced)",
     issuer: "Professional Certification",
     type: "Web Development",
-    icon: "🌐",
   },
   {
-    name: "Diploma de monitor/ora de actividades de ocio infantil y juvenil",
+    name: "Certificate in Leisure Activities for Children and Youth",
     issuer: "Youth Activities Certification",
     type: "Leadership",
-    icon: "👥",
   },
   {
-    name: "Permiso de conducir C",
+    name: "Driving License C",
     issuer: "Driving License",
     type: "Professional License",
-    icon: "🚛",
   },
   {
-    name: "Permiso de conducir C1",
+    name: "Driving License C1",
     issuer: "Driving License",
     type: "Professional License",
-    icon: "🚐",
   },
 ];
 
 const languages = [
-  { name: "Catalán", level: "Native", proficiency: 100 },
-  { name: "Español", level: "Native", proficiency: 100 },
-  { name: "Inglés", level: "Professional Working", proficiency: 80 },
+  { name: "Catalan", level: "Native" },
+  { name: "Spanish", level: "Native" },
+  { name: "English", level: "B2 certificate" },
 ];
 
 export default function Studies() {
@@ -229,9 +225,6 @@ export default function Studies() {
                 className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-6 hover:shadow-2xl transition-all duration-300"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full flex items-center justify-center text-2xl">
-                    {cert.icon}
-                  </div>
                   <div>
                     <span className="px-3 py-1 bg-slate-100 text-slate-700 text-sm rounded-full">
                       {cert.type}
@@ -255,7 +248,9 @@ export default function Studies() {
         >
           <div className="flex items-center gap-3 mb-12">
             <div className="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center">
-              <span className="text-white text-xl">🌍</span>
+              <span className="text-white text-xl">
+                <Languages />
+              </span>
             </div>
             <h2 className="text-3xl font-bold text-slate-900">Languages</h2>
           </div>
@@ -273,18 +268,7 @@ export default function Studies() {
                   <h3 className="text-xl font-bold text-slate-900 mb-2">
                     {lang.name}
                   </h3>
-                  <p className="text-slate-600 mb-4">{lang.level}</p>
-                  <div className="w-full bg-slate-200 rounded-full h-3 mb-2">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${lang.proficiency}%` }}
-                      transition={{ duration: 1, delay: 1 + index * 0.2 }}
-                      className="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full"
-                    ></motion.div>
-                  </div>
-                  <span className="text-sm text-slate-500">
-                    {lang.proficiency}%
-                  </span>
+                  <p className="text-slate-600">{lang.level}</p>
                 </motion.div>
               ))}
             </div>

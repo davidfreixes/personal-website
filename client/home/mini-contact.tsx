@@ -16,10 +16,10 @@ export default function MiniContact() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Contacto
+            Contact
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            ¿Tienes una propuesta o quieres colaborar? Escríbeme y hablamos.
+            Have a proposal or want to collaborate? Write to me and let's talk.
           </p>
         </motion.div>
         <motion.div
@@ -45,7 +45,7 @@ export default function MiniContact() {
               <div className="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center">
                 <MapPin className="w-5 h-5 text-white" />
               </div>
-              <span className="text-slate-700">Barcelona, España</span>
+              <span className="text-slate-700">Barcelona, Spain</span>
             </div>
             <div className="flex items-center gap-3">
               <a

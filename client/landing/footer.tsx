@@ -24,19 +24,19 @@ export default function Footer() {
           <nav className="mb-6">
             <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium">
               <li>
-                <a href={NAVIGATION_LINKS.HOME} className="text-slate-600 hover:text-blue-700 transition-colors">Inicio</a>
+                <a href={NAVIGATION_LINKS.HOME} className="text-slate-600 hover:text-blue-700 transition-colors">Home</a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.EXPERIENCE} className="text-slate-600 hover:text-blue-700 transition-colors">Experiencia</a>
+                <a href={NAVIGATION_LINKS.EXPERIENCE} className="text-slate-600 hover:text-blue-700 transition-colors">Experience</a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.PROJECTS} className="text-slate-600 hover:text-blue-700 transition-colors">Proyectos</a>
+                <a href={NAVIGATION_LINKS.PROJECTS} className="text-slate-600 hover:text-blue-700 transition-colors">Projects</a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.STUDIES} className="text-slate-600 hover:text-blue-700 transition-colors">Estudios</a>
+                <a href={NAVIGATION_LINKS.STUDIES} className="text-slate-600 hover:text-blue-700 transition-colors">Studies</a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.CONTACT} className="text-slate-600 hover:text-blue-700 transition-colors">Contacto</a>
+                <a href={NAVIGATION_LINKS.CONTACT} className="text-slate-600 hover:text-blue-700 transition-colors">Contact</a>
               </li>
             </ul>
           </nav>
@@ -64,7 +64,7 @@ export default function Footer() {
             <a
               href={NAVIGATION_LINKS.CONTACT}
               className="w-10 h-10 bg-slate-100 hover:bg-purple-700 text-slate-700 hover:text-white rounded-full flex items-center justify-center shadow-sm transition-colors"
-              aria-label="Contacto"
+              aria-label="Contact"
             >
               <Mail className="w-5 h-5" />
             </a>

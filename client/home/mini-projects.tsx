@@ -6,7 +6,7 @@ export default function MiniProjects() {
   const projects = [
     {
       title: "Menorca Yacht Brokers Website",
-      description: "Website oficial con diseño moderno y listado de yates.",
+      description: "Official website with modern design and yacht listings.",
       technologies: ["Next.js", "TypeScript", "Tailwind"],
       status: "Live",
       live: "https://menorcabrokers.com",
@@ -14,7 +14,7 @@ export default function MiniProjects() {
     {
       title: "ENVIO x ENVIO Platform",
       description:
-        "Plataforma digital de freight forwarding con GraphQL y UI moderna.",
+        "Digital freight forwarding platform with GraphQL and a modern UI.",
       technologies: ["React", "Next.js", "GraphQL"],
       status: "In Dev",
       live: "https://envioxenvio.es",
@@ -54,10 +54,10 @@ export default function MiniProjects() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Proyectos
+            Projects
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Proyectos personales y laborales
+            Personal and professional projects
           </p>
         </motion.div>
 
@@ -113,7 +113,7 @@ export default function MiniProjects() {
             href={NAVIGATION_LINKS.PROJECTS}
             className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-purple-700 transition-all"
           >
-            Ver más proyectos
+            See more projects
           </a>
         </div>
       </div>

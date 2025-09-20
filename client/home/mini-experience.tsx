@@ -9,19 +9,19 @@ export default function MiniExperience() {
     {
       company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
       position: "Junior Full Stack Developer",
-      period: "octubre 2024 - Present",
+      period: "October 2024 - Present",
       bullets: [
         "React, Next.js, GraphQL, Cypher",
-        "UI components con Mantine, MUI y Tailwind",
+        "UI components with Mantine, MUI, and Tailwind",
       ],
     },
     {
       company: "Menorca Yacht Brokers",
       position: "IT Developer & Co-Owner",
-      period: "noviembre 2024 - Present",
+      period: "November 2024 - Present",
       bullets: [
-        "Desarrollo y evolución de la web oficial",
-        "Gestión tecnológica y mejora continua",
+        "Development and evolution of the official website",
+        "Technology management and continuous improvement",
       ],
     },
   ];
@@ -37,10 +37,10 @@ export default function MiniExperience() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Experiencia
+            Experience
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Experiencia laboral en desarrollo web y aplicaciones full stack.
+            Professional experience in web development and full‑stack applications.
           </p>
         </motion.div>
 
@@ -79,7 +79,7 @@ export default function MiniExperience() {
           href={NAVIGATION_LINKS.EXPERIENCE}
           className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-purple-700 transition-all"
         >
-          Ver toda la experiencia
+          View full experience
         </a>
       </div>
     </section>

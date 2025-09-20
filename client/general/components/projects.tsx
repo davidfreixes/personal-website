@@ -1,3 +1,4 @@
+import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Code, ExternalLink, Github, Rocket } from "lucide-react";
 import { useState } from "react";
@@ -224,7 +225,7 @@ export default function Projects() {
               to life.
             </p>
             <a
-              href="#contact"
+              href={NAVIGATION_LINKS.CONTACT}
               className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
             >
               <ExternalLink className="w-5 h-5 mr-2" />

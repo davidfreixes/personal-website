@@ -127,7 +127,7 @@ export default function Home() {
               >
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 xl:w-6 xl:h-6 mr-2 text-slate-500" />
                 <span className="text-sm sm:text-base xl:text-lg font-medium">
-                  Barcelona, España
+                  Barcelona, Spain
                 </span>
               </motion.div>
 
@@ -178,23 +178,22 @@ export default function Home() {
               {/* Bio Card */}
               <div className="bg-white/80 backdrop-blur-sm rounded-2xl lg:rounded-3xl shadow-2xl border border-white/30 p-4 sm:p-6 xl:p-8 mb-4 sm:mb-6 xl:mb-8 hover:shadow-3xl transition-all duration-300">
                 <h2 className="text-lg sm:text-xl xl:text-2xl font-bold text-slate-900 mb-4 sm:mb-6 xl:mb-6">
-                  Sobre Mí
+                  About Me
                 </h2>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 mb-4 sm:mb-6 xl:mb-6">
-                  Soy desarrollador full-stack con foco en TypeScript, React y
-                  Next.js, construyendo aplicaciones web modernas con GraphQL y
-                  sistemas de diseño (Mantine, MUI y Tailwind). Combino visión
-                  de producto y experiencia práctica: formo parte del equipo de
-                  ENVIO x ENVIO y soy co-fundador técnico en Menorca Yacht
-                  Brokers, donde impulso la evolución de su web.
+                  I am a full-stack developer focused on TypeScript, React, and
+                  Next.js, building modern web applications with GraphQL and design
+                  systems (Mantine, MUI, and Tailwind). I combine product mindset
+                  with hands-on engineering: I’m part of the ENVIO x ENVIO team and
+                  co-founder/technical lead at Menorca Yacht Brokers, where I drive
+                  the evolution of their website.
                 </p>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 hidden xl:block">
-                  Vengo de una base sólida en ingeniería (UOC) y me
-                  he formado en desarrollo Java Full-Stack. Además, mi
-                  trayectoria previa y el Máster del Profesorado refuerzan mi
-                  capacidad de comunicación, liderazgo y aprendizaje continuo.
-                  Mi objetivo: crear soluciones escalables, usables y orientadas
-                  a impacto real.
+                  I come from a solid engineering foundation (UOC) and trained as a
+                  Java Full-Stack developer. My previous career and a Master’s in
+                  Teaching strengthen my communication, leadership, and continuous
+                  learning skills. My goal: build scalable, usable solutions with
+                  real-world impact.
                 </p>
               </div>
 
@@ -202,11 +201,11 @@ export default function Home() {
                 {/* Primary Actions */}
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 xl:gap-4">
                   <a
-                    href="#contact"
+                    href={NAVIGATION_LINKS.CONTACT}
                     className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 xl:py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base xl:text-lg"
                   >
                     <Mail className="w-4 h-4 sm:w-4 sm:h-4 xl:w-5 xl:h-5 mr-2" />
-                    Contactar
+                    Contact
                   </a>
                   <a
                     href="/cv-david-freixes.pdf"
@@ -214,7 +213,7 @@ export default function Home() {
                     className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 xl:py-4 bg-white/90 backdrop-blur-sm border border-slate-300 text-slate-700 hover:bg-white hover:shadow-xl font-semibold rounded-full shadow-lg transform hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base xl:text-lg"
                   >
                     <Download className="w-4 h-4 sm:w-4 sm:h-4 xl:w-5 xl:h-5 mr-2" />
-                    Descargar CV
+                    Download CV
                   </a>
                 </div>
               </div>
