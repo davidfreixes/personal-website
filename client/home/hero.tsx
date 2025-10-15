@@ -49,7 +49,7 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="home"
-        className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 relative overflow-hidden flex items-center"
+        className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 relative overflow-hidden flex items-center md:pt-10"
       >
         <div className="absolute inset-0 opacity-30">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-100/20 to-purple-100/20"></div>
@@ -173,7 +173,7 @@ export default function Home() {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex flex-col justify-center mb-10 sm:mb-10"
+              className="flex flex-col justify-center mb-10 sm:mb-10 pt-8 lg:pt-12"
             >
               {/* Bio Card */}
               <div className="bg-white/80 backdrop-blur-sm rounded-2xl lg:rounded-3xl shadow-2xl border border-white/30 p-4 sm:p-6 xl:p-8 mb-4 sm:mb-6 xl:mb-8 hover:shadow-3xl transition-all duration-300">
