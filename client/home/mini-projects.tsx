@@ -1,47 +1,11 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
+import { projects } from "@/data/projects";
 
 export default function MiniProjects() {
-  const projects = [
-    {
-      title: "Menorca Yacht Brokers Website",
-      description: "Official website with modern design and yacht listings.",
-      technologies: ["Next.js", "TypeScript", "Tailwind"],
-      status: "Live",
-      live: "https://menorcabrokers.com",
-    },
-    {
-      title: "ENVIO x ENVIO Platform",
-      description:
-        "Digital freight forwarding platform with GraphQL and a modern UI.",
-      technologies: ["React", "Next.js", "GraphQL"],
-      status: "In Dev",
-      live: "https://envioxenvio.es",
-    },
-    {
-      title: "Stabiaoil Company Website",
-      description:
-        "Corporate website for Stabiaoil company featuring modern design.",
-      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      status: "In Dev",
-      live: "https://stabiaoil.vercel.app/",
-    },
-    {
-      title: "Personal Portfolio Website",
-      description:
-        "Modern portfolio website showcasing my development skills and projects with responsive design and smooth animations.",
-      technologies: [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Framer Motion",
-      ],
-      status: "Live",
-      live: "https://dfreixes.vercel.app/",
-    },
-  ];
+  // Get first 4 projects
+  const miniProjects = projects.slice(0, 4);
 
   return (
     <section className="py-16 bg-white">
@@ -62,7 +26,7 @@ export default function MiniProjects() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((p, idx) => (
+          {miniProjects.map((p, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 16 }}
