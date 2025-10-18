@@ -7,14 +7,14 @@ const projects = [
   {
     title: "AurigaAI",
     description:
-      "Plataforma SaaS que automatiza cotizaciones, gestiona tarifas inteligentemente y comunica con clientes de forma automática",
+      "AI-powered logistics platform that automates freight quotations, optimizes carrier rates with machine learning, and streamlines supplier communications.",
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Stripe",
-      "Sendgrid"
+      "Sendgrid",
     ],
     status: "In Development",
     category: "Full Stack",
@@ -81,7 +81,7 @@ const projects = [
     description:
       "Digital freight forwarding platform with GraphQL APIs and modern UI components.",
     technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
-    status: "In Development",
+    status: "Live",
     category: "Full Stack",
     image: "/img/exe.webp",
     live: "https://envioxenvio.es",
@@ -161,10 +161,11 @@ export default function Projects() {
           {filteredProjects.map((project, index) => (
             <motion.div
               key={index}
+              onClick={() => window.open(project.live, "_blank")}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden hover:shadow-2xl transition-all duration-300"
+              className="group relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer block"
             >
               {/* {project.featured && (
                 <div className="absolute top-4 left-4 z-10">
@@ -229,12 +230,13 @@ export default function Projects() {
                   {project.technologies.length > 5 && (
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setExpandedTechs((prev) => ({
                           ...prev,
                           [index]: !prev[index],
-                        }))
-                      }
+                        }));
+                      }}
                       className="cursor-pointer hover:border-slate-300 px-3 py-1 text-sm rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
                     >
                       {expandedTechs[index]
@@ -248,19 +250,19 @@ export default function Projects() {
                   {project.github && (
                     <a
                       href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors duration-300"
                     >
                       <Github className="w-4 h-4" />
                       Code
                     </a>
                   )}
-                  <a
-                    href={project.live}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg transition-all duration-300"
-                  >
+                  <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg">
                     <ExternalLink className="w-4 h-4" />
                     Live
-                  </a>
+                  </div>
                 </div>
               </div>
             </motion.div>
