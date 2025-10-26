@@ -6,17 +6,28 @@ import Link from "next/link";
 
 const experiences = [
   {
+    company: "AurigaIA",
+    position: "Full Stack Developer & Founding Engineer",
+    period: "October 2025 - Present",
+    location: "Remote",
+    description: [
+      "Built a full-stack multi-tenant SaaS platform for logistics management using Next.js 15, React 19, TypeScript, and Supabase",
+      "Architected authentication system with role-based permissions, OAuth integration, and tenant protection pattern for secure data isolation",
+      "Developed scalable backend with clean architecture and implemented logistics features (spot management, supplier services, automated notifications)",
+      "Designed modern, responsive UI with TailwindCSS and Radix UI, integrating TanStack Query for efficient state management",
+    ],
+    current: true,
+  },
+  {
     company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
-    position: "Junior Full Stack Developer",
+    position: "Full Stack Developer",
     period: "October 2024 - Present",
     location: "Barcelona, Catalonia, Spain",
     description: [
-      "Develop and maintain web applications using React and Next.js",
-      "Create reusable components and engaging user interfaces with Mantine, MaterialUI, and TailwindUI",
-      "Collaborate with the design team to transform prototypes into intuitive and functional user experiences",
-      "Work with databases and APIs, including GraphQL and Cypher",
-      "Write clean, scalable, and testable code following best practices",
-      "Actively participate in code reviews, sprint planning, and continuous project improvements",
+      "Developed enterprise-grade logistics platform with instant rate calculation engine using complex algorithms for freight pricing and Neo4j for graph-based routing optimization",
+      "Built comprehensive order management system with real-time tracking, automated invoicing via Holded integration, Stripe payments, and accounting modules for debt and statement management",
+      "Architected public REST API with ts-rest and GraphQL endpoints for third-party integrations, implementing rate limiting, API key authentication, and comprehensive monitoring with Datadog",
+      "Created complex UI components with Mantine and TailwindCSS including interactive dashboards, multi-step forms, data visualization with ApexCharts, real-time chat integration, and OpenAI-powered features",
     ],
     current: true,
   },
