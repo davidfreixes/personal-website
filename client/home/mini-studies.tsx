@@ -1,34 +1,11 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { BookOpen, Calendar } from "lucide-react";
+import { education } from "@/data/studies";
 
 export default function MiniStudies() {
-  const education = [
-    {
-      institution: "Universitat Oberta de Catalunya",
-      degree: "Bachelor's in Computer Engineering",
-      period: "September 2020 - July 2026",
-      status: "In Progress",
-    },
-    {
-      institution: "Universidad UDIMA",
-      degree: "Master's in Teacher Training for Secondary Education",
-      period: "February 2023 - February 2024",
-      status: "Completed",
-    },
-    {
-      institution: "Bootcamp Java Web Fullstack Developer",
-      degree: "Java Web Full‑Stack Developer (376h)",
-      period: "May 2024 - August 2024",
-      status: "Completed",
-    },
-    {
-      institution: "Universitat de Barcelona",
-      degree: "Bachelor's in Physical Activity and Sports Sciences",
-      period: "September 2017 - June 2021",
-      status: "Completed",
-    },
-  ];
+  // Get first 4 education entries
+  const miniEducation = education.slice(0, 4);
 
   return (
     <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
@@ -49,7 +26,7 @@ export default function MiniStudies() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {education.map((edu, idx) => (
+          {miniEducation.map((edu, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 16 }}

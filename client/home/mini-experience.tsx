@@ -3,28 +3,11 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Building2, Calendar } from "lucide-react";
+import { experiences } from "@/data/experience";
 
 export default function MiniExperience() {
-  const experiences = [
-    {
-      company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
-      position: "Junior Full Stack Developer",
-      period: "October 2024 - Present",
-      bullets: [
-        "React, Next.js, GraphQL, Cypher",
-        "UI components with Mantine, MUI, and Tailwind",
-      ],
-    },
-    {
-      company: "Menorca Yacht Brokers",
-      position: "IT Developer & Co-Owner",
-      period: "November 2024 - Present",
-      bullets: [
-        "Development and evolution of the official website",
-        "Technology management and continuous improvement",
-      ],
-    },
-  ];
+  // Get first 4 experiences
+  const miniExperiences = experiences.slice(0, 4);
 
   return (
     <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
@@ -45,7 +28,7 @@ export default function MiniExperience() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {experiences.map((exp, idx) => (
+          {miniExperiences.map((exp, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 16 }}
@@ -66,7 +49,7 @@ export default function MiniExperience() {
                 <span>{exp.period}</span>
               </div>
               <ul className="list-disc pl-5 space-y-1 text-slate-700">
-                {exp.bullets.map((b, i) => (
+                {exp.description.slice(0, 2).map((b, i) => (
                   <li key={i}>{b}</li>
                 ))}
               </ul>

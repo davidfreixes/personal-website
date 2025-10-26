@@ -2,110 +2,7 @@ import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Code, ExternalLink, Github, Rocket } from "lucide-react";
 import { useState } from "react";
-
-const projects = [
-  {
-    title: "AurigaAI",
-    description:
-      "Plataforma SaaS que automatiza cotizaciones, gestiona tarifas inteligentemente y comunica con clientes de forma automática",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Stripe",
-      "Sendgrid"
-    ],
-    status: "In Development",
-    category: "Full Stack",
-    image: "/img/aurigaia.webp",
-    live: "https://www.aurigaia.com/",
-  },
-  {
-    title: "Divuit Studio Clothing Store",
-    description:
-      "Fashion e-commerce with a minimalist design, dynamic product catalog, and an optimized shopping experience.",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Stripe",
-      "Shadcn UI",
-      "Resend",
-      "React Email",
-    ],
-    status: "In Development",
-    category: "Full Stack",
-    image: "/img/divuit-studio.webp",
-    live: "https://divuit-studio.vercel.app/",
-  },
-  {
-    title: "Personal Portfolio Website",
-    description:
-      "Modern portfolio website showcasing my development skills and projects with responsive design and smooth animations.",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Framer Motion",
-    ],
-    status: "Live",
-    category: "Web Development",
-    image: "/img/personal-website.webp",
-    live: "https://dfreixes.vercel.app/",
-  },
-  {
-    title: "Stabiaoil Company Website",
-    description:
-      "Corporate website for Stabiaoil company featuring modern design, company information, and professional presentation.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    status: "In Development",
-    category: "Web Development",
-    image: "/img/stabiaoil.webp",
-    live: "https://stabiaoil.vercel.app/",
-  },
-  {
-    title: "Menorca Yacht Brokers Website",
-    description:
-      "Official website for yacht brokerage company with modern design and yacht listing functionality.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    status: "Live",
-    category: "Web Development",
-    image: "/img/myb.webp",
-    live: "https://menorcabrokers.com",
-  },
-  {
-    title: "ENVIO x ENVIO Platform",
-    description:
-      "Digital freight forwarding platform with GraphQL APIs and modern UI components.",
-    technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
-    status: "In Development",
-    category: "Full Stack",
-    image: "/img/exe.webp",
-    live: "https://envioxenvio.es",
-  },
-  {
-    title: "Java REST API Project",
-    description:
-      "Full-stack web application built during Fundación Esplai bootcamp with Spring Boot and MySQL.",
-    technologies: ["Java", "Spring Boot", "MySQL", "React", "REST API"],
-    status: "Completed",
-    category: "Backend",
-    image: "/img/spent.webp",
-    github: "https://github.com/Jaranag/Spent-API",
-    live: "https://spent-alpha.vercel.app/",
-  },
-];
-
-const categories = [
-  "All",
-  "Web Development",
-  "Full Stack",
-  "Backend",
-  "Frontend",
-];
+import { projects, categories } from "@/data/projects";
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -161,10 +58,11 @@ export default function Projects() {
           {filteredProjects.map((project, index) => (
             <motion.div
               key={index}
+              onClick={() => window.open(project.live, "_blank")}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden hover:shadow-2xl transition-all duration-300"
+              className="group relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer block"
             >
               {/* {project.featured && (
                 <div className="absolute top-4 left-4 z-10">
@@ -229,12 +127,13 @@ export default function Projects() {
                   {project.technologies.length > 5 && (
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setExpandedTechs((prev) => ({
                           ...prev,
                           [index]: !prev[index],
-                        }))
-                      }
+                        }));
+                      }}
                       className="cursor-pointer hover:border-slate-300 px-3 py-1 text-sm rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
                     >
                       {expandedTechs[index]
@@ -248,19 +147,19 @@ export default function Projects() {
                   {project.github && (
                     <a
                       href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors duration-300"
                     >
                       <Github className="w-4 h-4" />
                       Code
                     </a>
                   )}
-                  <a
-                    href={project.live}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg transition-all duration-300"
-                  >
+                  <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg">
                     <ExternalLink className="w-4 h-4" />
                     Live
-                  </a>
+                  </div>
                 </div>
               </div>
             </motion.div>
