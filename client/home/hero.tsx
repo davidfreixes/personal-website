@@ -183,7 +183,7 @@ export default function Home() {
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 mb-4 sm:mb-6 xl:mb-6">
                   I am a full-stack developer focused on TypeScript, React, and
                   Next.js, building modern web applications with GraphQL and
-                  design systems (Mantine, MUI, and Tailwind). I combine product
+                  design systems (Shadcn, Mantine, MUI, and Tailwind). I combine product
                   mindset with hands-on engineering: I’m part of the ENVIO x
                   ENVIO team and co-founder/technical lead at Menorca Yacht
                   Brokers, where I drive the evolution of their website.
