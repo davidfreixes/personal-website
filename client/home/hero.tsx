@@ -84,7 +84,7 @@ export default function Home() {
                   {/* Profile image */}
                   <div className="relative w-full h-full rounded-full shadow-2xl p-1 bg-white">
                     <Image
-                      src="/img/david-freixes.webp"
+                      src="/img/david-freixes.jpg"
                       alt="David Freixes"
                       width={280}
                       height={280}
@@ -182,18 +182,18 @@ export default function Home() {
                 </h2>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 mb-4 sm:mb-6 xl:mb-6">
                   I am a full-stack developer focused on TypeScript, React, and
-                  Next.js, building modern web applications with GraphQL and design
-                  systems (Mantine, MUI, and Tailwind). I combine product mindset
-                  with hands-on engineering: I’m part of the ENVIO x ENVIO team and
-                  co-founder/technical lead at Menorca Yacht Brokers, where I drive
-                  the evolution of their website.
+                  Next.js, building modern web applications with GraphQL and
+                  design systems (Mantine, MUI, and Tailwind). I combine product
+                  mindset with hands-on engineering: I’m part of the ENVIO x
+                  ENVIO team and co-founder/technical lead at Menorca Yacht
+                  Brokers, where I drive the evolution of their website.
                 </p>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 hidden xl:block">
-                  I come from a solid engineering foundation (UOC) and trained as a
-                  Java Full-Stack developer. My previous career and a Master’s in
-                  Teaching strengthen my communication, leadership, and continuous
-                  learning skills. My goal: build scalable, usable solutions with
-                  real-world impact.
+                  I come from a solid engineering foundation (UOC) and trained
+                  as a Java Full-Stack developer. My previous career and a
+                  Master’s in Teaching strengthen my communication, leadership,
+                  and continuous learning skills. My goal: build scalable,
+                  usable solutions with real-world impact.
                 </p>
               </div>
 
