@@ -208,7 +208,7 @@ export default function Home() {
                     Contact
                   </a>
                   <a
-                    href="/cv-david-freixes.pdf"
+                    href="/cv/david-freixes-cv.pdf"
                     download
                     className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 xl:py-4 bg-white/90 backdrop-blur-sm border border-slate-300 text-slate-700 hover:bg-white hover:shadow-xl font-semibold rounded-full shadow-lg transform hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base xl:text-lg"
                   >
