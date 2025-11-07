@@ -1,24 +1,22 @@
 "use client";
 
 import axios from "axios";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import type {
-  ChangeEvent,
-  MouseEvent as ReactMouseEvent,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ChangeEvent, MouseEvent as ReactMouseEvent } from "react";
 import { motion } from "framer-motion";
 import {
   Activity,
+  ArrowLeft,
   ArrowUpRight,
+  BarChart3,
+  CalendarRange,
   Flame,
   LoaderCircle,
+  Minus,
   RefreshCw,
+  TrendingDown,
+  TrendingUp,
+  Trophy,
   Zap,
 } from "lucide-react";
 
@@ -33,12 +31,75 @@ interface TooltipState {
   content: string;
 }
 
+interface ContributionInsights {
+  topDays: Array<{
+    date: string;
+    contributionCount: number;
+    color: string;
+  }>;
+  topWeeks: Array<{
+    firstDay: string;
+    total: number;
+  }>;
+  topMonths: Array<{
+    key: string;
+    label: string;
+    total: number;
+  }>;
+  weekdayAverages: Array<{
+    key: number;
+    label: string;
+    average: number;
+  }>;
+  longestBreak: {
+    length: number;
+    startDate?: string;
+    endDate?: string;
+  } | null;
+  recentActivity: {
+    currentTotal: number;
+    previousTotal: number;
+    difference: number;
+    trend: "up" | "down" | "flat";
+    changePercentage: number | null;
+  };
+}
+
 const dateFormatter = new Intl.DateTimeFormat("es-ES", {
   weekday: "long",
   year: "numeric",
   month: "long",
   day: "numeric",
 });
+
+const longDateFormatter = new Intl.DateTimeFormat("es-ES", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+const shortDateFormatter = new Intl.DateTimeFormat("es-ES", {
+  month: "short",
+  day: "numeric",
+});
+
+const monthFormatter = new Intl.DateTimeFormat("es-ES", {
+  month: "long",
+  year: "numeric",
+});
+
+const numberFormatter = new Intl.NumberFormat("es-ES");
+
+const percentageFormatter = new Intl.NumberFormat("es-ES", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+const weekdayLabelFormatter = new Intl.DateTimeFormat("es-ES", {
+  weekday: "long",
+});
+
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 function getTooltip(day: ContributionDay) {
   const formattedDate = dateFormatter.format(new Date(day.date));
@@ -63,6 +124,7 @@ export default function GithubActivity() {
   const [selectedYear, setSelectedYear] = useState(() =>
     new Date().getUTCFullYear()
   );
+  const [showDetails, setShowDetails] = useState(false);
   const controllerRef = useRef<AbortController | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState>({
@@ -128,6 +190,189 @@ export default function GithubActivity() {
     return data.weeks.flatMap((week) => week.contributionDays);
   }, [data]);
 
+  const insights = useMemo<ContributionInsights | null>(() => {
+    if (!data) return null;
+
+    const days = [...flattenedDays].sort(
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+    );
+
+    if (days.length === 0) {
+      return {
+        topDays: [],
+        topWeeks: [],
+        topMonths: [],
+        weekdayAverages: [],
+        longestBreak: null,
+        recentActivity: {
+          currentTotal: 0,
+          previousTotal: 0,
+          difference: 0,
+          trend: "flat",
+          changePercentage: null,
+        },
+      };
+    }
+
+    const topDays = days
+      .filter((day) => day.contributionCount > 0)
+      .sort((a, b) => {
+        if (b.contributionCount !== a.contributionCount) {
+          return b.contributionCount - a.contributionCount;
+        }
+        return new Date(b.date).getTime() - new Date(a.date).getTime();
+      })
+      .slice(0, 5);
+
+    const topWeeks = data.weeks
+      .map((week) => ({
+        firstDay: week.firstDay,
+        total: week.contributionDays.reduce(
+          (sum, day) => sum + day.contributionCount,
+          0
+        ),
+      }))
+      .filter((week) => week.total > 0)
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 3);
+
+    const monthTotals = new Map<
+      string,
+      { label: string; total: number; sortKey: number }
+    >();
+    days.forEach((day) => {
+      const date = new Date(day.date);
+      const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
+      const label = monthFormatter.format(date);
+      const sortKey = date.getUTCFullYear() * 12 + date.getUTCMonth();
+      const current = monthTotals.get(key);
+      if (!current) {
+        monthTotals.set(key, {
+          label,
+          total: day.contributionCount,
+          sortKey,
+        });
+      } else {
+        current.total += day.contributionCount;
+      }
+    });
+
+    const topMonths = Array.from(monthTotals, ([key, value]) => ({
+      key,
+      label: value.label,
+      total: value.total,
+      sortKey: value.sortKey,
+    }))
+      .filter((month) => month.total > 0)
+      .sort((a, b) => b.total - a.total || b.sortKey - a.sortKey)
+      .slice(0, 3)
+      .map(({ sortKey, ...rest }) => rest);
+
+    const weekdayTotals = Array.from({ length: 7 }, () => ({
+      total: 0,
+      count: 0,
+    }));
+
+    days.forEach((day) => {
+      const date = new Date(day.date);
+      const weekday = date.getUTCDay();
+      weekdayTotals[weekday].total += day.contributionCount;
+      weekdayTotals[weekday].count += 1;
+    });
+
+    const weekdayAverages = weekdayTotals
+      .map((value, index) => ({
+        key: index,
+        label: weekdayLabelFormatter
+          .format(new Date(Date.UTC(2023, 0, 1 + index)))
+          .replace(/^\w/, (c) => c.toUpperCase()),
+        average:
+          value.count === 0
+            ? 0
+            : Math.round((value.total / value.count) * 10) / 10,
+      }))
+      .sort((a, b) => b.average - a.average);
+
+    let longestBreak: ContributionInsights["longestBreak"] = null;
+    let currentBreakLength = 0;
+    let currentBreakStart: string | undefined;
+
+    days.forEach((day, index) => {
+      if (day.contributionCount === 0) {
+        currentBreakLength += 1;
+        if (!currentBreakStart) {
+          currentBreakStart = day.date;
+        }
+        const isLastDay = index === days.length - 1;
+        if (isLastDay && currentBreakLength > 0) {
+          longestBreak = {
+            length: currentBreakLength,
+            startDate: currentBreakStart,
+            endDate: day.date,
+          };
+        }
+      } else if (currentBreakLength > 0) {
+        if (!longestBreak || currentBreakLength > longestBreak.length) {
+          longestBreak = {
+            length: currentBreakLength,
+            startDate: currentBreakStart,
+            endDate: days[index - 1]?.date,
+          };
+        }
+        currentBreakLength = 0;
+        currentBreakStart = undefined;
+      }
+    });
+
+    const toDate = new Date(data.to);
+    const last30Start = new Date(toDate.getTime() - 29 * DAY_IN_MS);
+    const previous30Start = new Date(last30Start.getTime() - 30 * DAY_IN_MS);
+    const previous30End = new Date(last30Start.getTime() - DAY_IN_MS);
+
+    let currentTotal = 0;
+    let previousTotal = 0;
+
+    days.forEach((day) => {
+      const date = new Date(day.date);
+      const time = date.getTime();
+      if (time >= last30Start.getTime() && time <= toDate.getTime()) {
+        currentTotal += day.contributionCount;
+      } else if (
+        time >= previous30Start.getTime() &&
+        time <= previous30End.getTime()
+      ) {
+        previousTotal += day.contributionCount;
+      }
+    });
+
+    let trend: "up" | "down" | "flat" = "flat";
+    if (currentTotal > previousTotal) {
+      trend = "up";
+    } else if (currentTotal < previousTotal) {
+      trend = "down";
+    }
+
+    const difference = currentTotal - previousTotal;
+    const changePercentage =
+      previousTotal === 0
+        ? null
+        : Math.round((difference / previousTotal) * 1000) / 10;
+
+    return {
+      topDays,
+      topWeeks,
+      topMonths,
+      weekdayAverages,
+      longestBreak,
+      recentActivity: {
+        currentTotal,
+        previousTotal,
+        difference,
+        trend,
+        changePercentage,
+      },
+    };
+  }, [data, flattenedDays]);
   const dailyAverage = useMemo(() => {
     if (!data) return 0;
     const totalDays = flattenedDays.length || 1;
@@ -190,10 +435,7 @@ export default function GithubActivity() {
     setTooltip((prev) => ({ ...prev, visible: false }));
   }, []);
 
-  const currentYear = useMemo(
-    () => new Date().getUTCFullYear(),
-    []
-  );
+  const currentYear = useMemo(() => new Date().getUTCFullYear(), []);
 
   const yearOptions = useMemo(() => {
     const years: number[] = [];
@@ -335,101 +577,296 @@ export default function GithubActivity() {
               </div>
             )}
 
-            {state === "success" && data && (
-              <div className="space-y-6">
-                <div className="overflow-x-auto">
-                  <div className="min-w-[640px]">
-                    <div
-                      className="relative"
-                      ref={containerRef}
-                    >
-                      {tooltip.visible && (
-                        <div
-                          className="pointer-events-none absolute z-20 rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-xl"
-                          style={{
-                            left: tooltip.x,
-                            top: tooltip.y,
-                            maxWidth: 220,
-                          }}
-                        >
-                          {tooltip.content}
-                        </div>
-                      )}
-
-                      <div
-                        className="grid gap-1.5 pb-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500"
-                        style={{
-                          gridTemplateColumns: `repeat(${data.weeks.length}, minmax(0, 1fr))`,
+            {state === "success" && data && insights && (
+              <>
+                {showDetails ? (
+                  <div className="space-y-8">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <h3 className="text-2xl font-bold text-slate-900">
+                          Resumen detallado {selectedYear}
+                        </h3>
+                        <p className="text-slate-600">
+                          Explora tus patrones de contribución más allá del
+                          calendario térmico.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTooltip((prev) => ({ ...prev, visible: false }));
+                          setShowDetails(false);
                         }}
+                        className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
                       >
-                        {monthSpans.map((month, index) => (
-                          <div
-                            key={`${month.label}-${index}`}
-                            className="truncate"
-                            style={{ gridColumn: `span ${month.weeks}` }}
-                          >
-                            {month.label}
-                          </div>
-                        ))}
+                        <ArrowLeft className="h-4 w-4" />
+                        Volver al calendario
+                      </button>
+                    </div>
+
+                    <div className="grid gap-6 lg:grid-cols-2">
+                      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                        <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+                          <Trophy className="h-5 w-5 text-amber-500" />
+                          Top 5 días con más contribuciones
+                        </h4>
+                        {insights.topDays.length > 0 ? (
+                          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {insights.topDays.map((day, index) => (
+                              <li
+                                key={day.date}
+                                className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 text-sm"
+                              >
+                                <div className="flex items-center gap-3">
+                                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-semibold text-slate-600 shadow-sm">
+                                    #{index + 1}
+                                  </span>
+                                  <div>
+                                    <p className="font-medium text-slate-900">
+                                      {longDateFormatter.format(
+                                        new Date(day.date)
+                                      )}
+                                    </p>
+                                    <p className="text-xs text-slate-500">
+                                      {numberFormatter.format(
+                                        day.contributionCount
+                                      )}{" "}
+                                      contribuciones
+                                    </p>
+                                  </div>
+                                </div>
+                              </li>
+                            ))}
+                          </ol>
+                        ) : (
+                          <p className="text-sm text-slate-500">
+                            Aún no hay días destacados en este periodo.
+                          </p>
+                        )}
                       </div>
 
-                      <div
-                        className="grid gap-1.5"
-                        style={{
-                          gridTemplateColumns: `repeat(${data.weeks.length}, minmax(0, 1fr))`,
+                      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                        <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+                          <CalendarRange className="h-5 w-5 text-blue-500" />
+                          Top semanas y meses
+                        </h4>
+                        <div className="grid gap-6 md:grid-cols-2">
+                          <div>
+                            <h5 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                              Semanas
+                            </h5>
+                            {insights.topWeeks.length > 0 ? (
+                              <ul className="space-y-2 text-sm">
+                                {insights.topWeeks.map((week) => {
+                                  const start = new Date(week.firstDay);
+                                  const end = new Date(
+                                    start.getTime() + 6 * DAY_IN_MS
+                                  );
+                                  return (
+                                    <li
+                                      key={week.firstDay}
+                                      className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2"
+                                    >
+                                      <span className="text-slate-600">
+                                        {shortDateFormatter.format(start)} –{" "}
+                                        {shortDateFormatter.format(end)}
+                                      </span>
+                                      <span className="font-semibold text-slate-900">
+                                        {numberFormatter.format(week.total)}
+                                      </span>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            ) : (
+                              <p className="text-sm text-slate-500">
+                                No hay semanas destacadas todavía.
+                              </p>
+                            )}
+                          </div>
+                          <div>
+                            <h5 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                              Meses
+                            </h5>
+                            {insights.topMonths.length > 0 ? (
+                              <ul className="space-y-2 text-sm">
+                                {insights.topMonths.map((month) => (
+                                  <li
+                                    key={month.key}
+                                    className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2"
+                                  >
+                                    <span className="text-slate-600">
+                                      {month.label}
+                                    </span>
+                                    <span className="font-semibold text-slate-900">
+                                      {numberFormatter.format(month.total)}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <p className="text-sm text-slate-500">
+                                Sin meses con actividad relevante.
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                      <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+                        <Activity className="h-5 w-5 text-emerald-500" />
+                        Promedio de contribuciones por día de la semana
+                      </h4>
+                      {insights.weekdayAverages.length > 0 ? (
+                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                          {insights.weekdayAverages.map((weekday) => (
+                            <div
+                              key={weekday.key}
+                              className="rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3"
+                            >
+                              <p className="text-sm font-semibold text-slate-900">
+                                {weekday.label}
+                              </p>
+                              <p className="text-xs text-slate-500">
+                                {weekday.average.toLocaleString("es-ES", {
+                                  minimumFractionDigits: 1,
+                                  maximumFractionDigits: 1,
+                                })}{" "}
+                                contribuciones de media
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-slate-500">
+                          No hay suficientes datos para calcular el promedio.
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTooltip((prev) => ({ ...prev, visible: false }));
+                          setShowDetails(false);
                         }}
+                        className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
                       >
-                        {data.weeks.map((week, weekIndex) => (
+                        <ArrowLeft className="h-4 w-4" />
+                        Volver al calendario
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    <div className="overflow-x-auto">
+                      <div className="min-w-[640px]">
+                        <div className="relative" ref={containerRef}>
+                          {tooltip.visible && (
+                            <div
+                              className="pointer-events-none absolute z-20 rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-xl"
+                              style={{
+                                left: tooltip.x,
+                                top: tooltip.y,
+                                maxWidth: 220,
+                              }}
+                            >
+                              {tooltip.content}
+                            </div>
+                          )}
+
                           <div
-                            key={`week-${weekIndex}`}
-                            className="flex flex-col gap-1.5"
+                            className="grid gap-1.5 pb-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+                            style={{
+                              gridTemplateColumns: `repeat(${data.weeks.length}, minmax(0, 1fr))`,
+                            }}
                           >
-                            {week.contributionDays.map((day, dayIndex) => (
+                            {monthSpans.map((month, index) => (
                               <div
-                                key={`day-${weekIndex}-${dayIndex}`}
-                                role="presentation"
-                                aria-label={getTooltip(day)}
-                                className="h-3.5 w-3.5 rounded-md border border-slate-200/40 transition-transform duration-150 ease-out hover:scale-110"
-                                style={{ backgroundColor: day.color }}
-                                onMouseEnter={(event) =>
-                                  handleDayEnter(event, day)
-                                }
-                                onMouseMove={(event) =>
-                                  handleDayMove(event, day)
-                                }
-                                onMouseLeave={handleDayLeave}
-                              />
+                                key={`${month.label}-${index}`}
+                                className="truncate"
+                                style={{ gridColumn: `span ${month.weeks}` }}
+                              >
+                                {month.label}
+                              </div>
                             ))}
                           </div>
-                        ))}
+
+                          <div
+                            className="grid gap-1.5 overflow-y-hidden h-36"
+                            style={{
+                              gridTemplateColumns: `repeat(${data.weeks.length}, minmax(0, 1fr))`,
+                            }}
+                          >
+                            {data.weeks.map((week, weekIndex) => (
+                              <div
+                                key={`week-${weekIndex}`}
+                                className="flex flex-col gap-1.5"
+                              >
+                                {week.contributionDays.map((day, dayIndex) => (
+                                  <div
+                                    key={`day-${weekIndex}-${dayIndex}`}
+                                    role="presentation"
+                                    aria-label={getTooltip(day)}
+                                    className="h-3.5 w-3.5 rounded-md border border-slate-200/40 transition-transform duration-150 ease-out hover:scale-110"
+                                    style={{ backgroundColor: day.color }}
+                                    onMouseEnter={(event) =>
+                                      handleDayEnter(event, day)
+                                    }
+                                    onMouseMove={(event) =>
+                                      handleDayMove(event, day)
+                                    }
+                                    onMouseLeave={handleDayLeave}
+                                  />
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-slate-600">
-                  <div className="flex items-center gap-3">
-                    <span className="text-slate-500">Menos</span>
-                    <div className="flex items-center gap-1">
-                      <span className="h-3 w-6 rounded-sm border border-slate-200/60 bg-slate-200" />
-                      {data.colors.map((color, index) => (
-                        <span
-                          key={`legend-${index}`}
-                          className="h-3 w-6 rounded-sm border border-slate-200/60"
-                          style={{ backgroundColor: color }}
-                        />
-                      ))}
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-slate-600">
+                      <div className="flex items-center gap-3">
+                        <span className="text-slate-500">Menos</span>
+                        <div className="flex items-center gap-1">
+                          <span className="h-3 w-6 rounded-sm border border-slate-200/60 bg-slate-200" />
+                          {data.colors.map((color, index) => (
+                            <span
+                              key={`legend-${index}`}
+                              className="h-3 w-6 rounded-sm border border-slate-200/60"
+                              style={{ backgroundColor: color }}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-slate-500">Más</span>
+                      </div>
+                      <div className="text-slate-500">
+                        Promedio diario:{" "}
+                        <span className="font-semibold text-slate-700">
+                          {dailyAverage} contribuciones
+                        </span>
+                      </div>
                     </div>
-                    <span className="text-slate-500">Más</span>
+
+                    <div className="flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTooltip((prev) => ({ ...prev, visible: false }));
+                          setShowDetails(true);
+                        }}
+                        className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-900"
+                      >
+                        Ver más detalles
+                        <ArrowUpRight className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="text-slate-500">
-                    Promedio diario:{" "}
-                    <span className="font-semibold text-slate-700">
-                      {dailyAverage} contribuciones
-                    </span>
-                  </div>
-                </div>
-              </div>
+                )}
+              </>
             )}
           </div>
         </motion.div>
