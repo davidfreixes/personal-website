@@ -50,16 +50,6 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
               className="flex items-center space-x-3"
               href={NAVIGATION_LINKS.HOME}
             >
-              <div className="relative group">
-                <div className="w-12 h-12 bg-blue-600 bg-gradient-to-br from-blue-500 via-purple-600 to-indigo-700 rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border border-white/20">
-                  <span className="text-white font-medium text-xl tracking-tight drop-shadow-sm">
-                    DF
-                  </span>
-                  {/* Subtle glow effect */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-purple-500/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-                <div className="absolute inset-0 rounded-full border-2 border-blue-400/0 group-hover:border-blue-400/50 transition-all duration-300 animate-pulse"></div>
-              </div>
               <div>
                 <h1
                   className={`font-bold leading-tight ${

@@ -1,5 +1,3 @@
-"use client";
-
 import axios from "axios";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, MouseEvent as ReactMouseEvent } from "react";
