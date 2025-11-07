@@ -8,7 +8,10 @@ import {
   useRef,
   useState,
 } from "react";
-import type { MouseEvent as ReactMouseEvent } from "react";
+import type {
+  ChangeEvent,
+  MouseEvent as ReactMouseEvent,
+} from "react";
 import { motion } from "framer-motion";
 import {
   Activity,
@@ -47,10 +50,19 @@ function getTooltip(day: ContributionDay) {
   return `${contributions} • ${formattedDate}`;
 }
 
+function getDateRangeForYear(year: number) {
+  const from = new Date(Date.UTC(year, 0, 1));
+  const to = new Date(Date.UTC(year + 1, 0, 1));
+  return { from, to };
+}
+
 export default function GithubActivity() {
   const [state, setState] = useState<FetchState>("loading");
   const [data, setData] = useState<ContributionCalendar | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selectedYear, setSelectedYear] = useState(() =>
+    new Date().getUTCFullYear()
+  );
   const controllerRef = useRef<AbortController | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState>({
@@ -60,7 +72,7 @@ export default function GithubActivity() {
     content: "",
   });
 
-  const fetchContributions = useCallback(async () => {
+  const fetchContributions = useCallback(async (year: number) => {
     controllerRef.current?.abort();
     const controller = new AbortController();
     controllerRef.current = controller;
@@ -69,11 +81,17 @@ export default function GithubActivity() {
     setError(null);
 
     try {
+      const { from, to } = getDateRangeForYear(year);
       const response = await axios.get<ContributionCalendar>(
         "/api/github/contributions",
-        { signal: controller.signal }
+        {
+          signal: controller.signal,
+          params: {
+            from: from.toISOString(),
+            to: to.toISOString(),
+          },
+        }
       );
-      console.log("response.data", response.data);
       setData(response.data);
       setState("success");
     } catch (err) {
@@ -88,12 +106,12 @@ export default function GithubActivity() {
   }, []);
 
   useEffect(() => {
-    fetchContributions();
+    fetchContributions(selectedYear);
 
     return () => {
       controllerRef.current?.abort();
     };
-  }, [fetchContributions]);
+  }, [fetchContributions, selectedYear]);
 
   const monthSpans = useMemo(() => {
     if (!data) return [];
@@ -117,7 +135,7 @@ export default function GithubActivity() {
   }, [data, flattenedDays]);
 
   const handleRetry = () => {
-    fetchContributions();
+    fetchContributions(selectedYear);
   };
 
   const updateTooltipPosition = useCallback(
@@ -172,6 +190,25 @@ export default function GithubActivity() {
     setTooltip((prev) => ({ ...prev, visible: false }));
   }, []);
 
+  const currentYear = useMemo(
+    () => new Date().getUTCFullYear(),
+    []
+  );
+
+  const yearOptions = useMemo(() => {
+    const years: number[] = [];
+    for (let year = currentYear; year >= currentYear - 4; year -= 1) {
+      years.push(year);
+    }
+    return years;
+  }, [currentYear]);
+
+  const handleYearChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const year = Number.parseInt(event.target.value, 10);
+    if (Number.isNaN(year)) return;
+    setSelectedYear(year);
+  };
+
   return (
     <section className="py-20 bg-gradient-to-br from-slate-50 via-blue-50/60 to-purple-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -192,19 +229,35 @@ export default function GithubActivity() {
                   </h2>
                 </div>
                 <p className="mt-2 text-slate-100/80">
-                  Visualiza tu ritmo de contribuciones de los últimos 12 meses,
-                  inspirado en el calendario oficial de GitHub.
+                  Visualiza tus contribuciones anuales con el estilo del
+                  calendario oficial de GitHub.
                 </p>
               </div>
-              <a
-                href="https://github.com/davidfreixes"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500 text-sm font-semibold shadow-lg hover:bg-emerald-400 transition-colors"
-              >
-                <span>Ver perfil</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-col items-end gap-3 sm:flex-row sm:items-center">
+                <label className="flex items-center gap-2 text-sm text-slate-200">
+                  <span>Año</span>
+                  <select
+                    value={selectedYear}
+                    onChange={handleYearChange}
+                    className="cursor-pointer rounded-full border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow-inner outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30"
+                  >
+                    {yearOptions.map((year) => (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <a
+                  href="https://github.com/davidfreixes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold shadow-lg transition-colors hover:bg-emerald-400"
+                >
+                  <span>Ver perfil</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
 
