@@ -1,6 +1,7 @@
 "use client";
 
 import Hero from "@/client/home/hero";
+import GithubActivity from "@/client/home/github-activity";
 import MiniContact from "@/client/home/mini-contact";
 import MiniExperience from "@/client/home/mini-experience";
 import MiniProjects from "@/client/home/mini-projects";
@@ -32,6 +33,7 @@ export default function Home() {
       <Header isScrolled={isScrolled} />
       <Hero />
       <Skills />
+      <GithubActivity />
       <MiniExperience />
       <MiniProjects />
       <MiniStudies />

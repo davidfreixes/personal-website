@@ -88,6 +88,7 @@ export default function Home() {
                       alt="David Freixes"
                       width={280}
                       height={280}
+                      priority
                       className="w-full h-full rounded-full object-cover"
                     />
                   </div>
