@@ -18,8 +18,14 @@ export default function Skills() {
   ];
 
   return (
-    <section className="py-20 bg-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#eef3ff] to-[#e0f2fe]" />
+        <div className="absolute top-[-25%] left-[-5%] h-72 w-72 rounded-full blur-3xl bg-indigo-200/50" />
+        <div className="absolute bottom-[-30%] right-[-10%] h-[22rem] w-[22rem] rounded-full blur-3xl bg-cyan-200/45" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgba(79,70,229,0.12),transparent_55%)]" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,7 +63,7 @@ export default function Skills() {
                     src={skill.logo || "/placeholder.svg"}
                     alt={`${skill.name} logo`}
                     width={50}
-                    height={50} 
+                    height={50}
                     className="mb-2"
                   />
                 </div>

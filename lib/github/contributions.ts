@@ -156,8 +156,6 @@ export async function fetchContributionCalendar({
       },
     }
   );
-  console.log("response", response.data);
-
   const calendar =
     response.data.data.user?.contributionsCollection.contributionCalendar;
 

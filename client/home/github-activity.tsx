@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   BarChart3,
   CalendarRange,
+  ChevronDown,
   Flame,
   LoaderCircle,
   Minus,
@@ -450,16 +451,22 @@ export default function GithubActivity() {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-br from-slate-50 via-blue-50/60 to-purple-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#eef3ff] to-[#e0f2fe]" />
+        <div className="absolute top-[-25%] left-[-8%] h-72 w-72 rounded-full blur-3xl bg-indigo-200/45" />
+        <div className="absolute bottom-[-30%] right-[-12%] h-[26rem] w-[26rem] rounded-full blur-3xl bg-sky-200/50" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_30%,rgba(14,165,233,0.12),transparent_60%)]" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-white/80 backdrop-blur rounded-3xl shadow-xl border border-slate-100 overflow-hidden"
+          className="glass-panel rounded-3xl shadow-[0_24px_60px_rgba(15,23,42,0.16)] overflow-hidden"
         >
-          <div className="px-6 sm:px-8 py-8 border-b border-slate-100 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white">
+          <div className="px-6 sm:px-8 py-8 border-b border-white/40 bg-gradient-to-r from-indigo-600 via-sky-500 to-cyan-400 text-white">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
               <div>
                 <div className="flex items-center gap-3">
@@ -476,23 +483,26 @@ export default function GithubActivity() {
               <div className="flex flex-col items-end gap-3 sm:flex-row sm:items-center">
                 <label className="flex items-center gap-2 text-sm text-slate-200">
                   <span>Año</span>
-                  <select
-                    value={selectedYear}
-                    onChange={handleYearChange}
-                    className="cursor-pointer rounded-full border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow-inner outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30"
-                  >
-                    {yearOptions.map((year) => (
-                      <option key={year} value={year}>
-                        {year}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={selectedYear}
+                      onChange={handleYearChange}
+                      className="appearance-none cursor-pointer rounded-full border border-slate-700 bg-slate-800 pl-4 pr-8 py-2 text-sm font-semibold text-white shadow-inner outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30"
+                    >
+                      {yearOptions.map((year) => (
+                        <option key={year} value={year}>
+                          {year}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-300" />
+                  </div>
                 </label>
                 <a
                   href="https://github.com/davidfreixes"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold shadow-lg transition-colors hover:bg-emerald-400"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-800 px-4 py-2 text-sm font-semibold shadow-lg transition-colors hover:bg-emerald-400"
                 >
                   <span>Ver perfil</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -503,7 +513,7 @@ export default function GithubActivity() {
 
           <div className="px-6 sm:px-8 py-10">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+              <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                 <div className="flex items-center gap-3 mb-4">
                   <Zap className="w-6 h-6 text-emerald-500" />
                   <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
@@ -517,7 +527,7 @@ export default function GithubActivity() {
                   En los últimos 12 meses
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+              <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                 <div className="flex items-center gap-3 mb-4">
                   <Flame className="w-6 h-6 text-orange-500" />
                   <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
@@ -531,7 +541,7 @@ export default function GithubActivity() {
                   Última secuencia sin interrupciones
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+              <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                 <div className="flex items-center gap-3 mb-4">
                   <Activity className="w-6 h-6 text-blue-500" />
                   <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
@@ -595,7 +605,7 @@ export default function GithubActivity() {
                           setTooltip((prev) => ({ ...prev, visible: false }));
                           setShowDetails(false);
                         }}
-                        className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
+                        className="cursor-pointer inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
                       >
                         <ArrowLeft className="h-4 w-4" />
                         Volver al calendario
@@ -603,7 +613,7 @@ export default function GithubActivity() {
                     </div>
 
                     <div className="grid gap-6 lg:grid-cols-2">
-                      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                      <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                         <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
                           <Trophy className="h-5 w-5 text-amber-500" />
                           Top 5 días con más contribuciones
@@ -613,7 +623,7 @@ export default function GithubActivity() {
                             {insights.topDays.map((day, index) => (
                               <li
                                 key={day.date}
-                                className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 text-sm"
+                                className="flex items-center justify-between rounded-xl border border-white/40 bg-white/70 px-4 py-3 text-sm shadow-sm"
                               >
                                 <div className="flex items-center gap-3">
                                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-semibold text-slate-600 shadow-sm">
@@ -643,7 +653,7 @@ export default function GithubActivity() {
                         )}
                       </div>
 
-                      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                      <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                         <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
                           <CalendarRange className="h-5 w-5 text-blue-500" />
                           Top semanas y meses
@@ -663,7 +673,7 @@ export default function GithubActivity() {
                                   return (
                                     <li
                                       key={week.firstDay}
-                                      className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2"
+                                      className="flex items-center justify-between rounded-lg border border-white/40 bg-white/70 px-3 py-2 shadow-sm"
                                     >
                                       <span className="text-slate-600">
                                         {shortDateFormatter.format(start)} –{" "}
@@ -691,7 +701,7 @@ export default function GithubActivity() {
                                 {insights.topMonths.map((month) => (
                                   <li
                                     key={month.key}
-                                    className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2"
+                                    className="flex items-center justify-between rounded-lg border border-white/40 bg-white/70 px-3 py-2 shadow-sm"
                                   >
                                     <span className="text-slate-600">
                                       {month.label}
@@ -712,7 +722,7 @@ export default function GithubActivity() {
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                    <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                       <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
                         <Activity className="h-5 w-5 text-emerald-500" />
                         Promedio de contribuciones por día de la semana
@@ -722,7 +732,7 @@ export default function GithubActivity() {
                           {insights.weekdayAverages.map((weekday) => (
                             <div
                               key={weekday.key}
-                              className="rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3"
+                              className="rounded-xl border border-white/40 bg-white/70 px-4 py-3 shadow-sm"
                             >
                               <p className="text-sm font-semibold text-slate-900">
                                 {weekday.label}
@@ -750,7 +760,7 @@ export default function GithubActivity() {
                           setTooltip((prev) => ({ ...prev, visible: false }));
                           setShowDetails(false);
                         }}
-                        className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
+                        className="cursor-pointer inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
                       >
                         <ArrowLeft className="h-4 w-4" />
                         Volver al calendario
@@ -856,7 +866,7 @@ export default function GithubActivity() {
                           setTooltip((prev) => ({ ...prev, visible: false }));
                           setShowDetails(true);
                         }}
-                        className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-900"
+                        className="cursor-pointer inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
                       >
                         Ver más detalles
                         <ArrowUpRight className="h-4 w-4" />

@@ -14,9 +14,15 @@ export default function Studies() {
   return (
     <section
       id="studies"
-      className="min-h-screen py-20 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100"
+      className="relative min-h-screen py-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#eef3ff] to-[#e0f2fe]"></div>
+        <div className="absolute top-[-25%] right-[-10%] h-80 w-80 rounded-full blur-3xl bg-indigo-200/50"></div>
+        <div className="absolute bottom-[-30%] left-[10%] h-[24rem] w-[24rem] rounded-full blur-3xl bg-sky-200/45"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(79,70,229,0.12),transparent_60%)]"></div>
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -73,7 +79,7 @@ export default function Studies() {
                   ></div>
 
                   <div className="md:ml-20">
-                    <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-8 hover:shadow-2xl transition-all duration-300">
+                    <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
                       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-4">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
@@ -134,7 +140,7 @@ export default function Studies() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
-                className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-6 hover:shadow-2xl transition-all duration-300"
+                className="glass-panel rounded-2xl p-6 hover:shadow-[0_26px_55px_rgba(15,23,42,0.18)] transition-all duration-300"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div>
@@ -167,7 +173,7 @@ export default function Studies() {
             <h2 className="text-3xl font-bold text-slate-900">Languages</h2>
           </div>
 
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-8">
+          <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {languages.map((lang, index) => (
                 <motion.div

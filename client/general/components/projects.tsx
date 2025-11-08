@@ -18,8 +18,14 @@ export default function Projects() {
       : projects.filter((project) => project.category === selectedCategory);
 
   return (
-    <section id="projects" className="min-h-screen py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="relative min-h-screen py-20 overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#f3f7ff] to-[#e0f2fe]"></div>
+        <div className="absolute top-[-20%] left-[15%] h-72 w-72 rounded-full blur-3xl bg-indigo-100/55"></div>
+        <div className="absolute bottom-[-30%] right-[5%] h-[24rem] w-[24rem] rounded-full blur-3xl bg-sky-200/45"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(14,165,233,0.12),transparent_60%)]"></div>
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -43,8 +49,8 @@ export default function Projects() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-6 py-2 rounded-full font-medium transition-all duration-300 cursor-pointer ${
                   selectedCategory === category
-                    ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_30px_rgba(79,70,229,0.28)] hover:-translate-y-0.5"
+                    : "glow-border bg-white/70 text-slate-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(79,70,229,0.15)]"
                 }`}
               >
                 {category}
@@ -62,7 +68,7 @@ export default function Projects() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer block"
+              className="group relative glass-panel rounded-2xl overflow-hidden hover:shadow-[0_28px_60px_rgba(15,23,42,0.2)] transition-all duration-300 cursor-pointer block"
             >
               {/* {project.featured && (
                 <div className="absolute top-4 left-4 z-10">
@@ -73,37 +79,37 @@ export default function Projects() {
                 </div>
               )} */}
 
-              <div className="aspect-video bg-gradient-to-br from-slate-100 to-slate-200 relative overflow-hidden">
+              <div className="aspect-video relative overflow-hidden">
                 <img
                   src={project.image || "/placeholder.svg"}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
 
               <div className="p-6">
                 <div className="flex justify-between items-center gap-2 mb-3">
                   <div className="flex justify-between items-center gap-2">
                     <Code className="w-4 h-4 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-600">
+                    <span className="text-sm font-medium text-indigo-500">
                       {project.category}
                     </span>
                   </div>
                   <div
                     className={`px-3 py-1 text-sm font-medium rounded-full ${
                       project.status === "Live"
-                        ? "bg-green-100 text-green-800"
+                        ? "bg-emerald-100 text-emerald-700"
                         : project.status === "In Development"
-                        ? "bg-blue-100 text-blue-800"
-                        : "bg-slate-100 text-slate-800"
+                        ? "bg-sky-100 text-sky-700"
+                        : "bg-slate-100 text-slate-700"
                     }`}
                   >
                     {project.status}
                   </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
+                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-500 transition-colors duration-300">
                   {project.title}
                 </h3>
 
@@ -118,7 +124,7 @@ export default function Projects() {
                   ).map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="px-3 py-1 bg-slate-100 text-slate-700 text-sm rounded-full"
+                      className="px-3 py-1 bg-white/70 text-slate-700 text-sm rounded-full shadow-sm"
                     >
                       {tech}
                     </span>
@@ -134,7 +140,7 @@ export default function Projects() {
                           [index]: !prev[index],
                         }));
                       }}
-                      className="cursor-pointer hover:border-slate-300 px-3 py-1 text-sm rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
+                      className="cursor-pointer px-3 py-1 text-sm rounded-full glow-border bg-white/60 text-slate-700 hover:-translate-y-0.5 transition-all duration-300"
                     >
                       {expandedTechs[index]
                         ? "Ver menos"
@@ -150,13 +156,13 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors duration-300"
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg glow-border bg-white/85 text-slate-900 hover:-translate-y-0.5 transition-all duration-300"
                     >
                       <Github className="w-4 h-4" />
                       Code
                     </a>
                   )}
-                  <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg">
+                  <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_30px_rgba(79,70,229,0.28)] group-hover:shadow-[0_18px_40px_rgba(79,70,229,0.32)] transition-all duration-300">
                     <ExternalLink className="w-4 h-4" />
                     Live
                   </div>
@@ -173,7 +179,7 @@ export default function Projects() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="text-center"
         >
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-100">
+          <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <Rocket className="w-12 h-12 text-blue-600 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-slate-900 mb-4">
               Let's Build Something Amazing Together
@@ -185,7 +191,7 @@ export default function Projects() {
             </p>
             <a
               href={NAVIGATION_LINKS.CONTACT}
-              className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
+              className="inline-flex items-center px-8 py-4 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
             >
               <ExternalLink className="w-5 h-5 mr-2" />
               Start a Project

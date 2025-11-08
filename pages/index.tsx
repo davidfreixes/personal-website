@@ -32,12 +32,14 @@ export default function Home() {
     <>
       <Header isScrolled={isScrolled} />
       <Hero />
-      <Skills />
-      <GithubActivity />
-      <MiniExperience />
-      <MiniProjects />
-      <MiniStudies />
-      <MiniContact />
+      <div className="bg-gradient-to-br from-white via-[#eef3ff] to-[#e0f2fe]">
+        <Skills />
+        <GithubActivity />
+        <MiniExperience />
+        <MiniProjects />
+        <MiniStudies />
+        <MiniContact />
+      </div>
       <Footer />
     </>
   );
