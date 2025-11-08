@@ -2,6 +2,7 @@ import axios from "axios";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, MouseEvent as ReactMouseEvent } from "react";
 import { motion } from "framer-motion";
+import { Chart } from "react-google-charts";
 import {
   Activity,
   ArrowLeft,
@@ -71,12 +72,6 @@ const dateFormatter = new Intl.DateTimeFormat("es-ES", {
   day: "numeric",
 });
 
-const longDateFormatter = new Intl.DateTimeFormat("es-ES", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
-
 const shortDateFormatter = new Intl.DateTimeFormat("es-ES", {
   month: "short",
   day: "numeric",
@@ -88,6 +83,12 @@ const monthFormatter = new Intl.DateTimeFormat("es-ES", {
 });
 
 const numberFormatter = new Intl.NumberFormat("es-ES");
+
+const numericDateFormatter = new Intl.DateTimeFormat("es-ES", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
 
 const percentageFormatter = new Intl.NumberFormat("es-ES", {
   minimumFractionDigits: 1,
@@ -124,6 +125,8 @@ export default function GithubActivity() {
     new Date().getUTCFullYear()
   );
   const [showDetails, setShowDetails] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
   const controllerRef = useRef<AbortController | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState>({
@@ -173,6 +176,34 @@ export default function GithubActivity() {
       controllerRef.current?.abort();
     };
   }, [fetchContributions, selectedYear]);
+
+  useEffect(() => {
+    const hasWindow = typeof window !== "undefined";
+    setIsClient(hasWindow);
+    if (!hasWindow) {
+      return;
+    }
+
+    const mediaQuery = window.matchMedia("(max-width: 640px)");
+    const handleMediaChange = (event: MediaQueryListEvent) => {
+      setIsSmallScreen(event.matches);
+    };
+
+    setIsSmallScreen(mediaQuery.matches);
+
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", handleMediaChange);
+    } else if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(handleMediaChange);
+    }
+    return () => {
+      if (typeof mediaQuery.removeEventListener === "function") {
+        mediaQuery.removeEventListener("change", handleMediaChange);
+      } else if (typeof mediaQuery.removeListener === "function") {
+        mediaQuery.removeListener(handleMediaChange);
+      }
+    };
+  }, []);
 
   const monthSpans = useMemo(() => {
     if (!data) return [];
@@ -450,6 +481,104 @@ export default function GithubActivity() {
     setSelectedYear(year);
   };
 
+  const topDaysChartData = useMemo(() => {
+    if (!insights || insights.topDays.length === 0) return null;
+
+    return [
+      ["Fecha", "Contribuciones", { role: "style" }],
+      ...insights.topDays.map((day) => [
+        numericDateFormatter.format(new Date(day.date)),
+        day.contributionCount,
+        day.color || "#0ea5e9",
+      ]),
+    ];
+  }, [insights]);
+
+  const topDaysChartOptions = useMemo(
+    () => ({
+      legend: { position: "none" as const },
+      backgroundColor: "transparent",
+      chartArea: { width: "70%", height: "70%", left: 70, right: 16 },
+      bar: { groupWidth: "60%" },
+      hAxis: {
+        minValue: 0,
+        gridlines: { color: "transparent" },
+        textStyle: { color: "#475569", fontSize: 11 },
+      },
+      vAxis: {
+        textStyle: { color: "#1e293b", fontSize: 12 },
+      },
+      colors: ["#0ea5e9"],
+    }),
+    []
+  );
+
+  const topWeeksChartData = useMemo(() => {
+    if (!insights || insights.topWeeks.length === 0) return null;
+
+    return [
+      ["Semana", "Contribuciones"],
+      ...insights.topWeeks.map((week) => {
+        const start = new Date(week.firstDay);
+        const end = new Date(start.getTime() + 6 * DAY_IN_MS);
+        return [
+          `${shortDateFormatter.format(start)} – ${shortDateFormatter.format(
+            end
+          )}`,
+          week.total,
+        ];
+      }),
+    ];
+  }, [insights]);
+
+  const topWeeksChartOptions = useMemo(
+    () => ({
+      legend: { position: "none" as const },
+      backgroundColor: "transparent",
+      chartArea: { width: "80%", height: "70%" },
+      hAxis: {
+        textStyle: { color: "#1e293b", fontSize: 12 },
+      },
+      vAxis: {
+        minValue: 0,
+        gridlines: { color: "transparent" },
+        textStyle: { color: "#475569", fontSize: 11 },
+      },
+      colors: ["#22c55e"],
+    }),
+    []
+  );
+
+  const weekdayAverageChartData = useMemo(() => {
+    if (!insights || insights.weekdayAverages.length === 0) return null;
+
+    return [
+      ["Día", "Promedio"],
+      ...insights.weekdayAverages.map((weekday) => [
+        weekday.label,
+        weekday.average,
+      ]),
+    ];
+  }, [insights]);
+
+  const weekdayAverageChartOptions = useMemo(
+    () => ({
+      backgroundColor: "transparent",
+      chartArea: { width: "70%", height: "75%" },
+      legend: { position: "none" as const },
+      hAxis: {
+        minValue: 0,
+        textStyle: { color: "#475569", fontSize: 11 },
+        gridlines: { color: "transparent" },
+      },
+      vAxis: {
+        textStyle: { color: "#1e293b", fontSize: 12 },
+      },
+      colors: ["#6366f1"],
+    }),
+    []
+  );
+
   return (
     <section className="relative py-20 overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -619,33 +748,48 @@ export default function GithubActivity() {
                           Top 5 días con más contribuciones
                         </h4>
                         {insights.topDays.length > 0 ? (
-                          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            {insights.topDays.map((day, index) => (
-                              <li
-                                key={day.date}
-                                className="flex items-center justify-between rounded-xl border border-white/40 bg-white/70 px-4 py-3 text-sm shadow-sm"
-                              >
-                                <div className="flex items-center gap-3">
-                                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-semibold text-slate-600 shadow-sm">
-                                    #{index + 1}
-                                  </span>
-                                  <div>
-                                    <p className="font-medium text-slate-900">
-                                      {longDateFormatter.format(
-                                        new Date(day.date)
-                                      )}
-                                    </p>
-                                    <p className="text-xs text-slate-500">
-                                      {numberFormatter.format(
-                                        day.contributionCount
-                                      )}{" "}
-                                      contribuciones
-                                    </p>
-                                  </div>
+                          isClient && !isSmallScreen && topDaysChartData ? (
+                            <Chart
+                              chartType="BarChart"
+                              width="100%"
+                              height="260px"
+                              data={topDaysChartData}
+                              options={topDaysChartOptions}
+                              loader={
+                                <div className="text-sm text-slate-500">
+                                  Cargando gráfico…
                                 </div>
-                              </li>
-                            ))}
-                          </ol>
+                              }
+                            />
+                          ) : (
+                            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                              {insights.topDays.map((day, index) => (
+                                <li
+                                  key={day.date}
+                                  className="flex items-center justify-between rounded-xl border border-white/40 bg-white/70 px-4 py-3 text-sm shadow-sm"
+                                >
+                                  <div className="flex items-center gap-3">
+                                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-semibold text-slate-600 shadow-sm">
+                                      #{index + 1}
+                                    </span>
+                                    <div>
+                                      <p className="font-medium text-slate-900">
+                                        {numericDateFormatter.format(
+                                          new Date(day.date)
+                                        )}
+                                      </p>
+                                      <p className="text-xs text-slate-500">
+                                        {numberFormatter.format(
+                                          day.contributionCount
+                                        )}{" "}
+                                        contribuciones
+                                      </p>
+                                    </div>
+                                  </div>
+                                </li>
+                              ))}
+                            </ol>
+                          )
                         ) : (
                           <p className="text-sm text-slate-500">
                             Aún no hay días destacados en este periodo.
@@ -664,28 +808,43 @@ export default function GithubActivity() {
                               Semanas
                             </h5>
                             {insights.topWeeks.length > 0 ? (
-                              <ul className="space-y-2 text-sm">
-                                {insights.topWeeks.map((week) => {
-                                  const start = new Date(week.firstDay);
-                                  const end = new Date(
-                                    start.getTime() + 6 * DAY_IN_MS
-                                  );
-                                  return (
-                                    <li
-                                      key={week.firstDay}
-                                      className="flex items-center justify-between rounded-lg border border-white/40 bg-white/70 px-3 py-2 shadow-sm"
-                                    >
-                                      <span className="text-slate-600">
-                                        {shortDateFormatter.format(start)} –{" "}
-                                        {shortDateFormatter.format(end)}
-                                      </span>
-                                      <span className="font-semibold text-slate-900">
-                                        {numberFormatter.format(week.total)}
-                                      </span>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
+                              isClient && !isSmallScreen && topWeeksChartData ? (
+                                <Chart
+                                  chartType="ColumnChart"
+                                  width="100%"
+                                  height="240px"
+                                  data={topWeeksChartData}
+                                  options={topWeeksChartOptions}
+                                  loader={
+                                    <div className="text-sm text-slate-500">
+                                      Cargando gráfico…
+                                    </div>
+                                  }
+                                />
+                              ) : (
+                                <ul className="space-y-2 text-sm">
+                                  {insights.topWeeks.map((week) => {
+                                    const start = new Date(week.firstDay);
+                                    const end = new Date(
+                                      start.getTime() + 6 * DAY_IN_MS
+                                    );
+                                    return (
+                                      <li
+                                        key={week.firstDay}
+                                        className="flex items-center justify-between rounded-lg border border-white/40 bg-white/70 px-3 py-2 shadow-sm"
+                                      >
+                                        <span className="text-slate-600">
+                                          {shortDateFormatter.format(start)} –{" "}
+                                          {shortDateFormatter.format(end)}
+                                        </span>
+                                        <span className="font-semibold text-slate-900">
+                                          {numberFormatter.format(week.total)}
+                                        </span>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              )
                             ) : (
                               <p className="text-sm text-slate-500">
                                 No hay semanas destacadas todavía.
@@ -728,25 +887,40 @@ export default function GithubActivity() {
                         Promedio de contribuciones por día de la semana
                       </h4>
                       {insights.weekdayAverages.length > 0 ? (
-                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                          {insights.weekdayAverages.map((weekday) => (
-                            <div
-                              key={weekday.key}
-                              className="rounded-xl border border-white/40 bg-white/70 px-4 py-3 shadow-sm"
-                            >
-                              <p className="text-sm font-semibold text-slate-900">
-                                {weekday.label}
-                              </p>
-                              <p className="text-xs text-slate-500">
-                                {weekday.average.toLocaleString("es-ES", {
-                                  minimumFractionDigits: 1,
-                                  maximumFractionDigits: 1,
-                                })}{" "}
-                                contribuciones de media
-                              </p>
-                            </div>
-                          ))}
-                        </div>
+                        isClient && !isSmallScreen && weekdayAverageChartData ? (
+                          <Chart
+                            chartType="BarChart"
+                            width="100%"
+                            height="280px"
+                            data={weekdayAverageChartData}
+                            options={weekdayAverageChartOptions}
+                            loader={
+                              <div className="text-sm text-slate-500">
+                                Cargando gráfico…
+                              </div>
+                            }
+                          />
+                        ) : (
+                          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                            {insights.weekdayAverages.map((weekday) => (
+                              <div
+                                key={weekday.key}
+                                className="rounded-xl border border-white/40 bg-white/70 px-4 py-3 shadow-sm"
+                              >
+                                <p className="text-sm font-semibold text-slate-900">
+                                  {weekday.label}
+                                </p>
+                                <p className="text-xs text-slate-500">
+                                  {weekday.average.toLocaleString("es-ES", {
+                                    minimumFractionDigits: 1,
+                                    maximumFractionDigits: 1,
+                                  })}{" "}
+                                  contribuciones de media
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )
                       ) : (
                         <p className="text-sm text-slate-500">
                           No hay suficientes datos para calcular el promedio.
