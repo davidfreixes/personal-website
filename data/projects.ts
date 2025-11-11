@@ -11,6 +11,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Promptinity SaaS",
+    description:
+      "SaaS platform for organizing and managing AI prompts. Professional tool for teams working with ChatGPT, Claude, and Gemini to structure, optimize, and reuse prompts efficiently.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "React Query",
+    ],
+    status: "In Development",
+    category: "Full Stack",
+    image: "/img/promptinity.png",
+    live: "https://promptinity.vercel.app/",
+  },
+  {
     title: "AurigaAI",
     description:
       "AI-powered logistics platform that automates freight quotations, optimizes carrier rates with machine learning, and streamlines supplier communications.",

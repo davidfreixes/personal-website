@@ -88,9 +88,15 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="min-h-screen py-20 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100"
+      className="relative min-h-screen py-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#eef3ff] to-[#e0f2fe]"></div>
+        <div className="absolute top-[-25%] right-[-10%] h-80 w-80 rounded-full blur-3xl bg-indigo-200/55"></div>
+        <div className="absolute bottom-[-20%] left-[-5%] h-[22rem] w-[22rem] rounded-full blur-3xl bg-cyan-200/45"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(79,70,229,0.12),transparent_55%)]"></div>
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -115,7 +121,7 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-8"
           >
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-8">
+            <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
               <h2 className="text-2xl font-bold text-slate-900 mb-6">
                 Get In Touch
               </h2>
@@ -187,22 +193,22 @@ export default function Contact() {
             </div>
 
             {/* Quick Actions */}
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-8">
+            <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
               <h3 className="text-xl font-bold text-slate-900 mb-4">
                 Quick Actions
               </h3>
               <div className="space-y-3">
                 <a
                   href="mailto:dfreixes32@gmail.com?subject=Project Inquiry"
-                  className="flex items-center gap-3 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg hover:from-blue-100 hover:to-purple-100 transition-colors"
+                  className="flex items-center gap-3 p-4 rounded-lg glow-border bg-white/70 text-slate-900 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_12px_28px_rgba(79,70,229,0.15)]"
                 >
                   <Mail className="w-5 h-5 text-blue-600" />
                   <span className="font-medium text-slate-900">Send Email</span>
                 </a>
                 <a
-                  href="/cv-david-freixes.pdf"
+                  href="/cv/david-freixes-cv.pdf"
                   download
-                  className="flex items-center gap-3 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg hover:from-green-100 hover:to-emerald-100 transition-colors"
+                  className="flex items-center gap-3 p-4 rounded-lg glow-border bg-white/70 text-slate-900 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_12px_28px_rgba(34,211,238,0.18)]"
                 >
                   <ExternalLink className="w-5 h-5 text-green-600" />
                   <span className="font-medium text-slate-900">
@@ -219,7 +225,7 @@ export default function Contact() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-8">
+            <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
               <h2 className="text-2xl font-bold text-slate-900 mb-6">
                 Send a Message
               </h2>
@@ -240,7 +246,7 @@ export default function Contact() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
+                      className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                       placeholder="Your name"
                     />
                   </div>
@@ -258,7 +264,7 @@ export default function Contact() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
+                      className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -278,7 +284,7 @@ export default function Contact() {
                     required
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
+                    className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                     placeholder="Project inquiry, collaboration, etc."
                   />
                 </div>
@@ -297,7 +303,7 @@ export default function Contact() {
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
+                    className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
                     placeholder="Tell me about your project, timeline, and how I can help..."
                   />
                 </div>
@@ -318,10 +324,10 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className={`w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg shadow-lg transform transition-all duration-300 ${
+                  className={`cursor-pointer w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] transform transition-all duration-300 ${
                     status === "submitting"
                       ? "opacity-70 cursor-not-allowed"
-                      : "hover:from-blue-700 hover:to-purple-700 hover:shadow-xl hover:-translate-y-0.5"
+                      : "hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)]"
                   }`}
                 >
                   <Send className="w-5 h-5" />
@@ -339,7 +345,7 @@ export default function Contact() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="text-center mt-16"
         >
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-100">
+          <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <h3 className="text-2xl font-bold text-slate-900 mb-4">
               Ready to Start Your Project?
             </h3>
@@ -351,7 +357,7 @@ export default function Contact() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="mailto:dfreixes32@gmail.com?subject=Project Discussion"
-                className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
+                className="inline-flex items-center px-8 py-4 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
               >
                 <Mail className="w-5 h-5 mr-2" />
                 Start Discussion
@@ -360,7 +366,7 @@ export default function Contact() {
                 href={NAVIGATION_LINKS.LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-8 py-4 bg-white hover:bg-slate-50 text-slate-700 font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 border border-slate-200"
+                className="inline-flex items-center px-8 py-4 rounded-full glow-border bg-white/90 text-slate-900 font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.25)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <Linkedin className="w-5 h-5 mr-2" />
                 Connect on LinkedIn

@@ -3,40 +3,64 @@ import { Github, Linkedin, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="py-12 border-t border-slate-200 bg-white/80 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden py-12 border-t border-white/30 bg-slate-900">
+      
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           {/* Brand */}
           <div className="flex items-center justify-center space-x-3 mb-6">
             <div className="relative group">
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 via-purple-600 to-indigo-700 rounded-full flex items-center justify-center shadow-xl border border-white/20">
-                <span className="text-white font-semibold text-lg tracking-tight">DF</span>
-              </div>
-              <div className="absolute inset-0 rounded-full border-2 border-blue-400/0 group-hover:border-blue-400/40 transition-all duration-300"></div>
+            
+              <div className="absolute inset-0 rounded-full border-2 border-indigo-400/0 group-hover:border-indigo-400/40 transition-all duration-300" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-900">David Freixes Sans</h3>
-              <p className="text-sm text-slate-500">Software Developer</p>
+              <h3 className="font-bold text-white">David Freixes Sans</h3>
+              <p className="text-sm text-slate-400">Software Developer</p>
             </div>
           </div>
 
           {/* Navigation */}
           <nav className="mb-6">
-            <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium">
+            <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium text-slate-400">
               <li>
-                <a href={NAVIGATION_LINKS.HOME} className="text-slate-600 hover:text-blue-700 transition-colors">Home</a>
+                <a
+                  href={NAVIGATION_LINKS.HOME}
+                  className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
+                >
+                  Home
+                </a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.EXPERIENCE} className="text-slate-600 hover:text-blue-700 transition-colors">Experience</a>
+                <a
+                  href={NAVIGATION_LINKS.EXPERIENCE}
+                  className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
+                >
+                  Experience
+                </a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.PROJECTS} className="text-slate-600 hover:text-blue-700 transition-colors">Projects</a>
+                <a
+                  href={NAVIGATION_LINKS.PROJECTS}
+                  className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
+                >
+                  Projects
+                </a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.STUDIES} className="text-slate-600 hover:text-blue-700 transition-colors">Studies</a>
+                <a
+                  href={NAVIGATION_LINKS.STUDIES}
+                  className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
+                >
+                  Studies
+                </a>
               </li>
               <li>
-                <a href={NAVIGATION_LINKS.CONTACT} className="text-slate-600 hover:text-blue-700 transition-colors">Contact</a>
+                <a
+                  href={NAVIGATION_LINKS.CONTACT}
+                  className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
+                >
+                  Contact
+                </a>
               </li>
             </ul>
           </nav>
@@ -45,7 +69,7 @@ export default function Footer() {
           <div className="flex justify-center space-x-4 mb-6">
             <a
               href={NAVIGATION_LINKS.LINKEDIN}
-              className="w-10 h-10 bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white rounded-full flex items-center justify-center shadow-sm transition-colors"
+              className="w-10 h-10 glow-border bg-white/85 hover:-translate-y-0.5 text-slate-700 hover:text-indigo-600 rounded-full flex items-center justify-center shadow-[0_12px_32px_rgba(79,70,229,0.24)] transition-all duration-300"
               aria-label="LinkedIn"
               target="_blank"
               rel="noreferrer"
@@ -54,7 +78,7 @@ export default function Footer() {
             </a>
             <a
               href={NAVIGATION_LINKS.GITHUB}
-              className="w-10 h-10 bg-slate-100 hover:bg-slate-800 text-slate-700 hover:text-white rounded-full flex items-center justify-center shadow-sm transition-colors"
+              className="w-10 h-10 glow-border bg-white/85 hover:-translate-y-0.5 text-slate-700 hover:text-slate-900 rounded-full flex items-center justify-center shadow-[0_12px_32px_rgba(15,23,42,0.18)] transition-all duration-300"
               aria-label="GitHub"
               target="_blank"
               rel="noreferrer"
@@ -63,7 +87,7 @@ export default function Footer() {
             </a>
             <a
               href={NAVIGATION_LINKS.CONTACT}
-              className="w-10 h-10 bg-slate-100 hover:bg-purple-700 text-slate-700 hover:text-white rounded-full flex items-center justify-center shadow-sm transition-colors"
+              className="w-10 h-10 glow-border bg-white/85 hover:-translate-y-0.5 text-slate-700 hover:text-indigo-600 rounded-full flex items-center justify-center shadow-[0_12px_32px_rgba(79,70,229,0.24)] transition-all duration-300"
               aria-label="Contact"
             >
               <Mail className="w-5 h-5" />
@@ -71,7 +95,7 @@ export default function Footer() {
           </div>
 
           {/* Legal */}
-          <p className="text-slate-600">
+          <p className="text-slate-400">
             &copy; {new Date().getFullYear()} David Freixes
           </p>
         </div>

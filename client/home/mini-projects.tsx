@@ -8,8 +8,14 @@ export default function MiniProjects() {
   const miniProjects = projects.slice(0, 4);
 
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-16 overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#f5f9ff] to-[#e0f2fe]" />
+        <div className="absolute top-[-18%] left-[12%] h-64 w-64 rounded-full blur-3xl bg-indigo-200/45" />
+        <div className="absolute bottom-[-20%] right-[-8%] h-[22rem] w-[22rem] rounded-full blur-3xl bg-cyan-200/45" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(14,165,233,0.12),transparent_60%)]" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -33,7 +39,7 @@ export default function MiniProjects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="bg-white rounded-2xl shadow-md border border-slate-100 p-6"
+              className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)] hover:shadow-[0_24px_55px_rgba(15,23,42,0.18)] transition-all duration-300"
             >
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-lg font-semibold text-slate-900">
@@ -54,7 +60,7 @@ export default function MiniProjects() {
                 {p.technologies.map((t, i) => (
                   <span
                     key={i}
-                    className="px-3 py-1 bg-slate-100 text-slate-700 text-sm rounded-full"
+                    className="px-3 py-1 bg-white/70 text-slate-700 text-sm rounded-full shadow-sm"
                   >
                     {t}
                   </span>
@@ -63,7 +69,7 @@ export default function MiniProjects() {
               <div className="flex">
                 <a
                   href={p.live}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_32px_rgba(79,70,229,0.28)] hover:-translate-y-0.5 hover:shadow-[0_18px_45px_rgba(14,165,233,0.32)] transition-all duration-300"
                 >
                   <ExternalLink className="w-4 h-4" />
                   Live
@@ -72,10 +78,10 @@ export default function MiniProjects() {
             </motion.div>
           ))}
         </div>
-        <div className="mt-8 text-center">
+        <div className="relative mt-8 text-center">
           <a
             href={NAVIGATION_LINKS.PROJECTS}
-            className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-purple-700 transition-all"
+            className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_16px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_22px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
           >
             See more projects
           </a>

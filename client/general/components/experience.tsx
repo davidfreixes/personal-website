@@ -9,9 +9,9 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="min-h-screen py-20 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100"
+      className="relative min-h-screen py-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -44,7 +44,7 @@ export default function Experience() {
                 <div className="absolute left-6 w-4 h-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full border-4 border-white shadow-lg hidden md:block"></div>
 
                 <div className="md:ml-20">
-                  <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-8 hover:shadow-2xl transition-all duration-300">
+                  <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
@@ -62,11 +62,11 @@ export default function Experience() {
                           {exp.position}
                         </h4>
                         <div className="flex flex-col sm:flex-row gap-4 text-slate-600 mb-6">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 text-slate-600">
                             <Calendar className="w-4 h-4" />
                             <span>{exp.period}</span>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 text-slate-600">
                             <MapPin className="w-4 h-4" />
                             <span>{exp.location}</span>
                           </div>
@@ -106,7 +106,7 @@ export default function Experience() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="text-center mt-16"
         >
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/30 p-8 max-w-2xl mx-auto">
+          <div className="glass-panel rounded-2xl p-8 max-w-2xl mx-auto shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <h3 className="text-2xl font-bold text-slate-900 mb-4">
               Ready for New Challenges
             </h3>
@@ -117,7 +117,7 @@ export default function Experience() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300"
+              className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
             >
               <ExternalLink className="w-4 h-4 mr-2" />
               Get In Touch

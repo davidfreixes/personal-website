@@ -10,8 +10,14 @@ export default function MiniExperience() {
   const miniExperiences = experiences.slice(0, 4);
 
   return (
-    <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-16 overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#eef3ff] to-[#e0f2fe]" />
+        <div className="absolute top-[-20%] right-[-5%] h-64 w-64 rounded-full blur-3xl bg-indigo-200/45" />
+        <div className="absolute bottom-[-25%] left-[-10%] h-[20rem] w-[20rem] rounded-full blur-3xl bg-cyan-200/45" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(79,70,229,0.1),transparent_55%)]" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -35,7 +41,7 @@ export default function MiniExperience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="bg-white rounded-2xl shadow-md border border-slate-100 p-6"
+              className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)] hover:shadow-[0_24px_55px_rgba(15,23,42,0.18)] transition-all duration-300"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Building2 className="w-4 h-4 text-blue-600" />
@@ -57,10 +63,10 @@ export default function MiniExperience() {
           ))}
         </div>
       </div>
-      <div className="mt-8 text-center">
+      <div className="relative mt-8 text-center">
         <a
           href={NAVIGATION_LINKS.EXPERIENCE}
-          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-purple-700 transition-all"
+          className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_16px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_22px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
         >
           View full experience
         </a>
