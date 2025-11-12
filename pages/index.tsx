@@ -28,6 +28,28 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return;
+    }
+
+    const scriptId = "linkedin-badge-script";
+    const existingScript = document.getElementById(scriptId);
+
+    if (existingScript) {
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.id = scriptId;
+    script.src = "https://platform.linkedin.com/badges/js/profile.js";
+    script.async = true;
+    script.defer = true;
+    script.type = "text/javascript";
+
+    document.body.appendChild(script);
+  }, []);
+
   return (
     <>
       <Header isScrolled={isScrolled} />
@@ -39,6 +61,26 @@ export default function Home() {
         <MiniProjects />
         <MiniStudies />
         <MiniContact />
+      </div>
+      <div className="group fixed bottom-0 right-6 z-50">
+        <div className="pointer-events-auto max-w-[320px] overflow-hidden transition-[max-height] duration-500 ease-out max-h-[2.8rem] group-hover:max-h-[420px]">
+          <div className="transition-transform duration-400 ease-out group-hover:translate-y-0">
+            <div
+              className="badge-base LI-profile-badge"
+              data-locale="es_ES"
+              data-size="medium"
+              data-theme="dark"
+              data-type="HORIZONTAL"
+              data-vanity="david-freixes"
+              data-version="v1"
+            >
+              <a
+                className="badge-base__link LI-simple-link"
+                href="https://es.linkedin.com/in/david-freixes?trk=profile-badge"
+              ></a>
+            </div>
+          </div>
+        </div>
       </div>
       <Footer />
     </>
