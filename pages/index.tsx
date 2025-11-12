@@ -63,10 +63,10 @@ export default function Home() {
         <MiniContact />
       </div>
       <div className="group fixed bottom-0 right-6 z-50">
-        <div className="pointer-events-auto max-w-[320px] overflow-hidden transition-[max-height] duration-500 ease-out max-h-[2.8rem] group-hover:max-h-[420px]">
-          <div className="transition-transform duration-400 ease-out group-hover:translate-y-0">
+        <div className="pointer-events-auto max-w-[320px] overflow-hidden transition-[max-height] duration-700 ease-out max-h-[2.8rem] group-hover:max-h-[420px]">
+          <div className="transition-transform duration-1000 ease-out group-hover:translate-y-0">
             <div
-              className="badge-base LI-profile-badge"
+              className="badge-base LI-profile-badge" 
               data-locale="es_ES"
               data-size="medium"
               data-theme="dark"
