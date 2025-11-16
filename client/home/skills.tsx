@@ -64,7 +64,7 @@ export default function Skills() {
                     alt={`${skill.name} logo`}
                     width={50}
                     height={50}
-                    className="mb-2"
+                    className="w-auto h-10 mb-2"
                   />
                 </div>
               ))}
@@ -79,7 +79,7 @@ export default function Skills() {
                     alt={`${skill.name} logo`}
                     width={50}
                     height={50}
-                    className="mb-2"
+                    className="w-auto h-10 mb-2"
                   />
                 </div>
               ))}

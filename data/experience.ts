@@ -5,6 +5,7 @@ export interface Experience {
   location: string;
   description: string[];
   current: boolean;
+  img?: string;
 }
 
 export const experiences: Experience[] = [
@@ -20,6 +21,7 @@ export const experiences: Experience[] = [
       "Designed modern, responsive UI with TailwindCSS and Radix UI, integrating TanStack Query for efficient state management",
     ],
     current: true,
+    img: "/img/aurigaia.webp",
   },
   {
     company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
@@ -33,6 +35,7 @@ export const experiences: Experience[] = [
       "Created complex UI components with Mantine and TailwindCSS including interactive dashboards, multi-step forms, data visualization with ApexCharts, real-time chat integration, and OpenAI-powered features",
     ],
     current: true,
+    img: "/img/exe.webp",
   },
   {
     company: "Menorca Yacht Brokers",

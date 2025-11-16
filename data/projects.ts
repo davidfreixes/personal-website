@@ -24,7 +24,7 @@ export const projects: Project[] = [
     ],
     status: "In Development",
     category: "Full Stack",
-    image: "/img/promptinity.png",
+    image: "/img/promptinity.webp",
     live: "https://promptinity.vercel.app/",
   },
   {
