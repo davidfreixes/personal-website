@@ -6,19 +6,38 @@ import { projects, categories } from "@/data/projects";
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [showAddProject, setShowAddProject] = useState(false);
   // Track expanded technologies per project card by index
-  const [expandedTechs, setExpandedTechs] = useState<Record<number, boolean>>(
+  const [expandedTechs, setExpandedTechs] = useState<Record<string, boolean>>(
     {}
   );
 
-  const filteredProjects =
+  // Separate projects into professional and side projects
+  const professionalProjects = projects.filter(
+    (project) =>
+      project.title === "AurigaAI" || project.title === "ENVIO x ENVIO Platform"
+  );
+  const sideProjects = projects.filter(
+    (project) =>
+      project.title !== "AurigaAI" && project.title !== "ENVIO x ENVIO Platform"
+  );
+
+  const filteredProfessionalProjects =
     selectedCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+      ? professionalProjects
+      : professionalProjects.filter(
+          (project) => project.category === selectedCategory
+        );
+
+  const filteredSideProjects =
+    selectedCategory === "All"
+      ? sideProjects
+      : sideProjects.filter((project) => project.category === selectedCategory);
 
   return (
-    <section id="projects" className="relative min-h-screen py-20 overflow-hidden">
+    <section
+      id="projects"
+      className="relative min-h-screen py-20 overflow-hidden"
+    >
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-gradient-to-br from-white via-[#f3f7ff] to-[#e0f2fe]"></div>
         <div className="absolute top-[-20%] left-[15%] h-72 w-72 rounded-full blur-3xl bg-indigo-100/55"></div>
@@ -59,118 +78,238 @@ export default function Projects() {
           </div>
         </motion.div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={index}
-              onClick={() => window.open(project.live, "_blank")}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative glass-panel rounded-2xl overflow-hidden hover:shadow-[0_28px_60px_rgba(15,23,42,0.2)] transition-all duration-300 cursor-pointer block"
-            >
-              {/* {project.featured && (
-                <div className="absolute top-4 left-4 z-10">
-                  <div className="flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-sm font-medium rounded-full">
-                    <Star className="w-3 h-3" />
-                    Featured
+        {/* Professional Projects Section */}
+        {filteredProfessionalProjects.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mb-16"
+          >
+            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
+              Work Projects
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredProfessionalProjects.map((project, index) => (
+                <motion.div
+                  key={`professional-${index}`}
+                  onClick={() => window.open(project.live, "_blank")}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="group relative glass-panel rounded-2xl overflow-hidden hover:shadow-[0_28px_60px_rgba(15,23,42,0.2)] transition-all duration-300 cursor-pointer block"
+                >
+                  <div className="aspect-video relative overflow-hidden">
+                    <img
+                      src={project.image || "/placeholder.svg"}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </div>
-                </div>
-              )} */}
 
-              <div className="aspect-video relative overflow-hidden">
-                <img
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
+                  <div className="p-6">
+                    <div className="flex justify-between items-center gap-2 mb-3">
+                      <div className="flex justify-between items-center gap-2">
+                        <Code className="w-4 h-4 text-blue-600" />
+                        <span className="text-sm font-medium text-indigo-500">
+                          {project.category}
+                        </span>
+                      </div>
+                      <div
+                        className={`px-3 py-1 text-sm font-medium rounded-full ${
+                          project.status === "Live"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : project.status === "In Development"
+                            ? "bg-sky-100 text-sky-700"
+                            : "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        {project.status}
+                      </div>
+                    </div>
 
-              <div className="p-6">
-                <div className="flex justify-between items-center gap-2 mb-3">
-                  <div className="flex justify-between items-center gap-2">
-                    <Code className="w-4 h-4 text-blue-600" />
-                    <span className="text-sm font-medium text-indigo-500">
-                      {project.category}
-                    </span>
+                    <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-500 transition-colors duration-300">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-slate-600 mb-4 leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-2 mb-6">
+                      {(expandedTechs[`professional-${index}`]
+                        ? project.technologies
+                        : project.technologies.slice(0, 5)
+                      ).map((tech, techIndex) => (
+                        <span
+                          key={techIndex}
+                          className="px-3 py-1 bg-white/70 text-slate-700 text-sm rounded-full shadow-sm"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+
+                      {project.technologies.length > 5 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setExpandedTechs((prev) => ({
+                              ...prev,
+                              [`professional-${index}`]:
+                                !prev[`professional-${index}`],
+                            }));
+                          }}
+                          className="cursor-pointer px-3 py-1 text-sm rounded-full glow-border bg-white/60 text-slate-700 hover:-translate-y-0.5 transition-all duration-300"
+                        >
+                          {expandedTechs[`professional-${index}`]
+                            ? "Ver menos"
+                            : `Ver más (${project.technologies.length - 5})`}
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex gap-3">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg glow-border bg-white/85 text-slate-900 hover:-translate-y-0.5 transition-all duration-300"
+                        >
+                          <Github className="w-4 h-4" />
+                          Code
+                        </a>
+                      )}
+                      <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_30px_rgba(79,70,229,0.28)] group-hover:shadow-[0_18px_40px_rgba(79,70,229,0.32)] transition-all duration-300">
+                        <ExternalLink className="w-4 h-4" />
+                        Live
+                      </div>
+                    </div>
                   </div>
-                  <div
-                    className={`px-3 py-1 text-sm font-medium rounded-full ${
-                      project.status === "Live"
-                        ? "bg-emerald-100 text-emerald-700"
-                        : project.status === "In Development"
-                        ? "bg-sky-100 text-sky-700"
-                        : "bg-slate-100 text-slate-700"
-                    }`}
-                  >
-                    {project.status}
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Side Projects Section */}
+        {filteredSideProjects.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mb-12"
+          >
+            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
+              Side Projects
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredSideProjects.map((project, index) => (
+                <motion.div
+                  key={`side-${index}`}
+                  onClick={() => window.open(project.live, "_blank")}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="group relative glass-panel rounded-2xl overflow-hidden hover:shadow-[0_28px_60px_rgba(15,23,42,0.2)] transition-all duration-300 cursor-pointer block"
+                >
+                  <div className="aspect-video relative overflow-hidden">
+                    <img
+                      src={project.image || "/placeholder.svg"}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </div>
-                </div>
 
-                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-500 transition-colors duration-300">
-                  {project.title}
-                </h3>
+                  <div className="p-6">
+                    <div className="flex justify-between items-center gap-2 mb-3">
+                      <div className="flex justify-between items-center gap-2">
+                        <Code className="w-4 h-4 text-blue-600" />
+                        <span className="text-sm font-medium text-indigo-500">
+                          {project.category}
+                        </span>
+                      </div>
+                      <div
+                        className={`px-3 py-1 text-sm font-medium rounded-full ${
+                          project.status === "Live"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : project.status === "In Development"
+                            ? "bg-sky-100 text-sky-700"
+                            : "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        {project.status}
+                      </div>
+                    </div>
 
-                <p className="text-slate-600 mb-4 leading-relaxed">
-                  {project.description}
-                </p>
+                    <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-500 transition-colors duration-300">
+                      {project.title}
+                    </h3>
 
-                <div className="flex flex-wrap items-center gap-2 mb-6">
-                  {(expandedTechs[index]
-                    ? project.technologies
-                    : project.technologies.slice(0, 5)
-                  ).map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-3 py-1 bg-white/70 text-slate-700 text-sm rounded-full shadow-sm"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                    <p className="text-slate-600 mb-4 leading-relaxed">
+                      {project.description}
+                    </p>
 
-                  {project.technologies.length > 5 && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setExpandedTechs((prev) => ({
-                          ...prev,
-                          [index]: !prev[index],
-                        }));
-                      }}
-                      className="cursor-pointer px-3 py-1 text-sm rounded-full glow-border bg-white/60 text-slate-700 hover:-translate-y-0.5 transition-all duration-300"
-                    >
-                      {expandedTechs[index]
-                        ? "Ver menos"
-                        : `Ver más (${project.technologies.length - 5})`}
-                    </button>
-                  )}
-                </div>
+                    <div className="flex flex-wrap items-center gap-2 mb-6">
+                      {(expandedTechs[`side-${index}`]
+                        ? project.technologies
+                        : project.technologies.slice(0, 5)
+                      ).map((tech, techIndex) => (
+                        <span
+                          key={techIndex}
+                          className="px-3 py-1 bg-white/70 text-slate-700 text-sm rounded-full shadow-sm"
+                        >
+                          {tech}
+                        </span>
+                      ))}
 
-                <div className="flex gap-3">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg glow-border bg-white/85 text-slate-900 hover:-translate-y-0.5 transition-all duration-300"
-                    >
-                      <Github className="w-4 h-4" />
-                      Code
-                    </a>
-                  )}
-                  <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_30px_rgba(79,70,229,0.28)] group-hover:shadow-[0_18px_40px_rgba(79,70,229,0.32)] transition-all duration-300">
-                    <ExternalLink className="w-4 h-4" />
-                    Live
+                      {project.technologies.length > 5 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setExpandedTechs((prev) => ({
+                              ...prev,
+                              [`side-${index}`]: !prev[`side-${index}`],
+                            }));
+                          }}
+                          className="cursor-pointer px-3 py-1 text-sm rounded-full glow-border bg-white/60 text-slate-700 hover:-translate-y-0.5 transition-all duration-300"
+                        >
+                          {expandedTechs[`side-${index}`]
+                            ? "Ver menos"
+                            : `Ver más (${project.technologies.length - 5})`}
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex gap-3">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg glow-border bg-white/85 text-slate-900 hover:-translate-y-0.5 transition-all duration-300"
+                        >
+                          <Github className="w-4 h-4" />
+                          Code
+                        </a>
+                      )}
+                      <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_30px_rgba(79,70,229,0.28)] group-hover:shadow-[0_18px_40px_rgba(79,70,229,0.32)] transition-all duration-300">
+                        <ExternalLink className="w-4 h-4" />
+                        Live
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
 
         {/* Call to Action */}
         <motion.div
