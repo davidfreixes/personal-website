@@ -77,7 +77,7 @@ export default function Experience() {
                         </div>
                       </div>
                       {exp.img && (
-                        <Link href={exp.img} target="_blank">
+                        <Link href={exp.link || ""} target="_blank">
                           <Image
                             src={exp.img}
                             alt={exp.company}

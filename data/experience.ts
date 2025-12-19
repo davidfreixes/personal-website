@@ -6,6 +6,7 @@ export interface Experience {
   description: string[];
   current: boolean;
   img?: string;
+  link?: string;
 }
 
 export const experiences: Experience[] = [
@@ -22,6 +23,7 @@ export const experiences: Experience[] = [
     ],
     current: true,
     img: "/img/aurigaia.webp",
+    link: "https://aurigaia.com",
   },
   {
     company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
@@ -36,6 +38,7 @@ export const experiences: Experience[] = [
     ],
     current: true,
     img: "/img/exe.webp",
+    link: "https://envioxenvio.es",
   },
   {
     company: "Menorca Yacht Brokers",
