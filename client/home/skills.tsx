@@ -1,7 +1,11 @@
+"use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export default function Skills() {
+  const t = useTranslations("home.skills");
   const skills = [
     { name: "Java", logo: "/img/logos/java.svg" },
     { name: "Spring Boot", logo: "/img/logos/spring-boot.svg" },
@@ -34,11 +38,10 @@ export default function Skills() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Tecnologías & Herramientas
+            {t("title")}
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Trabajo con tecnologías modernas para construir soluciones
-            escalables y eficientes
+            {t("description")}
           </p>
         </motion.div>
 

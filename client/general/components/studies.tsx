@@ -9,8 +9,10 @@ import {
   Languages,
 } from "lucide-react";
 import { education, certifications, languages } from "@/data/studies";
+import { useTranslations } from "next-intl";
 
 export default function Studies() {
+  const t = useTranslations("studies");
   return (
     <section
       id="studies"
@@ -30,11 +32,10 @@ export default function Studies() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-            Education & Qualifications
+            {t("title")}
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            My academic journey and professional certifications that have shaped
-            my expertise in software development and leadership.
+            {t("description")}
           </p>
         </motion.div>
 
@@ -50,7 +51,7 @@ export default function Studies() {
               <GraduationCap className="w-6 h-6 text-white" />
             </div>
             <h2 className="text-3xl font-bold text-slate-900">
-              Academic Education
+              {t("academicEducation")}
             </h2>
           </motion.div>
 
@@ -94,7 +95,7 @@ export default function Studies() {
                                   : "bg-green-100 text-green-800"
                               }`}
                             >
-                              {edu.status}
+                              {edu.status === "In Progress" ? t("status.inProgress") : t("status.completed")}
                             </span>
                           </div>
                           <h4 className="text-lg font-semibold text-blue-600 mb-3">
@@ -129,7 +130,7 @@ export default function Studies() {
               <Certificate className="w-6 h-6 text-white" />
             </div>
             <h2 className="text-3xl font-bold text-slate-900">
-              Certifications & Licenses
+              {t("certifications")}
             </h2>
           </motion.div>
 
@@ -170,7 +171,7 @@ export default function Studies() {
                 <Languages />
               </span>
             </div>
-            <h2 className="text-3xl font-bold text-slate-900">Languages</h2>
+            <h2 className="text-3xl font-bold text-slate-900">{t("languages")}</h2>
           </div>
 
           <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_55px_rgba(79,70,229,0.18)]">

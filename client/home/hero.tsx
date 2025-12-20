@@ -1,10 +1,14 @@
+"use client";
+
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function Home() {
+  const t = useTranslations("home.hero");
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -115,7 +119,7 @@ export default function Home() {
                   className="inline-flex items-center px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 xl:py-4 bg-gradient-to-r from-indigo-100 via-white to-cyan-100 text-indigo-700 rounded-full text-lg sm:text-xl xl:text-2xl font-semibold mb-4 shadow-[0_15px_35px_rgba(79,70,229,0.18)]"
                 >
                   <span className="relative pr-3">
-                    Software Developer
+                    {t("subtitle")}
                     <span className="absolute top-2 -right-3 w-2 h-2 xl:w-3 xl:h-3 bg-green-400 rounded-full animate-ping"></span>
                     <span className="absolute top-2 -right-3 w-2 h-2 xl:w-3 xl:h-3 bg-green-500 rounded-full"></span>
                   </span>
@@ -131,7 +135,7 @@ export default function Home() {
               >
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 xl:w-6 xl:h-6 mr-2 text-slate-500" />
                 <span className="text-sm sm:text-base xl:text-lg font-medium">
-                  Barcelona, Spain
+                  {t("location")}
                 </span>
               </motion.div>
 
@@ -182,22 +186,13 @@ export default function Home() {
               {/* Bio Card */}
               <div className="glass-panel rounded-2xl lg:rounded-3xl p-4 sm:p-6 mb-4 sm:mb-6 hover:shadow-[0_24px_50px_rgba(15,23,42,0.18)] transition-all duration-300">
                 <h2 className="text-lg sm:text-xl xl:text-2xl font-bold text-slate-900 mb-4 sm:mb-6">
-                  About Me
+                  {t("aboutMe")}
                 </h2>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 mb-4 sm:mb-6">
-                  I am a full-stack developer focused on TypeScript, React, and
-                  Next.js, building modern web applications with GraphQL and
-                  design systems (Shadcn, Mantine, MUI, and Tailwind). I combine
-                  product mindset with hands-on engineering: I’m part of the
-                  ENVIO x ENVIO team and co-founder/technical lead at Menorca
-                  Yacht Brokers, where I drive the evolution of their website.
+                  {t("bio1")}
                 </p>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 hidden xl:block">
-                  I come from a solid engineering foundation (UOC) and trained
-                  as a Java Full-Stack developer. My previous career and a
-                  Master’s in Teaching strengthen my communication, leadership,
-                  and continuous learning skills. My goal: build scalable,
-                  usable solutions with real-world impact.
+                  {t("bio2")}
                 </p>
               </div>
 
@@ -209,7 +204,7 @@ export default function Home() {
                     className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 xl:py-4 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base xl:text-lg"
                   >
                     <Mail className="w-4 h-4 sm:w-4 sm:h-4 xl:w-5 xl:h-5 mr-2" />
-                    Contact
+                    {t("contact")}
                   </a>
                   <a
                     href="/cv/david-freixes-cv.pdf"
@@ -217,7 +212,7 @@ export default function Home() {
                     className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 xl:py-4 glow-border rounded-full bg-white/90 text-slate-900 font-semibold shadow-[0_12px_30px_rgba(79,70,229,0.22)] hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base xl:text-lg"
                   >
                     <Download className="w-4 h-4 sm:w-4 sm:h-4 xl:w-5 xl:h-5 mr-2" />
-                    Download CV
+                    {t("downloadCV")}
                   </a>
                 </div>
               </div>

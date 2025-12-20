@@ -1,0 +1,39 @@
+{
+  "contact": {
+    "title": "Let's Work Together",
+    "description": "Ready to bring your ideas to life? I'm always excited to discuss new projects and opportunities. Let's connect and create something amazing together.",
+    "getInTouch": "Get In Touch",
+    "email": "Email",
+    "location": "Location",
+    "responseTime": "Response Time",
+    "responseTimeValue": "Usually within 24 hours",
+    "locationValue": "Barcelona, Catalonia, Spain",
+    "connectWithMe": "Connect With Me",
+    "quickActions": "Quick Actions",
+    "sendEmail": "Send Email",
+    "downloadCV": "Download CV",
+    "sendMessage": "Send a Message",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "Project inquiry, collaboration, etc.",
+      "message": "Message",
+      "messagePlaceholder": "Tell me about your project, timeline, and how I can help...",
+      "sending": "Sending...",
+      "sendMessage": "Send Message",
+      "success": "Message sent successfully. Thanks for reaching out!",
+      "error": "The message could not be sent. Please try again later.",
+      "errorUnexpected": "An unexpected error occurred. Please try again."
+    },
+    "cta": {
+      "title": "Ready to Start Your Project?",
+      "description": "Whether you need a full-stack web application, a modern website, or technical consultation, I'm here to help bring your vision to reality.",
+      "startDiscussion": "Start Discussion",
+      "connectLinkedIn": "Connect on LinkedIn"
+    }
+  }
+}
+

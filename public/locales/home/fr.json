@@ -1,0 +1,38 @@
+{
+  "home": {
+    "hero": {
+      "title": "David Freixes",
+      "subtitle": "Développeur de logiciels",
+      "location": "Barcelone, Espagne",
+      "aboutMe": "À propos de moi",
+      "bio1": "Je suis un développeur full-stack axé sur TypeScript, React et Next.js, créant des applications web modernes avec GraphQL et des systèmes de design (Shadcn, Mantine, MUI et Tailwind). Je combine l'état d'esprit produit avec l'ingénierie pratique : je fais partie de l'équipe ENVIO x ENVIO et je suis co-fondateur/lead technique chez Menorca Yacht Brokers, où je pilote l'évolution de leur site web.",
+      "bio2": "Je viens d'une base solide en ingénierie (UOC) et je me suis formé comme développeur Full-Stack Java. Ma carrière précédente et un Master en Enseignement renforcent mes compétences en communication, leadership et apprentissage continu. Mon objectif : construire des solutions évolutives et utilisables avec un impact réel.",
+      "contact": "Contact",
+      "downloadCV": "Télécharger le CV"
+    },
+    "skills": {
+      "title": "Technologies et Outils",
+      "description": "Je travaille avec des technologies modernes pour construire des solutions évolutives et efficaces"
+    },
+    "miniContact": {
+      "title": "Contact",
+      "description": "Vous avez une proposition ou souhaitez collaborer ? Écrivez-moi et discutons.",
+      "location": "Barcelone, Espagne"
+    },
+    "miniExperience": {
+      "title": "Expérience",
+      "description": "Expérience professionnelle en développement web et applications full‑stack.",
+      "viewFull": "Voir l'expérience complète"
+    },
+    "miniProjects": {
+      "title": "Projets",
+      "description": "Projets personnels et professionnels",
+      "seeMore": "Voir plus de projets"
+    },
+    "miniStudies": {
+      "title": "Études",
+      "description": "Éducation et formation complétées pour développer une expertise dans ce domaine.",
+      "viewAll": "Voir toutes les études"
+    }
+  }
+}

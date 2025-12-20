@@ -6,8 +6,10 @@ import { motion } from "framer-motion";
 import { Building2, Calendar, ExternalLink, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export default function Experience() {
+  const t = useTranslations("experience");
   return (
     <section
       id="experience"
@@ -21,11 +23,10 @@ export default function Experience() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-            Professional Experience
+            {t("title")}
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            My journey through different roles has shaped me into a versatile
-            full-stack developer with strong leadership and coordination skills.
+            {t("description")}
           </p>
         </motion.div>
 
@@ -57,7 +58,7 @@ export default function Experience() {
                             </h3>
                             {exp.current && (
                               <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">
-                                Current
+                                {t("current")}
                               </span>
                             )}
                           </div>
@@ -123,19 +124,17 @@ export default function Experience() {
         >
           <div className="glass-panel rounded-2xl p-8 max-w-2xl mx-auto shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <h3 className="text-2xl font-bold text-slate-900 mb-4">
-              Ready for New Challenges
+              {t("cta.title")}
             </h3>
             <p className="text-slate-600 mb-6">
-              I'm always looking for opportunities to grow and contribute to
-              innovative projects. Let's discuss how my experience can benefit
-              your team.
+              {t("cta.description")}
             </p>
             <Link
               href={NAVIGATION_LINKS.CONTACT}
               className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
             >
               <ExternalLink className="w-4 h-4 mr-2" />
-              Get In Touch
+              {t("cta.button")}
             </Link>
           </div>
         </motion.div>

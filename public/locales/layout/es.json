@@ -1,0 +1,26 @@
+{
+  "layout": {
+    "header": {
+      "home": "Inicio",
+      "experience": "Experiencia",
+      "projects": "Proyectos",
+      "studies": "Estudios",
+      "contact": "Contacto",
+      "contactMe": "Contáctame",
+      "getInTouch": "Ponerse en contacto",
+      "softwareDeveloper": "Desarrollador de Software",
+      "readyToCollaborate": "¿Listo para colaborar?",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú"
+    },
+    "footer": {
+      "copyright": "© 2024 David Freixes. Todos los derechos reservados.",
+      "home": "Inicio",
+      "experience": "Experiencia",
+      "projects": "Proyectos",
+      "studies": "Estudios",
+      "contact": "Contacto",
+      "softwareDeveloper": "Desarrollador de Software"
+    }
+  }
+}

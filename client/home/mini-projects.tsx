@@ -1,9 +1,14 @@
+"use client";
+
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { projects } from "@/data/projects";
+import { useTranslations } from "next-intl";
 
 export default function MiniProjects() {
+  const t = useTranslations("home.miniProjects");
+  const tProjects = useTranslations("projects");
   // Get first 4 projects
   const miniProjects = projects.slice(0, 4);
 
@@ -24,10 +29,10 @@ export default function MiniProjects() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Projects
+            {t("title")}
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Personal and professional projects
+            {t("description")}
           </p>
         </motion.div>
 
@@ -52,7 +57,7 @@ export default function MiniProjects() {
                       : "bg-blue-100 text-blue-800"
                   }`}
                 >
-                  {p.status}
+                  {p.status === "Live" ? tProjects("status.live") : p.status === "In Development" ? tProjects("status.inDevelopment") : p.status}
                 </span>
               </div>
               <p className="text-slate-600 mb-4">{p.description}</p>
@@ -72,7 +77,7 @@ export default function MiniProjects() {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_32px_rgba(79,70,229,0.28)] hover:-translate-y-0.5 hover:shadow-[0_18px_45px_rgba(14,165,233,0.32)] transition-all duration-300"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  Live
+                  {tProjects("live")}
                 </a>
               </div>
             </motion.div>
@@ -83,7 +88,7 @@ export default function MiniProjects() {
             href={NAVIGATION_LINKS.PROJECTS}
             className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_16px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_22px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
           >
-            See more projects
+            {t("seeMore")}
           </a>
         </div>
       </div>

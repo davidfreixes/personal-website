@@ -1,7 +1,11 @@
+"use client";
+
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { Github, Linkedin, Mail } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
+  const t = useTranslations("layout.footer");
   return (
     <footer className="relative overflow-hidden py-12 border-t border-white/30 bg-slate-900">
       
@@ -15,7 +19,7 @@ export default function Footer() {
             </div>
             <div>
               <h3 className="font-bold text-white">David Freixes Sans</h3>
-              <p className="text-sm text-slate-400">Software Developer</p>
+              <p className="text-sm text-slate-400">{t("softwareDeveloper")}</p>
             </div>
           </div>
 
@@ -27,7 +31,7 @@ export default function Footer() {
                   href={NAVIGATION_LINKS.HOME}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
-                  Home
+                  {t("home")}
                 </a>
               </li>
               <li>
@@ -35,7 +39,7 @@ export default function Footer() {
                   href={NAVIGATION_LINKS.EXPERIENCE}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
-                  Experience
+                  {t("experience")}
                 </a>
               </li>
               <li>
@@ -43,7 +47,7 @@ export default function Footer() {
                   href={NAVIGATION_LINKS.PROJECTS}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
-                  Projects
+                  {t("projects")}
                 </a>
               </li>
               <li>
@@ -51,7 +55,7 @@ export default function Footer() {
                   href={NAVIGATION_LINKS.STUDIES}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
-                  Studies
+                  {t("studies")}
                 </a>
               </li>
               <li>
@@ -59,7 +63,7 @@ export default function Footer() {
                   href={NAVIGATION_LINKS.CONTACT}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
-                  Contact
+                  {t("contact")}
                 </a>
               </li>
             </ul>
@@ -96,7 +100,7 @@ export default function Footer() {
 
           {/* Legal */}
           <p className="text-slate-400">
-            &copy; {new Date().getFullYear()} David Freixes
+            {t("copyright")}
           </p>
         </div>
       </div>

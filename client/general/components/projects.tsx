@@ -1,10 +1,14 @@
+"use client";
+
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Code, ExternalLink, Github, Rocket } from "lucide-react";
 import { useState } from "react";
 import { projects, categories } from "@/data/projects";
+import { useTranslations } from "next-intl";
 
 export default function Projects() {
+  const t = useTranslations("projects");
   const [selectedCategory, setSelectedCategory] = useState("All");
   // Track expanded technologies per project card by index
   const [expandedTechs, setExpandedTechs] = useState<Record<string, boolean>>(
@@ -52,12 +56,10 @@ export default function Projects() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-            Featured Projects
+            {t("title")}
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
-            A showcase of my work spanning web development, full-stack
-            applications, and innovative solutions that solve real-world
-            problems.
+            {t("description")}
           </p>
 
           {/* Category Filter */}
@@ -72,7 +74,7 @@ export default function Projects() {
                     : "glow-border bg-white/70 text-slate-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(79,70,229,0.15)]"
                 }`}
               >
-                {category}
+                {category === "All" ? t("all") : category}
               </button>
             ))}
           </div>
@@ -87,7 +89,7 @@ export default function Projects() {
             className="mb-16"
           >
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Work Projects
+              {t("workProjects")}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProfessionalProjects.map((project, index) => (
@@ -125,7 +127,7 @@ export default function Projects() {
                             : "bg-slate-100 text-slate-700"
                         }`}
                       >
-                        {project.status}
+                        {project.status === "Live" ? t("status.live") : project.status === "In Development" ? t("status.inDevelopment") : project.status}
                       </div>
                     </div>
 
@@ -164,8 +166,8 @@ export default function Projects() {
                           className="cursor-pointer px-3 py-1 text-sm rounded-full glow-border bg-white/60 text-slate-700 hover:-translate-y-0.5 transition-all duration-300"
                         >
                           {expandedTechs[`professional-${index}`]
-                            ? "Ver menos"
-                            : `Ver más (${project.technologies.length - 5})`}
+                            ? t("viewLess")
+                            : `${t("viewMore")} (${project.technologies.length - 5})`}
                         </button>
                       )}
                     </div>
@@ -180,12 +182,12 @@ export default function Projects() {
                           className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg glow-border bg-white/85 text-slate-900 hover:-translate-y-0.5 transition-all duration-300"
                         >
                           <Github className="w-4 h-4" />
-                          Code
+                          {t("code")}
                         </a>
                       )}
                       <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_30px_rgba(79,70,229,0.28)] group-hover:shadow-[0_18px_40px_rgba(79,70,229,0.32)] transition-all duration-300">
                         <ExternalLink className="w-4 h-4" />
-                        Live
+                        {t("live")}
                       </div>
                     </div>
                   </div>
@@ -204,7 +206,7 @@ export default function Projects() {
             className="mb-12"
           >
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Side Projects
+              {t("sideProjects")}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredSideProjects.map((project, index) => (
@@ -242,7 +244,7 @@ export default function Projects() {
                             : "bg-slate-100 text-slate-700"
                         }`}
                       >
-                        {project.status}
+                        {project.status === "Live" ? t("status.live") : project.status === "In Development" ? t("status.inDevelopment") : project.status}
                       </div>
                     </div>
 
@@ -280,8 +282,8 @@ export default function Projects() {
                           className="cursor-pointer px-3 py-1 text-sm rounded-full glow-border bg-white/60 text-slate-700 hover:-translate-y-0.5 transition-all duration-300"
                         >
                           {expandedTechs[`side-${index}`]
-                            ? "Ver menos"
-                            : `Ver más (${project.technologies.length - 5})`}
+                            ? t("viewLess")
+                            : `${t("viewMore")} (${project.technologies.length - 5})`}
                         </button>
                       )}
                     </div>
@@ -296,12 +298,12 @@ export default function Projects() {
                           className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg glow-border bg-white/85 text-slate-900 hover:-translate-y-0.5 transition-all duration-300"
                         >
                           <Github className="w-4 h-4" />
-                          Code
+                          {t("code")}
                         </a>
                       )}
                       <div className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white shadow-[0_12px_30px_rgba(79,70,229,0.28)] group-hover:shadow-[0_18px_40px_rgba(79,70,229,0.32)] transition-all duration-300">
                         <ExternalLink className="w-4 h-4" />
-                        Live
+                        {t("live")}
                       </div>
                     </div>
                   </div>
@@ -321,19 +323,17 @@ export default function Projects() {
           <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <Rocket className="w-12 h-12 text-blue-600 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-slate-900 mb-4">
-              Let's Build Something Amazing Together
+              {t("cta.title")}
             </h3>
             <p className="text-slate-600 mb-6 max-w-2xl mx-auto">
-              I'm always excited to work on new projects and collaborate with
-              innovative teams. Have an idea? Let's discuss how we can bring it
-              to life.
+              {t("cta.description")}
             </p>
             <a
               href={NAVIGATION_LINKS.CONTACT}
               className="inline-flex items-center px-8 py-4 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
             >
               <ExternalLink className="w-5 h-5 mr-2" />
-              Start a Project
+              {t("cta.button")}
             </a>
           </div>
         </motion.div>

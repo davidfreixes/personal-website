@@ -1,0 +1,13 @@
+{
+  "studies": {
+    "title": "Education & Qualifications",
+    "description": "My academic journey and professional certifications that have shaped my expertise in software development and leadership.",
+    "academicEducation": "Academic Education",
+    "certifications": "Certifications & Licenses",
+    "languages": "Languages",
+    "status": {
+      "inProgress": "In Progress",
+      "completed": "Completed"
+    }
+  }
+}

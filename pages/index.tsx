@@ -1,5 +1,3 @@
-"use client";
-
 import Hero from "@/client/home/hero";
 import GithubActivity from "@/client/home/github-activity";
 import MiniContact from "@/client/home/mini-contact";
@@ -9,47 +7,29 @@ import MiniStudies from "@/client/home/mini-studies";
 import Skills from "@/client/home/skills";
 import Header from "@/client/landing/header";
 import Footer from "@/client/landing/footer";
-import { useEffect, useState } from "react";
+import HomeClient, { useScroll } from "@/client/home/home-client";
 
-export default function Home() {
-  const [isScrolled, setIsScrolled] = useState(false);
+export async function getStaticProps(context: { locale: string }) {
+  const layoutContent = (
+    await import(`../public/locales/layout/${context.locale}.json`)
+  ).default;
+  const pageContent = (
+    await import(`../public/locales/home/${context.locale}.json`)
+  ).default;
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrolled = window.scrollY > 20;
-      setIsScrolled(scrolled);
-    };
+  return {
+    props: {
+      messages: {
+        ...layoutContent,
+        ...pageContent,
+      },
+    },
+  };
+}
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (typeof document === "undefined") {
-      return;
-    }
-
-    const scriptId = "linkedin-badge-script";
-    const existingScript = document.getElementById(scriptId);
-
-    if (existingScript) {
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.id = scriptId;
-    script.src = "https://platform.linkedin.com/badges/js/profile.js";
-    script.async = true;
-    script.defer = true;
-    script.type = "text/javascript";
-
-    document.body.appendChild(script);
-  }, []);
-
+function HomeContent() {
+  const { isScrolled } = useScroll();
+  
   return (
     <>
       <Header isScrolled={isScrolled} />
@@ -84,5 +64,13 @@ export default function Home() {
       </div>
       <Footer />
     </>
+  );
+}
+
+export default function Home() {
+  return (
+    <HomeClient>
+      <HomeContent />
+    </HomeClient>
   );
 }
