@@ -22,6 +22,9 @@ export async function getStaticProps(context: { locale: string }) {
   const studiesContent = (
     await import(`../public/locales/studies/${context.locale}.json`)
   ).default;
+  const githubContent = (
+    await import(`../public/locales/github/${context.locale}.json`)
+  ).default;
   
   return {
     props: {
@@ -30,6 +33,7 @@ export async function getStaticProps(context: { locale: string }) {
         ...pageContent,
         ...projectsContent,
         ...studiesContent,
+        ...githubContent,
       },
     },
   };
