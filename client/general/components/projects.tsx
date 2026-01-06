@@ -3,37 +3,48 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Code, ExternalLink, Github, Rocket } from "lucide-react";
-import { useState } from "react";
-import { projects, categories } from "@/data/projects";
-import { useTranslations } from "next-intl";
+import { useState, useEffect } from "react";
+import { getProjects, getCategories } from "@/data/projects";
+import { useTranslations, useLocale } from "next-intl";
 
 export default function Projects() {
   const t = useTranslations("projects");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const locale = useLocale();
+  const projects = getProjects(locale);
+  const categories = getCategories(locale);
+  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
+
+  // Reset selected category when locale changes
+  useEffect(() => {
+    setSelectedCategory(categories[0]);
+  }, [locale, categories]);
   // Track expanded technologies per project card by index
   const [expandedTechs, setExpandedTechs] = useState<Record<string, boolean>>(
     {}
   );
 
   // Separate projects into professional and side projects
+  // Use live URL to identify projects since titles are translated
   const professionalProjects = projects.filter(
     (project) =>
-      project.title === "AurigaAI" || project.title === "ENVIO x ENVIO Platform"
+      project.live === "https://www.aurigaia.com/" || 
+      project.live === "https://envioxenvio.es"
   );
   const sideProjects = projects.filter(
     (project) =>
-      project.title !== "AurigaAI" && project.title !== "ENVIO x ENVIO Platform"
+      project.live !== "https://www.aurigaia.com/" && 
+      project.live !== "https://envioxenvio.es"
   );
 
   const filteredProfessionalProjects =
-    selectedCategory === "All"
+    selectedCategory === categories[0]
       ? professionalProjects
       : professionalProjects.filter(
           (project) => project.category === selectedCategory
         );
 
   const filteredSideProjects =
-    selectedCategory === "All"
+    selectedCategory === categories[0]
       ? sideProjects
       : sideProjects.filter((project) => project.category === selectedCategory);
 
@@ -74,7 +85,7 @@ export default function Projects() {
                     : "glow-border bg-white/70 text-slate-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(79,70,229,0.15)]"
                 }`}
               >
-                {category === "All" ? t("all") : category}
+                {category === categories[0] ? t("all") : category}
               </button>
             ))}
           </div>

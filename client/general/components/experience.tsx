@@ -1,15 +1,17 @@
 "use client";
 
-import { experiences } from "@/data/experience";
+import { getExperiences } from "@/data/experience";
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Building2, Calendar, ExternalLink, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 export default function Experience() {
   const t = useTranslations("experience");
+  const locale = useLocale();
+  const experiences = getExperiences(locale);
   return (
     <section
       id="experience"

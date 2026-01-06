@@ -8,11 +8,15 @@ import {
   GraduationCap,
   Languages,
 } from "lucide-react";
-import { education, certifications, languages } from "@/data/studies";
-import { useTranslations } from "next-intl";
+import { getEducation, getCertifications, getLanguages } from "@/data/studies";
+import { useTranslations, useLocale } from "next-intl";
 
 export default function Studies() {
   const t = useTranslations("studies");
+  const locale = useLocale();
+  const education = getEducation(locale);
+  const certifications = getCertifications(locale);
+  const languages = getLanguages(locale);
   return (
     <section
       id="studies"
@@ -105,9 +109,23 @@ export default function Studies() {
                             <Calendar className="w-4 h-4" />
                             <span>{edu.period}</span>
                           </div>
-                          <p className="text-slate-700 leading-relaxed">
-                            {edu.description}
-                          </p>
+                          {typeof edu.description === "string" ? (
+                            <p className="text-slate-700 leading-relaxed">
+                              {edu.description}
+                            </p>
+                          ) : (
+                            <ul className="space-y-2">
+                              {edu.description.map((point, pointIndex) => (
+                                <li
+                                  key={pointIndex}
+                                  className="flex items-start gap-2 text-slate-700 leading-relaxed"
+                                >
+                                  <span className="text-blue-600 mt-1">•</span>
+                                  <span>{point}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
                       </div>
                     </div>

@@ -3,7 +3,7 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 
@@ -11,6 +11,7 @@ export default function MiniProjects() {
   const t = useTranslations("home.miniProjects");
   const tProjects = useTranslations("projects");
   const locale = useLocale();
+  const projects = getProjects(locale);
   // Get first 4 projects
   const miniProjects = projects.slice(0, 4);
 
