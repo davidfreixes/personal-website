@@ -55,6 +55,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             <Link
               className="flex items-center space-x-3"
               href={NAVIGATION_LINKS.HOME}
+              locale={locale}
             >
               <div className="transition-colors duration-300">
                 <h1
@@ -77,9 +78,10 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             {/* Menú Desktop */}
             <div className="hidden md:flex items-center space-x-8">
               {menuItems.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
+                  locale={locale}
                   className={`relative flex items-center font-medium transition-all duration-300 group ${
                     !isScrolled ? "text-slate-800" : "text-slate-700"
                   }`}
@@ -90,20 +92,21 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                   <span
                     className={`absolute left-0 bottom-[-6px] h-[2px] w-0 rounded-full bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-300 transition-all duration-300 group-hover:w-full`}
                   ></span>
-                </a>
+                </Link>
               ))}
             </div>
 
             {/* Desktop Contact Button and Language Switcher */}
             <div className="hidden md:flex items-center gap-4">
               <LanguageSwitcher isScrolled={isScrolled} />
-              <a
+              <Link
                 href={NAVIGATION_LINKS.CONTACT}
+                locale={locale}
                 className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
               >
                 <Mail className="w-4 h-4 mr-2" />
                 {t("contactMe")}
-              </a>
+              </Link>
             </div>
 
             {/* Botón Menú Móvil */}
@@ -147,14 +150,15 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             <div className="flex-1 flex flex-col justify-center px-6">
               <div className="space-y-8 text-center">
                 {menuItems.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
+                    locale={locale}
                     className="flex items-center justify-center space-x-3 text-2xl font-semibold text-white/90 hover:text-white transition-all duration-300 transform hover:scale-105"
                     onClick={closeMobileMenu}
                   >
                     <span>{item.label}</span>
-                  </a>
+                  </Link>
                 ))}
 
                 {/* Mobile Language Switcher and Contact Button */}
@@ -162,14 +166,15 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                   <div className="flex justify-center px-4">
                     <LanguageSwitcher isMobile={true} />
                   </div>
-                  <a
+                  <Link
                     href={NAVIGATION_LINKS.CONTACT}
+                    locale={locale}
                     className="inline-flex items-center px-8 py-4 rounded-full text-lg font-semibold text-slate-900 bg-white hover:bg-white/90 shadow-[0_15px_45px_rgba(79,70,229,0.35)] transform hover:scale-105 transition-all duration-300"
                     onClick={closeMobileMenu}
                   >
                     <Mail className="w-5 h-5 mr-2" />
                     {t("getInTouch")}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

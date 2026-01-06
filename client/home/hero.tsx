@@ -4,11 +4,13 @@ import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 export default function Home() {
   const t = useTranslations("home.hero");
+  const locale = useLocale();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -199,13 +201,14 @@ export default function Home() {
               <div className="space-y-4">
                 {/* Primary Actions */}
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 xl:gap-4">
-                  <a
+                  <Link
                     href={NAVIGATION_LINKS.CONTACT}
+                    locale={locale}
                     className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 xl:py-4 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base xl:text-lg"
                   >
                     <Mail className="w-4 h-4 sm:w-4 sm:h-4 xl:w-5 xl:h-5 mr-2" />
                     {t("contact")}
-                  </a>
+                  </Link>
                   <a
                     href="/cv/david-freixes-cv.pdf"
                     download

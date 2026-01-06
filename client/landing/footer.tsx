@@ -2,10 +2,12 @@
 
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { Github, Linkedin, Mail } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
 
 export default function Footer() {
   const t = useTranslations("layout.footer");
+  const locale = useLocale();
   return (
     <footer className="relative overflow-hidden py-12 border-t border-white/30 bg-slate-900">
       
@@ -27,44 +29,49 @@ export default function Footer() {
           <nav className="mb-6">
             <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium text-slate-400">
               <li>
-                <a
+                <Link
                   href={NAVIGATION_LINKS.HOME}
+                  locale={locale}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
                   {t("home")}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href={NAVIGATION_LINKS.EXPERIENCE}
+                  locale={locale}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
                   {t("experience")}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href={NAVIGATION_LINKS.PROJECTS}
+                  locale={locale}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
                   {t("projects")}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href={NAVIGATION_LINKS.STUDIES}
+                  locale={locale}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
                   {t("studies")}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href={NAVIGATION_LINKS.CONTACT}
+                  locale={locale}
                   className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-500 hover:to-cyan-400 transition-all duration-200"
                 >
                   {t("contact")}
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -89,13 +96,14 @@ export default function Footer() {
             >
               <Github className="w-5 h-5" />
             </a>
-            <a
+            <Link
               href={NAVIGATION_LINKS.CONTACT}
+              locale={locale}
               className="w-10 h-10 glow-border bg-white/85 hover:-translate-y-0.5 text-slate-700 hover:text-indigo-600 rounded-full flex items-center justify-center shadow-[0_12px_32px_rgba(79,70,229,0.24)] transition-all duration-300"
               aria-label="Contact"
             >
               <Mail className="w-5 h-5" />
-            </a>
+            </Link>
           </div>
 
           {/* Legal */}
