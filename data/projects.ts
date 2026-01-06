@@ -11,6 +11,24 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "RegalarJuego",
+    description:
+      "AI-powered board game recommendation platform that helps users find the perfect board game gift in less than 60 seconds using BoardGameGeek data and intelligent matching.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "React Query",
+      "NVIDIA API",
+    ],
+    status: "Live",
+    category: "Full Stack",
+    image: "/img/regalarjuego.webp",
+    live: "https://regalarjuego.vercel.app/",
+  },
+  {
     title: "Promptinity SaaS",
     description:
       "SaaS platform for organizing and managing AI prompts. Professional tool for teams working with ChatGPT, Claude, and Gemini to structure, optimize, and reuse prompts efficiently.",

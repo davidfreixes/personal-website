@@ -16,12 +16,20 @@ export async function getStaticProps(context: { locale: string }) {
   const pageContent = (
     await import(`../public/locales/home/${context.locale}.json`)
   ).default;
-
+  const projectsContent = (
+    await import(`../public/locales/projects/${context.locale}.json`)
+  ).default;
+  const studiesContent = (
+    await import(`../public/locales/studies/${context.locale}.json`)
+  ).default;
+  
   return {
     props: {
       messages: {
         ...layoutContent,
         ...pageContent,
+        ...projectsContent,
+        ...studiesContent,
       },
     },
   };
