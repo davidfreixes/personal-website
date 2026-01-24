@@ -159,7 +159,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       status: "Live",
       category: "Full Stack",
       image: "/img/regalarjuego.webp",
-      live: "https://regalarjuego.vercel.app/",
+      live: "https://quejuegoregalar.com/",
     },
     {
       title: "Promptinity SaaS",
@@ -289,7 +289,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       status: "Live",
       category: "Full Stack",
       image: "/img/regalarjuego.webp",
-      live: "https://regalarjuego.vercel.app/",
+      live: "https://quejuegoregalar.com/",
     },
     {
       title: "Promptinity SaaS",
@@ -419,7 +419,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       status: "Live",
       category: "Full Stack",
       image: "/img/regalarjuego.webp",
-      live: "https://regalarjuego.vercel.app/",
+      live: "https://quejuegoregalar.com/",
     },
     {
       title: "Promptinity SaaS",
