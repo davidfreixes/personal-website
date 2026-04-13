@@ -19,7 +19,7 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       period: "October 2025 - Present",
       location: "Remote",
       description: [
-        "Built a full-stack multi-tenant SaaS platform for logistics management using Next.js 15, React 19, TypeScript, and Supabase",
+        "Built a full-stack multi-tenant SaaS platform for logistics management",
         "Architected authentication system with role-based permissions, OAuth integration, and tenant protection pattern for secure data isolation",
         "Developed scalable backend with clean architecture and implemented logistics features (spot management, supplier services, automated notifications)",
         "Designed modern, responsive UI with TailwindCSS and Radix UI, integrating TanStack Query for efficient state management",
@@ -101,7 +101,7 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       period: "Octubre 2025 - Presente",
       location: "Remoto",
       description: [
-        "Construí una plataforma SaaS multi-tenant full-stack para gestión logística usando Next.js 15, React 19, TypeScript y Supabase",
+        "Construí una plataforma SaaS multi-tenant full-stack para gestión logística",
         "Diseñé un sistema de autenticación con permisos basados en roles, integración OAuth y patrón de protección de tenant para aislamiento seguro de datos",
         "Desarrollé backend escalable con arquitectura limpia e implementé características logísticas (gestión de spots, servicios de proveedores, notificaciones automatizadas)",
         "Diseñé UI moderna y responsive con TailwindCSS y Radix UI, integrando TanStack Query para gestión eficiente del estado",
@@ -183,7 +183,7 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       period: "Octobre 2025 - Présent",
       location: "Distant",
       description: [
-        "Construit une plateforme SaaS multi-tenant full-stack pour la gestion logistique utilisant Next.js 15, React 19, TypeScript et Supabase",
+        "Construit une plateforme SaaS multi-tenant full-stack pour la gestion logistique",
         "Conçu un système d'authentification avec permissions basées sur les rôles, intégration OAuth et modèle de protection de tenant pour l'isolation sécurisée des données",
         "Développé un backend scalable avec une architecture propre et implémenté des fonctionnalités logistiques (gestion des spots, services fournisseurs, notifications automatisées)",
         "Conçu une interface utilisateur moderne et responsive avec TailwindCSS et Radix UI, intégrant TanStack Query pour une gestion efficace de l'état",
@@ -265,7 +265,7 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       period: "Oktober 2025 - Gegenwart",
       location: "Remote",
       description: [
-        "Erstellt eine Multi-Tenant-SaaS-Plattform für Logistikmanagement mit Next.js 15, React 19, TypeScript und Supabase",
+        "Erstellt eine Multi-Tenant-SaaS-Plattform für Logistikmanagement",
         "Entworfenes Authentifizierungssystem mit rollenbasierter Berechtigung, OAuth-Integration und Tenant-Schutzmuster für sichere Datenisolation",
         "Entwickeltes skalierbares Backend mit Clean Architecture und implementierte Logistikfunktionen (Spot-Management, Lieferantenservices, automatisierte Benachrichtigungen)",
         "Entworfenes modernes, responsives UI mit TailwindCSS und Radix UI, Integration von TanStack Query für effizientes State Management",
@@ -348,8 +348,8 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
  * @returns Array of experiences for the specified locale, defaults to 'en' if locale not found
  */
 export function getExperiences(locale: string): Experience[] {
-  const validLocale = (locale === "es" || locale === "en" || locale === "fr" || locale === "de") 
-    ? locale as Locale 
+  const validLocale = (locale === "es" || locale === "en" || locale === "fr" || locale === "de")
+    ? locale as Locale
     : "en";
   return experiencesByLocale[validLocale];
 }
