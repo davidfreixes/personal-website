@@ -185,12 +185,9 @@ export default function Home() {
                   About Me
                 </h2>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 mb-4 sm:mb-6">
-                  I am a full-stack developer focused on TypeScript, React, and
-                  Next.js, building modern web applications with GraphQL and
-                  design systems (Shadcn, Mantine, MUI, and Tailwind). I combine
-                  product mindset with hands-on engineering: I’m part of the
-                  ENVIO x ENVIO team and co-founder/technical lead at Menorca
-                  Yacht Brokers, where I drive the evolution of their website.
+                  I am a full-stack developer specializing in TypeScript, React, and Next.js. I build modern web applications using GraphQL and design systems such as Shadcn, Mantine, MUI, and Tailwind.
+
+                  I combine a strong product mindset with hands-on engineering experience. I am the developer behind ENVIOxENVIO and the co-founder and technical lead at Menorca Yacht Brokers, where I drive the evolution of their digital platform.
                 </p>
                 <p className="text-sm sm:text-base xl:text-lg leading-relaxed text-slate-700 hidden xl:block">
                   I come from a solid engineering foundation (UOC) and trained

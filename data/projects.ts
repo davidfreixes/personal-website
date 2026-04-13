@@ -28,7 +28,7 @@ export const projects: Project[] = [
     live: "https://promptinity.vercel.app/",
   },
   {
-    title: "AurigaAI",
+    title: "Auriga",
     description:
       "AI-powered logistics platform that automates freight quotations, optimizes carrier rates with machine learning, and streamlines supplier communications.",
     technologies: [
@@ -36,8 +36,10 @@ export const projects: Project[] = [
       "React",
       "TypeScript",
       "Tailwind CSS",
-      "Stripe",
-      "Sendgrid",
+      "Supabase",
+      "React Query",
+      'Stripe',
+      'SendGrid',
     ],
     status: "In Development",
     category: "Full Stack",
@@ -100,25 +102,38 @@ export const projects: Project[] = [
     live: "https://menorcabrokers.com",
   },
   {
-    title: "ENVIO x ENVIO Platform",
+    title: "ENVIOxENVIO",
     description:
-      "Digital freight forwarding platform with GraphQL APIs and modern UI components.",
-    technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
+      "Digital freight forwarding platform with GraphQL APIs, modern UI components, and data-driven logistics workflows.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "GraphQL",
+      "Mantine UI",
+      "Supabase",
+    ],
     status: "Live",
     category: "Full Stack",
     image: "/img/exe.webp",
     live: "https://envioxenvio.es",
   },
   {
-    title: "Java REST API Project",
+    title: "QueJuegoRegalar",
     description:
-      "Full-stack web application built during Fundación Esplai bootcamp with Spring Boot and MySQL.",
-    technologies: ["Java", "Spring Boot", "MySQL", "React", "REST API"],
-    status: "Completed",
-    category: "Backend",
+      "AI-assisted gift recommendation platform for board games, focused on fast discovery and personalized suggestions.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "React Query",
+    ],
+    status: "In Development",
+    category: "Full Stack",
     image: "/img/spent.webp",
-    github: "https://github.com/Jaranag/Spent-API",
-    live: "https://spent-alpha.vercel.app/",
+    live: "https://quejuegoregalar.com",
   },
 ];
 
