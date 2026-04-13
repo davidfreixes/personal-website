@@ -1,0 +1,39 @@
+{
+  "contact": {
+    "title": "Travaillons Ensemble",
+    "description": "Prêt à donner vie à vos idées ? Je suis toujours ravi de discuter de nouveaux projets et opportunités. Connectons-nous et créons quelque chose d'incroyable ensemble.",
+    "getInTouch": "Entrer en contact",
+    "email": "Email",
+    "location": "Localisation",
+    "responseTime": "Temps de réponse",
+    "responseTimeValue": "Généralement sous 24 heures",
+    "locationValue": "Barcelone, Catalogne, Espagne",
+    "connectWithMe": "Connectez-vous avec moi",
+    "quickActions": "Actions rapides",
+    "sendEmail": "Envoyer un email",
+    "downloadCV": "Télécharger le CV",
+    "sendMessage": "Envoyer un message",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "email": "Email",
+      "emailPlaceholder": "votre.email@exemple.com",
+      "subject": "Sujet",
+      "subjectPlaceholder": "Demande de projet, collaboration, etc.",
+      "message": "Message",
+      "messagePlaceholder": "Parlez-moi de votre projet, du calendrier et de la façon dont je peux aider...",
+      "sending": "Envoi en cours...",
+      "sendMessage": "Envoyer le message",
+      "success": "Message envoyé avec succès. Merci de m'avoir contacté !",
+      "error": "Le message n'a pas pu être envoyé. Veuillez réessayer plus tard.",
+      "errorUnexpected": "Une erreur inattendue s'est produite. Veuillez réessayer."
+    },
+    "cta": {
+      "title": "Prêt à démarrer votre projet ?",
+      "description": "Que vous ayez besoin d'une application web full-stack, d'un site web moderne ou d'une consultation technique, je suis là pour vous aider à concrétiser votre vision.",
+      "startDiscussion": "Démarrer la discussion",
+      "connectLinkedIn": "Se connecter sur LinkedIn"
+    }
+  }
+}
+

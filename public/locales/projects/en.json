@@ -1,0 +1,22 @@
+{
+  "projects": {
+    "title": "Featured Projects",
+    "description": "A showcase of my work spanning web development, full-stack applications, and innovative solutions that solve real-world problems.",
+    "all": "All",
+    "workProjects": "Work Projects",
+    "sideProjects": "Side Projects",
+    "viewLess": "View less",
+    "viewMore": "View more",
+    "code": "Code",
+    "live": "Live",
+    "status": {
+      "live": "Live",
+      "inDevelopment": "In Development"
+    },
+    "cta": {
+      "title": "Let's Build Something Amazing Together",
+      "description": "I'm always excited to work on new projects and collaborate with innovative teams. Have an idea? Let's discuss how we can bring it to life.",
+      "button": "Start a Project"
+    }
+  }
+}

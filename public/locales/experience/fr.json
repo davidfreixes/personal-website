@@ -1,0 +1,12 @@
+{
+  "experience": {
+    "title": "Expérience Professionnelle",
+    "description": "Mon parcours à travers différents rôles m'a façonné en développeur full-stack polyvalent avec de solides compétences en leadership et coordination.",
+    "current": "Actuel",
+    "cta": {
+      "title": "Prêt pour de Nouveaux Défis",
+      "description": "Je cherche toujours des opportunités pour grandir et contribuer à des projets innovants. Discutons de la façon dont mon expérience peut bénéficier à votre équipe.",
+      "button": "Entrer en contact"
+    }
+  }
+}

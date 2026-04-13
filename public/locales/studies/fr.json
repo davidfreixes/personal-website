@@ -1,0 +1,13 @@
+{
+  "studies": {
+    "title": "Éducation et Qualifications",
+    "description": "Mon parcours académique et mes certifications professionnelles qui ont façonné mon expertise en développement de logiciels et en leadership.",
+    "academicEducation": "Éducation Académique",
+    "certifications": "Certifications et Licences",
+    "languages": "Langues",
+    "status": {
+      "inProgress": "En Cours",
+      "completed": "Terminé"
+    }
+  }
+}

@@ -1,11 +1,17 @@
 "use client";
 
-import { experiences } from "@/data/experience";
+import { getExperiences } from "@/data/experience";
+import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Building2, Calendar, ExternalLink, MapPin } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import { useTranslations, useLocale } from "next-intl";
 
 export default function Experience() {
+  const t = useTranslations("experience");
+  const locale = useLocale();
+  const experiences = getExperiences(locale);
   return (
     <section
       id="experience"
@@ -19,11 +25,10 @@ export default function Experience() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-            Professional Experience
+            {t("title")}
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            My journey through different roles has shaped me into a versatile
-            full-stack developer with strong leadership and coordination skills.
+            {t("description")}
           </p>
         </motion.div>
 
@@ -45,33 +50,46 @@ export default function Experience() {
 
                 <div className="md:ml-20">
                   <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
-                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <Building2 className="w-5 h-5 text-blue-600" />
-                          <h3 className="text-xl font-bold text-slate-900">
-                            {exp.company}
-                          </h3>
-                          {exp.current && (
-                            <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">
-                              Current
-                            </span>
-                          )}
-                        </div>
-                        <h4 className="text-lg font-semibold text-blue-600 mb-3">
-                          {exp.position}
-                        </h4>
-                        <div className="flex flex-col sm:flex-row gap-4 text-slate-600 mb-6">
-                          <div className="flex items-center gap-2 text-slate-600">
-                            <Calendar className="w-4 h-4" />
-                            <span>{exp.period}</span>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-2">
+                            <Building2 className="w-5 h-5 text-blue-600" />
+                            <h3 className="text-xl font-bold text-slate-900">
+                              {exp.company}
+                            </h3>
+                            {exp.current && (
+                              <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">
+                                {t("current")}
+                              </span>
+                            )}
                           </div>
-                          <div className="flex items-center gap-2 text-slate-600">
-                            <MapPin className="w-4 h-4" />
-                            <span>{exp.location}</span>
+                          <h4 className="text-lg font-semibold text-blue-600 mb-3">
+                            {exp.position}
+                          </h4>
+                          <div className="flex flex-col sm:flex-row gap-4 text-slate-600 mb-6">
+                            <div className="flex items-center gap-2 text-slate-600">
+                              <Calendar className="w-4 h-4" />
+                              <span>{exp.period}</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-slate-600">
+                              <MapPin className="w-4 h-4" />
+                              <span>{exp.location}</span>
+                            </div>
                           </div>
                         </div>
                       </div>
+                      {exp.img && (
+                        <Link href={exp.link || ""} target="_blank">
+                          <Image
+                            src={exp.img}
+                            alt={exp.company}
+                            width={250}
+                            height={250}
+                            className="w-auto h-30 rounded-lg border-2 border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300"
+                          />
+                        </Link>
+                      )}
                     </div>
 
                     <div className="space-y-3">
@@ -108,19 +126,17 @@ export default function Experience() {
         >
           <div className="glass-panel rounded-2xl p-8 max-w-2xl mx-auto shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <h3 className="text-2xl font-bold text-slate-900 mb-4">
-              Ready for New Challenges
+              {t("cta.title")}
             </h3>
             <p className="text-slate-600 mb-6">
-              I'm always looking for opportunities to grow and contribute to
-              innovative projects. Let's discuss how my experience can benefit
-              your team.
+              {t("cta.description")}
             </p>
             <Link
-              href="/contact"
+              href={NAVIGATION_LINKS.CONTACT}
               className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
             >
               <ExternalLink className="w-4 h-4 mr-2" />
-              Get In Touch
+              {t("cta.button")}
             </Link>
           </div>
         </motion.div>

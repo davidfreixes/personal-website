@@ -1,0 +1,22 @@
+{
+  "projects": {
+    "title": "Proyectos Destacados",
+    "description": "Una muestra de mi trabajo que abarca desarrollo web, aplicaciones full-stack y soluciones innovadoras que resuelven problemas del mundo real.",
+    "all": "Todos",
+    "workProjects": "Proyectos de Trabajo",
+    "sideProjects": "Proyectos Personales",
+    "viewLess": "Ver menos",
+    "viewMore": "Ver más",
+    "code": "Código",
+    "live": "En Vivo",
+    "status": {
+      "live": "En Vivo",
+      "inDevelopment": "En Desarrollo"
+    },
+    "cta": {
+      "title": "Construyamos Algo Increíble Juntos",
+      "description": "Siempre estoy emocionado de trabajar en nuevos proyectos y colaborar con equipos innovadores. ¿Tienes una idea? Hablemos de cómo podemos hacerla realidad.",
+      "button": "Iniciar un Proyecto"
+    }
+  }
+}

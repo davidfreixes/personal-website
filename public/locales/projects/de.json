@@ -1,0 +1,22 @@
+{
+  "projects": {
+    "title": "Ausgewählte Projekte",
+    "description": "Eine Auswahl meiner Arbeiten, die Webentwicklung, Full-Stack-Anwendungen und innovative Lösungen umfasst, die reale Probleme lösen.",
+    "all": "Alle",
+    "workProjects": "Berufsprojekte",
+    "sideProjects": "Persönliche Projekte",
+    "viewLess": "Weniger anzeigen",
+    "viewMore": "Mehr anzeigen",
+    "code": "Code",
+    "live": "Live",
+    "status": {
+      "live": "Live",
+      "inDevelopment": "In Entwicklung"
+    },
+    "cta": {
+      "title": "Lassen Sie uns Zusammen Etwas Erstaunliches Bauen",
+      "description": "Ich bin immer begeistert, an neuen Projekten zu arbeiten und mit innovativen Teams zusammenzuarbeiten. Haben Sie eine Idee? Lassen Sie uns besprechen, wie wir sie zum Leben erwecken können.",
+      "button": "Ein Projekt starten"
+    }
+  }
+}

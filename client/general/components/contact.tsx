@@ -14,8 +14,10 @@ import {
   Send,
 } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function Contact() {
+  const t = useTranslations("contact");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -58,21 +60,19 @@ export default function Contact() {
         (data.success === true || data.success === "true")
       ) {
         setStatus("success");
-        setFeedback("Message sent successfully. Thanks for reaching out!");
+        setFeedback(t("form.success"));
         // Reset form
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         setStatus("error");
         setFeedback(
           (data && (data.message as string)) ||
-            "The message could not be sent. Please try again later."
+            t("form.error")
         );
       }
     } catch (err) {
       setStatus("error");
-      setFeedback(
-        "An unexpected error occurred. Please try again."
-      );
+      setFeedback(t("form.errorUnexpected"));
     }
   };
 
@@ -104,12 +104,10 @@ export default function Contact() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-            Let's Work Together
+            {t("title")}
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Ready to bring your ideas to life? I'm always excited to discuss new
-            projects and opportunities. Let's connect and create something
-            amazing together.
+            {t("description")}
           </p>
         </motion.div>
 
@@ -123,7 +121,7 @@ export default function Contact() {
           >
             <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
               <h2 className="text-2xl font-bold text-slate-900 mb-6">
-                Get In Touch
+                {t("getInTouch")}
               </h2>
 
               <div className="space-y-6">
@@ -132,7 +130,7 @@ export default function Contact() {
                     <Mail className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900">Email</h3>
+                    <h3 className="font-semibold text-slate-900">{t("email")}</h3>
                     <a
                       href="mailto:dfreixes32@gmail.com"
                       className="text-blue-600 hover:text-blue-700 transition-colors"
@@ -147,9 +145,9 @@ export default function Contact() {
                     <MapPin className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900">Location</h3>
+                    <h3 className="font-semibold text-slate-900">{t("location")}</h3>
                     <p className="text-slate-600">
-                      Barcelona, Catalonia, Spain
+                      {t("locationValue")}
                     </p>
                   </div>
                 </div>
@@ -160,16 +158,16 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-slate-900">
-                      Response Time
+                      {t("responseTime")}
                     </h3>
-                    <p className="text-slate-600">Usually within 24 hours</p>
+                    <p className="text-slate-600">{t("responseTimeValue")}</p>
                   </div>
                 </div>
               </div>
 
               <div className="mt-8 pt-8 border-t border-slate-200">
                 <h3 className="font-semibold text-slate-900 mb-4">
-                  Connect With Me
+                  {t("connectWithMe")}
                 </h3>
                 <div className="flex gap-4">
                   <a
@@ -195,7 +193,7 @@ export default function Contact() {
             {/* Quick Actions */}
             <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
               <h3 className="text-xl font-bold text-slate-900 mb-4">
-                Quick Actions
+                {t("quickActions")}
               </h3>
               <div className="space-y-3">
                 <a
@@ -203,7 +201,7 @@ export default function Contact() {
                   className="flex items-center gap-3 p-4 rounded-lg glow-border bg-white/70 text-slate-900 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_12px_28px_rgba(79,70,229,0.15)]"
                 >
                   <Mail className="w-5 h-5 text-blue-600" />
-                  <span className="font-medium text-slate-900">Send Email</span>
+                  <span className="font-medium text-slate-900">{t("sendEmail")}</span>
                 </a>
                 <a
                   href="/cv/david-freixes-cv.pdf"
@@ -212,7 +210,7 @@ export default function Contact() {
                 >
                   <ExternalLink className="w-5 h-5 text-green-600" />
                   <span className="font-medium text-slate-900">
-                    Download CV
+                    {t("downloadCV")}
                   </span>
                 </a>
               </div>
@@ -227,7 +225,7 @@ export default function Contact() {
           >
             <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_50px_rgba(15,23,42,0.12)] hover:shadow-[0_30px_60px_rgba(15,23,42,0.18)] transition-all duration-300">
               <h2 className="text-2xl font-bold text-slate-900 mb-6">
-                Send a Message
+                {t("sendMessage")}
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -237,7 +235,7 @@ export default function Contact() {
                       htmlFor="name"
                       className="block text-sm font-medium text-slate-700 mb-2"
                     >
-                      Name *
+                      {t("form.name")} *
                     </label>
                     <input
                       type="text"
@@ -247,7 +245,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
-                      placeholder="Your name"
+                      placeholder={t("form.namePlaceholder")}
                     />
                   </div>
                   <div>
@@ -255,7 +253,7 @@ export default function Contact() {
                       htmlFor="email"
                       className="block text-sm font-medium text-slate-700 mb-2"
                     >
-                      Email *
+                      {t("form.email")} *
                     </label>
                     <input
                       type="email"
@@ -265,7 +263,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
-                      placeholder="your.email@example.com"
+                      placeholder={t("form.emailPlaceholder")}
                     />
                   </div>
                 </div>
@@ -275,7 +273,7 @@ export default function Contact() {
                     htmlFor="subject"
                     className="block text-sm font-medium text-slate-700 mb-2"
                   >
-                    Subject *
+                    {t("form.subject")} *
                   </label>
                   <input
                     type="text"
@@ -285,7 +283,7 @@ export default function Contact() {
                     value={formData.subject}
                     onChange={handleChange}
                     className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
-                    placeholder="Project inquiry, collaboration, etc."
+                    placeholder={t("form.subjectPlaceholder")}
                   />
                 </div>
 
@@ -294,7 +292,7 @@ export default function Contact() {
                     htmlFor="message"
                     className="block text-sm font-medium text-slate-700 mb-2"
                   >
-                    Message *
+                    {t("form.message")} *
                   </label>
                   <textarea
                     id="message"
@@ -304,7 +302,7 @@ export default function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder:text-slate-600 text-slate-900"
-                    placeholder="Tell me about your project, timeline, and how I can help..."
+                    placeholder={t("form.messagePlaceholder")}
                   />
                 </div>
                 {feedback && (
@@ -331,7 +329,7 @@ export default function Contact() {
                   }`}
                 >
                   <Send className="w-5 h-5" />
-                  {status === "submitting" ? "Sending..." : "Send Message"}
+                  {status === "submitting" ? t("form.sending") : t("form.sendMessage")}
                 </button>
               </form>
             </div>
@@ -347,12 +345,10 @@ export default function Contact() {
         >
           <div className="glass-panel rounded-2xl p-8 shadow-[0_24px_55px_rgba(79,70,229,0.18)]">
             <h3 className="text-2xl font-bold text-slate-900 mb-4">
-              Ready to Start Your Project?
+              {t("cta.title")}
             </h3>
             <p className="text-slate-600 mb-6 max-w-2xl mx-auto">
-              Whether you need a full-stack web application, a modern website,
-              or technical consultation, I'm here to help bring your vision to
-              reality.
+              {t("cta.description")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
@@ -360,7 +356,7 @@ export default function Contact() {
                 className="inline-flex items-center px-8 py-4 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_18px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
               >
                 <Mail className="w-5 h-5 mr-2" />
-                Start Discussion
+                {t("cta.startDiscussion")}
               </a>
               <a
                 href={NAVIGATION_LINKS.LINKEDIN}
@@ -369,7 +365,7 @@ export default function Contact() {
                 className="inline-flex items-center px-8 py-4 rounded-full glow-border bg-white/90 text-slate-900 font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.25)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <Linkedin className="w-5 h-5 mr-2" />
-                Connect on LinkedIn
+                {t("cta.connectLinkedIn")}
               </a>
             </div>
           </div>

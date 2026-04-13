@@ -1,0 +1,13 @@
+{
+  "studies": {
+    "title": "Bildung und Qualifikationen",
+    "description": "Meine akademische Reise und beruflichen Zertifizierungen, die meine Expertise in Softwareentwicklung und Führung geprägt haben.",
+    "academicEducation": "Akademische Bildung",
+    "certifications": "Zertifizierungen und Lizenzen",
+    "languages": "Sprachen",
+    "status": {
+      "inProgress": "In Bearbeitung",
+      "completed": "Abgeschlossen"
+    }
+  }
+}

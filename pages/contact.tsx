@@ -1,24 +1,28 @@
 import Contact from "@/client/general/components/contact";
 import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
-import { useEffect, useState } from "react";
+import PageClient, { useScroll } from "@/client/general/page-client";
 
-export default function ContactPage() {
-  const [isScrolled, setIsScrolled] = useState(false);
+export async function getStaticProps(context: { locale: string }) {
+  const layoutContent = (
+    await import(`../public/locales/layout/${context.locale}.json`)
+  ).default;
+  const pageContent = (
+    await import(`../public/locales/contact/${context.locale}.json`)
+  ).default;
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrolled = window.scrollY > 20;
-      setIsScrolled(scrolled);
-    };
+  return {
+    props: {
+      messages: {
+        ...layoutContent,
+        ...pageContent,
+      },
+    },
+  };
+}
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+function ContactPageContent() {
+  const { isScrolled } = useScroll();
 
   return (
     <>
@@ -26,5 +30,13 @@ export default function ContactPage() {
       <Contact />
       <Footer />
     </>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <PageClient>
+      <ContactPageContent />
+    </PageClient>
   );
 }

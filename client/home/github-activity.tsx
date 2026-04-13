@@ -19,6 +19,7 @@ import {
   Trophy,
   Zap,
 } from "lucide-react";
+import { useTranslations, useLocale } from "next-intl";
 
 import type { ContributionCalendar, ContributionDay } from "@/lib/github/types";
 
@@ -65,48 +66,22 @@ interface ContributionInsights {
   };
 }
 
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  weekday: "long",
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
-
-const shortDateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-});
-
-const monthFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  year: "numeric",
-});
-
-const numberFormatter = new Intl.NumberFormat("en-US");
-
-const numericDateFormatter = new Intl.DateTimeFormat("en-US", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
-
-const percentageFormatter = new Intl.NumberFormat("en-US", {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
-
-const weekdayLabelFormatter = new Intl.DateTimeFormat("en-US", {
-  weekday: "long",
-});
+// Date formatters will be created dynamically based on locale
 
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
-function getTooltip(day: ContributionDay) {
+function getTooltip(day: ContributionDay, locale: string, t: any) {
+  const dateFormatter = new Intl.DateTimeFormat(locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : "en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
   const formattedDate = dateFormatter.format(new Date(day.date));
   const contributions =
     day.contributionCount === 1
-      ? "1 contribution"
-      : `${day.contributionCount} contributions`;
+      ? t("contribution1")
+      : `${day.contributionCount} ${t("contributions")}`;
 
   return `${contributions} • ${formattedDate}`;
 }
@@ -118,6 +93,8 @@ function getDateRangeForYear(year: number) {
 }
 
 export default function GithubActivity() {
+  const t = useTranslations("github");
+  const locale = useLocale();
   const [state, setState] = useState<FetchState>("loading");
   const [data, setData] = useState<ContributionCalendar | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -135,6 +112,32 @@ export default function GithubActivity() {
     y: 0,
     content: "",
   });
+
+  // Create formatters based on locale
+  const localeCode = locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : "en-US";
+  const dateFormatter = useMemo(() => new Intl.DateTimeFormat(localeCode, {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }), [localeCode]);
+  const shortDateFormatter = useMemo(() => new Intl.DateTimeFormat(localeCode, {
+    month: "short",
+    day: "numeric",
+  }), [localeCode]);
+  const monthFormatter = useMemo(() => new Intl.DateTimeFormat(localeCode, {
+    month: "long",
+    year: "numeric",
+  }), [localeCode]);
+  const numberFormatter = useMemo(() => new Intl.NumberFormat(localeCode), [localeCode]);
+  const numericDateFormatter = useMemo(() => new Intl.DateTimeFormat(localeCode, {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }), [localeCode]);
+  const weekdayLabelFormatter = useMemo(() => new Intl.DateTimeFormat(localeCode, {
+    weekday: "long",
+  }), [localeCode]);
 
   const fetchContributions = useCallback(async (year: number) => {
     controllerRef.current?.abort();
@@ -163,7 +166,7 @@ export default function GithubActivity() {
         return;
       }
       const message =
-        err instanceof Error ? err.message : "No se pudo cargar la actividad.";
+        err instanceof Error ? err.message : t("errorTitle");
       setError(message);
       setState("error");
     }
@@ -402,7 +405,7 @@ export default function GithubActivity() {
         changePercentage,
       },
     };
-  }, [data, flattenedDays]);
+  }, [data, flattenedDays, monthFormatter, weekdayLabelFormatter]);
   const dailyAverage = useMemo(() => {
     if (!data) return 0;
     const totalDays = flattenedDays.length || 1;
@@ -441,10 +444,10 @@ export default function GithubActivity() {
         visible: true,
         x,
         y,
-        content: getTooltip(day),
+        content: getTooltip(day, locale, t),
       });
     },
-    []
+    [locale, t]
   );
 
   const handleDayEnter = useCallback(
@@ -529,7 +532,7 @@ export default function GithubActivity() {
         ];
       }),
     ];
-  }, [insights]);
+  }, [insights, shortDateFormatter]);
 
   const topWeeksChartOptions = useMemo(
     () => ({
@@ -601,17 +604,16 @@ export default function GithubActivity() {
                 <div className="flex items-center gap-3">
                   <Activity className="w-6 h-6 text-emerald-400" />
                   <h2 className="text-3xl font-bold tracking-tight">
-                    GitHub Activity
+                    {t("title")}
                   </h2>
                 </div>
                 <p className="mt-2 text-slate-100/80">
-                  Explore your annual contributions with the look and feel of
-                  the official GitHub calendar.
+                  {t("description")}
                 </p>
               </div>
               <div className="flex flex-col items-end gap-3 sm:flex-row sm:items-center">
                 <label className="flex items-center gap-2 text-sm text-slate-200">
-                  <span>Year</span>
+                  <span>{t("year")}</span>
                   <div className="relative">
                     <select
                       value={selectedYear}
@@ -633,7 +635,7 @@ export default function GithubActivity() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-slate-800 px-4 py-2 text-sm font-semibold shadow-lg transition-colors hover:bg-emerald-400"
                 >
-                  <span>View profile</span>
+                  <span>{t("viewProfile")}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
@@ -646,52 +648,52 @@ export default function GithubActivity() {
                 <div className="flex items-center gap-3 mb-4">
                   <Zap className="w-6 h-6 text-emerald-500" />
                   <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
-                    Total contributions
+                    {t("totalContributions")}
                   </h3>
                 </div>
                 <p className="text-3xl font-bold text-slate-900">
                   {data?.totalContributions ?? "—"}
                 </p>
                 <p className="text-sm text-slate-500 mt-1">
-                  In the last 12 months
+                  {t("inLast12Months")}
                 </p>
               </div>
               <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                 <div className="flex items-center gap-3 mb-4">
                   <Flame className="w-6 h-6 text-orange-500" />
                   <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
-                    Current streak
+                    {t("currentStreak")}
                   </h3>
                 </div>
                 <p className="text-3xl font-bold text-slate-900">
                   {data?.currentStreak ?? "—"}{" "}
                   {typeof data?.currentStreak === "number"
                     ? data.currentStreak === 1
-                      ? "day"
-                      : "days"
+                      ? t("day")
+                      : t("days")
                     : ""}
                 </p>
                 <p className="text-sm text-slate-500 mt-1">
-                  Latest uninterrupted sequence
+                  {t("latestUninterruptedSequence")}
                 </p>
               </div>
               <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                 <div className="flex items-center gap-3 mb-4">
                   <Activity className="w-6 h-6 text-blue-500" />
                   <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
-                    Longest streak
+                    {t("longestStreak")}
                   </h3>
                 </div>
                 <p className="text-3xl font-bold text-slate-900">
                   {data?.longestStreak ?? "—"}{" "}
                   {typeof data?.longestStreak === "number"
                     ? data.longestStreak === 1
-                      ? "day"
-                      : "days"
+                      ? t("day")
+                      : t("days")
                     : ""}
                 </p>
                 <p className="text-sm text-slate-500 mt-1">
-                  Best recorded streak
+                  {t("bestRecordedStreak")}
                 </p>
               </div>
             </div>
@@ -700,7 +702,7 @@ export default function GithubActivity() {
               <div className="flex flex-col items-center justify-center py-16 text-slate-500">
                 <LoaderCircle className="w-10 h-10 animate-spin mb-4" />
                 <p className="text-sm font-medium">
-                  Loading contributions from GitHub…
+                  {t("loading")}
                 </p>
               </div>
             )}
@@ -708,10 +710,10 @@ export default function GithubActivity() {
             {state === "error" && (
               <div className="flex flex-col items-center justify-center py-16 text-center text-slate-600">
                 <p className="text-base font-semibold mb-2">
-                  We couldn't load the activity.
+                  {t("errorTitle")}
                 </p>
                 <p className="text-sm mb-6">
-                  {error ?? "Try again in a few seconds."}
+                  {error ?? t("errorMessage")}
                 </p>
                 <button
                   type="button"
@@ -719,7 +721,7 @@ export default function GithubActivity() {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700 transition-colors"
                 >
                   <RefreshCw className="w-4 h-4" />
-                  Retry
+                  {t("retry")}
                 </button>
               </div>
             )}
@@ -731,10 +733,10 @@ export default function GithubActivity() {
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <h3 className="text-2xl font-bold text-slate-900">
-                          Detailed summary {selectedYear}
+                          {t("detailedSummary")} {selectedYear}
                         </h3>
                         <p className="text-slate-600">
-                          Explore your contribution patterns beyond the heatmap.
+                          {t("explorePatterns")}
                         </p>
                       </div>
                       <button
@@ -746,7 +748,7 @@ export default function GithubActivity() {
                         className="cursor-pointer inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
                       >
                         <ArrowLeft className="h-4 w-4" />
-                        Back to calendar
+                        {t("backToCalendar")}
                       </button>
                     </div>
 
@@ -754,7 +756,7 @@ export default function GithubActivity() {
                       <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                         <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
                           <Trophy className="h-5 w-5 text-amber-500" />
-                          Top 5 days with most contributions
+                          {t("top5Days")}
                         </h4>
                         {insights.topDays.length > 0 ? (
                           isClient && !isSmallScreen && topDaysChartData ? (
@@ -766,7 +768,7 @@ export default function GithubActivity() {
                               options={topDaysChartOptions}
                               loader={
                                 <div className="text-sm text-slate-500">
-                                  Loading chart…
+                                  {t("loadingChart")}
                                 </div>
                               }
                             />
@@ -791,7 +793,7 @@ export default function GithubActivity() {
                                         {numberFormatter.format(
                                           day.contributionCount
                                         )}{" "}
-                                        contributions
+                                        {t("contributions")}
                                       </p>
                                     </div>
                                   </div>
@@ -801,7 +803,7 @@ export default function GithubActivity() {
                           )
                         ) : (
                           <p className="text-sm text-slate-500">
-                            There are no standout days in this period yet.
+                            {t("noStandoutDays")}
                           </p>
                         )}
                       </div>
@@ -809,12 +811,12 @@ export default function GithubActivity() {
                       <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                         <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
                           <CalendarRange className="h-5 w-5 text-blue-500" />
-                          Top weeks and months
+                          {t("topWeeksAndMonths")}
                         </h4>
                         <div className="grid gap-6 md:grid-cols-2">
                           <div>
                             <h5 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                              Weeks
+                              {t("weeks")}
                             </h5>
                             {insights.topWeeks.length > 0 ? (
                               isClient && !isSmallScreen && topWeeksChartData ? (
@@ -826,7 +828,7 @@ export default function GithubActivity() {
                                   options={topWeeksChartOptions}
                                   loader={
                                     <div className="text-sm text-slate-500">
-                                      Loading chart…
+                                      {t("loadingChart")}
                                     </div>
                                   }
                                 />
@@ -856,13 +858,13 @@ export default function GithubActivity() {
                               )
                             ) : (
                               <p className="text-sm text-slate-500">
-                                There are no standout weeks yet.
+                                {t("noStandoutWeeks")}
                               </p>
                             )}
                           </div>
                           <div>
                             <h5 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                              Months
+                              {t("months")}
                             </h5>
                             {insights.topMonths.length > 0 ? (
                               <ul className="space-y-2 text-sm">
@@ -882,7 +884,7 @@ export default function GithubActivity() {
                               </ul>
                             ) : (
                               <p className="text-sm text-slate-500">
-                                No months with notable activity.
+                                {t("noMonthsActivity")}
                               </p>
                             )}
                           </div>
@@ -893,7 +895,7 @@ export default function GithubActivity() {
                     <div className="glass-panel rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
                       <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
                         <Activity className="h-5 w-5 text-emerald-500" />
-                        Average contributions by weekday
+                        {t("averageByWeekday")}
                       </h4>
                       {insights.weekdayAverages.length > 0 ? (
                         isClient && !isSmallScreen && weekdayAverageChartData ? (
@@ -903,11 +905,11 @@ export default function GithubActivity() {
                             height="280px"
                             data={weekdayAverageChartData}
                             options={weekdayAverageChartOptions}
-                            loader={
-                              <div className="text-sm text-slate-500">
-                                Loading chart…
-                              </div>
-                            }
+                              loader={
+                                <div className="text-sm text-slate-500">
+                                  {t("loadingChart")}
+                                </div>
+                              }
                           />
                         ) : (
                           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -920,11 +922,11 @@ export default function GithubActivity() {
                                   {weekday.label}
                                 </p>
                                 <p className="text-xs text-slate-500">
-                                  {weekday.average.toLocaleString("en-US", {
+                                  {weekday.average.toLocaleString(localeCode, {
                                     minimumFractionDigits: 1,
                                     maximumFractionDigits: 1,
                                   })}{" "}
-                                  average contributions
+                                  {t("averageContributions")}
                                 </p>
                               </div>
                             ))}
@@ -932,7 +934,7 @@ export default function GithubActivity() {
                         )
                       ) : (
                         <p className="text-sm text-slate-500">
-                          Not enough data to calculate the average.
+                          {t("notEnoughData")}
                         </p>
                       )}
                     </div>
@@ -946,7 +948,7 @@ export default function GithubActivity() {
                         className="cursor-pointer inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
                       >
                         <ArrowLeft className="h-4 w-4" />
-                        Back to calendar
+                        {t("backToCalendar")}
                       </button>
                     </div>
                   </div>
@@ -1000,7 +1002,7 @@ export default function GithubActivity() {
                                   <div
                                     key={`day-${weekIndex}-${dayIndex}`}
                                     role="presentation"
-                                    aria-label={getTooltip(day)}
+                                    aria-label={getTooltip(day, locale, t)}
                                     className="h-3.5 w-3.5 rounded-md border border-slate-200/40 transition-transform duration-150 ease-out hover:scale-110"
                                     style={{ backgroundColor: day.color }}
                                     onMouseEnter={(event) =>
@@ -1021,7 +1023,7 @@ export default function GithubActivity() {
 
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-slate-600">
                       <div className="flex items-center gap-3">
-                        <span className="text-slate-500">Less</span>
+                        <span className="text-slate-500">{t("less")}</span>
                         <div className="flex items-center gap-1">
                           <span className="h-3 w-6 rounded-sm border border-slate-200/60 bg-slate-200" />
                           {data.colors.map((color, index) => (
@@ -1032,12 +1034,12 @@ export default function GithubActivity() {
                             />
                           ))}
                         </div>
-                        <span className="text-slate-500">More</span>
+                        <span className="text-slate-500">{t("more")}</span>
                       </div>
                       <div className="text-slate-500">
-                        Daily average:{" "}
+                        {t("dailyAverage")}:{" "}
                         <span className="font-semibold text-slate-700">
-                          {dailyAverage} contributions
+                          {dailyAverage} {t("contributions")}
                         </span>
                       </div>
                     </div>
@@ -1051,7 +1053,7 @@ export default function GithubActivity() {
                         }}
                         className="cursor-pointer inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
                       >
-                        View more details
+                        {t("viewMoreDetails")}
                         <ArrowUpRight className="h-4 w-4" />
                       </button>
                     </div>

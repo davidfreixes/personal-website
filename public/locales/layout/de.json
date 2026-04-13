@@ -1,0 +1,26 @@
+{
+  "layout": {
+    "header": {
+      "home": "Startseite",
+      "experience": "Erfahrung",
+      "projects": "Projekte",
+      "studies": "Studium",
+      "contact": "Kontakt",
+      "contactMe": "Kontaktieren Sie mich",
+      "getInTouch": "Kontakt aufnehmen",
+      "softwareDeveloper": "Softwareentwickler",
+      "readyToCollaborate": "Bereit zur Zusammenarbeit?",
+      "openMenu": "Menü öffnen",
+      "closeMenu": "Menü schließen"
+    },
+    "footer": {
+      "copyright": "© 2024 David Freixes. Alle Rechte vorbehalten.",
+      "home": "Startseite",
+      "experience": "Erfahrung",
+      "projects": "Projekte",
+      "studies": "Studium",
+      "contact": "Kontakt",
+      "softwareDeveloper": "Softwareentwickler"
+    }
+  }
+}

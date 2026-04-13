@@ -3,8 +3,10 @@
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function MiniContact() {
+  const t = useTranslations("home.miniContact");
   return (
     <section className="relative py-16 overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -22,10 +24,10 @@ export default function MiniContact() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Contact
+            {t("title")}
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Have a proposal or want to collaborate? Write to me and let's talk.
+            {t("description")}
           </p>
         </motion.div>
         <motion.div
@@ -51,7 +53,7 @@ export default function MiniContact() {
               <div className="w-10 h-10 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/30">
                 <MapPin className="w-5 h-5 text-white" />
               </div>
-              <span className="text-slate-700">Barcelona, Spain</span>
+              <span className="text-slate-700">{t("location")}</span>
             </div>
             <div className="flex items-center gap-3">
               <a

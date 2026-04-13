@@ -1,10 +1,16 @@
+"use client";
+
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { ExternalLink, Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import LanguageSwitcher from "./language-switcher";
 
 export default function Header({ isScrolled }: { isScrolled: boolean }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const t = useTranslations("layout.header");
+  const locale = useLocale();
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -27,10 +33,10 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
   }, [isMobileMenuOpen]);
 
   const menuItems = [
-    { href: NAVIGATION_LINKS.HOME, label: "Home" },
-    { href: NAVIGATION_LINKS.EXPERIENCE, label: "Experience" },
-    { href: NAVIGATION_LINKS.PROJECTS, label: "Projects" },
-    { href: NAVIGATION_LINKS.STUDIES, label: "Studies" },
+    { href: NAVIGATION_LINKS.HOME, label: t("home") },
+    { href: NAVIGATION_LINKS.EXPERIENCE, label: t("experience") },
+    { href: NAVIGATION_LINKS.PROJECTS, label: t("projects") },
+    { href: NAVIGATION_LINKS.STUDIES, label: t("studies") },
   ];
 
   return (
@@ -49,6 +55,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             <Link
               className="flex items-center space-x-3"
               href={NAVIGATION_LINKS.HOME}
+              locale={locale}
             >
               <div className="transition-colors duration-300">
                 <h1
@@ -63,7 +70,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                     isMobileMenuOpen ? "text-blue-200" : "text-slate-500"
                   }`}
                 >
-                  Software Developer
+                  {t("softwareDeveloper")}
                 </p>
               </div>
             </Link>
@@ -71,9 +78,10 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             {/* Menú Desktop */}
             <div className="hidden md:flex items-center space-x-8">
               {menuItems.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
+                  locale={locale}
                   className={`relative flex items-center font-medium transition-all duration-300 group ${
                     !isScrolled ? "text-slate-800" : "text-slate-700"
                   }`}
@@ -84,19 +92,21 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                   <span
                     className={`absolute left-0 bottom-[-6px] h-[2px] w-0 rounded-full bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-300 transition-all duration-300 group-hover:w-full`}
                   ></span>
-                </a>
+                </Link>
               ))}
             </div>
 
-            {/* Desktop Contact Button */}
-            <div className="hidden md:block">
-              <a
+            {/* Desktop Contact Button and Language Switcher */}
+            <div className="hidden md:flex items-center gap-4">
+              <LanguageSwitcher isScrolled={isScrolled} />
+              <Link
                 href={NAVIGATION_LINKS.CONTACT}
+                locale={locale}
                 className="flex-1 inline-flex items-center justify-center px-4 sm:px-6 xl:px-8 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_15px_35px_rgba(79,70,229,0.35)] hover:-translate-y-0.5 hover:shadow-[0_22px_50px_rgba(14,165,233,0.32)] transition-all duration-300 text-sm sm:text-base"
               >
                 <Mail className="w-4 h-4 mr-2" />
-                Contact Me
-              </a>
+                {t("contactMe")}
+              </Link>
             </div>
 
             {/* Botón Menú Móvil */}
@@ -108,7 +118,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                     ? "text-slate-800 hover:text-indigo-500"
                     : "text-slate-700 hover:text-indigo-500"
                 }`}
-                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-label={isMobileMenuOpen ? t("closeMenu") : t("openMenu")}
                 aria-expanded={isMobileMenuOpen}
               >
                 {isMobileMenuOpen ? (
@@ -140,26 +150,31 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             <div className="flex-1 flex flex-col justify-center px-6">
               <div className="space-y-8 text-center">
                 {menuItems.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
+                    locale={locale}
                     className="flex items-center justify-center space-x-3 text-2xl font-semibold text-white/90 hover:text-white transition-all duration-300 transform hover:scale-105"
                     onClick={closeMobileMenu}
                   >
                     <span>{item.label}</span>
-                  </a>
+                  </Link>
                 ))}
 
-                {/* Mobile Contact Button */}
-                <div className="pt-8">
-                  <a
+                {/* Mobile Language Switcher and Contact Button */}
+                <div className="pt-8 space-y-4">
+                  <div className="flex justify-center px-4">
+                    <LanguageSwitcher isMobile={true} />
+                  </div>
+                  <Link
                     href={NAVIGATION_LINKS.CONTACT}
+                    locale={locale}
                     className="inline-flex items-center px-8 py-4 rounded-full text-lg font-semibold text-slate-900 bg-white hover:bg-white/90 shadow-[0_15px_45px_rgba(79,70,229,0.35)] transform hover:scale-105 transition-all duration-300"
                     onClick={closeMobileMenu}
                   >
                     <Mail className="w-5 h-5 mr-2" />
-                    Get In Touch
-                  </a>
+                    {t("getInTouch")}
+                  </Link>
                 </div>
               </div>
             </div>
@@ -168,7 +183,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             <div className="px-6 pb-8">
               <div className="border-t border-white/20 pt-6">
                 <div className="text-center space-y-3">
-                  <p className="text-white/80 text-sm">Ready to collaborate?</p>
+                  <p className="text-white/80 text-sm">{t("readyToCollaborate")}</p>
                   <div className="flex justify-center space-x-4">
                     <a
                       href={NAVIGATION_LINKS.LINKEDIN}

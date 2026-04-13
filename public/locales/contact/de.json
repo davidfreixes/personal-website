@@ -1,0 +1,39 @@
+{
+  "contact": {
+    "title": "Lassen Sie uns zusammenarbeiten",
+    "description": "Bereit, Ihre Ideen zum Leben zu erwecken? Ich freue mich immer, neue Projekte und Möglichkeiten zu besprechen. Lassen Sie uns in Kontakt treten und gemeinsam etwas Erstaunliches schaffen.",
+    "getInTouch": "Kontakt aufnehmen",
+    "email": "E-Mail",
+    "location": "Standort",
+    "responseTime": "Antwortzeit",
+    "responseTimeValue": "Normalerweise innerhalb von 24 Stunden",
+    "locationValue": "Barcelona, Katalonien, Spanien",
+    "connectWithMe": "Verbinden Sie sich mit mir",
+    "quickActions": "Schnellaktionen",
+    "sendEmail": "E-Mail senden",
+    "downloadCV": "Lebenslauf herunterladen",
+    "sendMessage": "Nachricht senden",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Ihr Name",
+      "email": "E-Mail",
+      "emailPlaceholder": "ihre.email@beispiel.com",
+      "subject": "Betreff",
+      "subjectPlaceholder": "Projektanfrage, Zusammenarbeit, etc.",
+      "message": "Nachricht",
+      "messagePlaceholder": "Erzählen Sie mir von Ihrem Projekt, dem Zeitplan und wie ich helfen kann...",
+      "sending": "Wird gesendet...",
+      "sendMessage": "Nachricht senden",
+      "success": "Nachricht erfolgreich gesendet. Vielen Dank für Ihre Kontaktaufnahme!",
+      "error": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+      "errorUnexpected": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+    },
+    "cta": {
+      "title": "Bereit, Ihr Projekt zu starten?",
+      "description": "Ob Sie eine Full-Stack-Webanwendung, eine moderne Website oder eine technische Beratung benötigen, ich bin hier, um Ihnen zu helfen, Ihre Vision zu verwirklichen.",
+      "startDiscussion": "Diskussion starten",
+      "connectLinkedIn": "Auf LinkedIn verbinden"
+    }
+  }
+}
+

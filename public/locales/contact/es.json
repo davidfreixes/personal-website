@@ -1,0 +1,39 @@
+{
+  "contact": {
+    "title": "Trabajemos Juntos",
+    "description": "¿Listo para dar vida a tus ideas? Siempre estoy emocionado de discutir nuevos proyectos y oportunidades. Conectemos y creemos algo increíble juntos.",
+    "getInTouch": "Ponerse en contacto",
+    "email": "Email",
+    "location": "Ubicación",
+    "responseTime": "Tiempo de respuesta",
+    "responseTimeValue": "Generalmente en 24 horas",
+    "locationValue": "Barcelona, Cataluña, España",
+    "connectWithMe": "Conéctate conmigo",
+    "quickActions": "Acciones rápidas",
+    "sendEmail": "Enviar Email",
+    "downloadCV": "Descargar CV",
+    "sendMessage": "Enviar un mensaje",
+    "form": {
+      "name": "Nombre",
+      "namePlaceholder": "Tu nombre",
+      "email": "Email",
+      "emailPlaceholder": "tu.email@ejemplo.com",
+      "subject": "Asunto",
+      "subjectPlaceholder": "Consulta de proyecto, colaboración, etc.",
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntame sobre tu proyecto, cronograma y cómo puedo ayudar...",
+      "sending": "Enviando...",
+      "sendMessage": "Enviar mensaje",
+      "success": "Mensaje enviado con éxito. ¡Gracias por contactarme!",
+      "error": "El mensaje no pudo ser enviado. Por favor, inténtalo de nuevo más tarde.",
+      "errorUnexpected": "Ocurrió un error inesperado. Por favor, inténtalo de nuevo."
+    },
+    "cta": {
+      "title": "¿Listo para comenzar tu proyecto?",
+      "description": "Ya sea que necesites una aplicación web full-stack, un sitio web moderno o consultoría técnica, estoy aquí para ayudar a hacer realidad tu visión.",
+      "startDiscussion": "Iniciar discusión",
+      "connectLinkedIn": "Conectar en LinkedIn"
+    }
+  }
+}
+

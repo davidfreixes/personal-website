@@ -1,9 +1,17 @@
+"use client";
+
 import { NAVIGATION_LINKS } from "@/utils/navigation";
 import { motion } from "framer-motion";
 import { BookOpen, Calendar } from "lucide-react";
-import { education } from "@/data/studies";
+import { getEducation } from "@/data/studies";
+import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
 
 export default function MiniStudies() {
+  const t = useTranslations("home.miniStudies");
+  const tStudies = useTranslations("studies");
+  const locale = useLocale();
+  const education = getEducation(locale);
   // Get first 4 education entries
   const miniEducation = education.slice(0, 4);
 
@@ -24,10 +32,10 @@ export default function MiniStudies() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Studies
+            {t("title")}
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Education and training completed to develop expertise in this field.
+            {t("description")}
           </p>
         </motion.div>
 
@@ -59,18 +67,19 @@ export default function MiniStudies() {
                     : "bg-green-100 text-green-800"
                 }`}
               >
-                {edu.status}
+                {edu.status === "In Progress" ? tStudies("status.inProgress") : tStudies("status.completed")}
               </span>
             </motion.div>
           ))}
         </div>
         <div className="relative mt-8 text-center">
-          <a
+          <Link
             href={NAVIGATION_LINKS.STUDIES}
+            locale={locale}
             className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 text-white font-semibold shadow-[0_16px_40px_rgba(79,70,229,0.32)] hover:-translate-y-0.5 hover:shadow-[0_22px_55px_rgba(14,165,233,0.35)] transition-all duration-300"
           >
-            View all studies
-          </a>
+            {t("viewAll")}
+          </Link>
         </div>
       </div>
     </section>

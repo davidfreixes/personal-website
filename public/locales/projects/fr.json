@@ -1,0 +1,22 @@
+{
+  "projects": {
+    "title": "Projets en Vedette",
+    "description": "Une vitrine de mon travail couvrant le développement web, les applications full-stack et les solutions innovantes qui résolvent des problèmes réels.",
+    "all": "Tous",
+    "workProjects": "Projets Professionnels",
+    "sideProjects": "Projets Personnels",
+    "viewLess": "Voir moins",
+    "viewMore": "Voir plus",
+    "code": "Code",
+    "live": "En Direct",
+    "status": {
+      "live": "En Direct",
+      "inDevelopment": "En Développement"
+    },
+    "cta": {
+      "title": "Construisons Quelque Chose d'Incroyable Ensemble",
+      "description": "Je suis toujours ravi de travailler sur de nouveaux projets et de collaborer avec des équipes innovantes. Vous avez une idée ? Discutons de la façon dont nous pouvons la concrétiser.",
+      "button": "Démarrer un Projet"
+    }
+  }
+}
