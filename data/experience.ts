@@ -14,21 +14,6 @@ type Locale = "es" | "en" | "fr" | "de";
 export const experiencesByLocale: Record<Locale, Experience[]> = {
   en: [
     {
-      company: "AurigaIA",
-      position: "Full Stack Developer & Founding Engineer",
-      period: "October 2025 - Present",
-      location: "Remote",
-      description: [
-        "Built a full-stack multi-tenant SaaS platform for logistics management using Next.js 15, React 19, TypeScript, and Supabase",
-        "Architected authentication system with role-based permissions, OAuth integration, and tenant protection pattern for secure data isolation",
-        "Developed scalable backend with clean architecture and implemented logistics features (spot management, supplier services, automated notifications)",
-        "Designed modern, responsive UI with TailwindCSS and Radix UI, integrating TanStack Query for efficient state management",
-      ],
-      current: true,
-      img: "/img/aurigaia.webp",
-      link: "https://aurigaia.com",
-    },
-    {
       company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
       position: "Full Stack Developer",
       period: "October 2024 - Present",
@@ -44,16 +29,31 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       link: "https://envioxenvio.es",
     },
     {
+      company: "AurigaIA",
+      position: "Full Stack Developer & Founding Engineer",
+      period: "October 2025 - February 2026",
+      location: "Remote",
+      description: [
+        "Built a full-stack multi-tenant SaaS platform for logistics management using Next.js 15, React 19, TypeScript, and Supabase",
+        "Architected authentication system with role-based permissions, OAuth integration, and tenant protection pattern for secure data isolation",
+        "Developed scalable backend with clean architecture and implemented logistics features (spot management, supplier services, automated notifications)",
+        "Designed modern, responsive UI with TailwindCSS and Radix UI, integrating TanStack Query for efficient state management",
+      ],
+      current: false,
+      img: "/img/aurigaia.webp",
+      link: "https://aurigaia.com",
+    },
+    {
       company: "Menorca Yacht Brokers",
       position: "IT Developer & Co-Owner",
-      period: "November 2024 - Present",
+      period: "November 2024 - January 2026",
       location: "Barcelona, Catalonia, Spain",
       description: [
         "Co-owner and developer of the official Menorca Yacht Brokers website",
         "IT manager, overseeing the company's technological infrastructure",
         "Ensuring digital innovation and technological advancement",
       ],
-      current: true,
+      current: false,
     },
     {
       company: "CET10 / Fundació CET10",
@@ -96,21 +96,6 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
   ],
   es: [
     {
-      company: "AurigaIA",
-      position: "Desarrollador Full Stack e Ingeniero Fundador",
-      period: "Octubre 2025 - Presente",
-      location: "Remoto",
-      description: [
-        "Construí una plataforma SaaS multi-tenant full-stack para gestión logística usando Next.js 15, React 19, TypeScript y Supabase",
-        "Diseñé un sistema de autenticación con permisos basados en roles, integración OAuth y patrón de protección de tenant para aislamiento seguro de datos",
-        "Desarrollé backend escalable con arquitectura limpia e implementé características logísticas (gestión de spots, servicios de proveedores, notificaciones automatizadas)",
-        "Diseñé UI moderna y responsive con TailwindCSS y Radix UI, integrando TanStack Query para gestión eficiente del estado",
-      ],
-      current: true,
-      img: "/img/aurigaia.webp",
-      link: "https://aurigaia.com",
-    },
-    {
       company: "ENVIO x ENVIO - La Transitaria Digital de Europa",
       position: "Desarrollador Full Stack",
       period: "Octubre 2024 - Presente",
@@ -126,16 +111,31 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       link: "https://envioxenvio.es",
     },
     {
+      company: "AurigaIA",
+      position: "Desarrollador Full Stack e Ingeniero Fundador",
+      period: "Octubre 2025 - Febrero 2026",
+      location: "Remoto",
+      description: [
+        "Construí una plataforma SaaS multi-tenant full-stack para gestión logística usando Next.js 15, React 19, TypeScript y Supabase",
+        "Diseñé un sistema de autenticación con permisos basados en roles, integración OAuth y patrón de protección de tenant para aislamiento seguro de datos",
+        "Desarrollé backend escalable con arquitectura limpia e implementé características logísticas (gestión de spots, servicios de proveedores, notificaciones automatizadas)",
+        "Diseñé UI moderna y responsive con TailwindCSS y Radix UI, integrando TanStack Query para gestión eficiente del estado",
+      ],
+      current: false,
+      img: "/img/aurigaia.webp",
+      link: "https://aurigaia.com",
+    },
+    {
       company: "Menorca Yacht Brokers",
       position: "Desarrollador IT y Co-propietario",
-      period: "Noviembre 2024 - Presente",
+      period: "Noviembre 2024 - Enero 2026",
       location: "Barcelona, Cataluña, España",
       description: [
         "Co-propietario y desarrollador del sitio web oficial de Menorca Yacht Brokers",
         "Gerente IT, supervisando la infraestructura tecnológica de la empresa",
         "Asegurando innovación digital y avance tecnológico",
       ],
-      current: true,
+      current: false,
     },
     {
       company: "CET10 / Fundació CET10",
@@ -178,21 +178,6 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
   ],
   fr: [
     {
-      company: "AurigaIA",
-      position: "Développeur Full Stack et Ingénieur Fondateur",
-      period: "Octobre 2025 - Présent",
-      location: "Distant",
-      description: [
-        "Construit une plateforme SaaS multi-tenant full-stack pour la gestion logistique utilisant Next.js 15, React 19, TypeScript et Supabase",
-        "Conçu un système d'authentification avec permissions basées sur les rôles, intégration OAuth et modèle de protection de tenant pour l'isolation sécurisée des données",
-        "Développé un backend scalable avec une architecture propre et implémenté des fonctionnalités logistiques (gestion des spots, services fournisseurs, notifications automatisées)",
-        "Conçu une interface utilisateur moderne et responsive avec TailwindCSS et Radix UI, intégrant TanStack Query pour une gestion efficace de l'état",
-      ],
-      current: true,
-      img: "/img/aurigaia.webp",
-      link: "https://aurigaia.com",
-    },
-    {
       company: "ENVIO x ENVIO - La Transitaire Digitale d'Europe",
       position: "Développeur Full Stack",
       period: "Octobre 2024 - Présent",
@@ -208,16 +193,31 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       link: "https://envioxenvio.es",
     },
     {
+      company: "AurigaIA",
+      position: "Développeur Full Stack et Ingénieur Fondateur",
+      period: "Octobre 2025 - Février 2026",
+      location: "Distant",
+      description: [
+        "Construit une plateforme SaaS multi-tenant full-stack pour la gestion logistique utilisant Next.js 15, React 19, TypeScript et Supabase",
+        "Conçu un système d'authentification avec permissions basées sur les rôles, intégration OAuth et modèle de protection de tenant pour l'isolation sécurisée des données",
+        "Développé un backend scalable avec une architecture propre et implémenté des fonctionnalités logistiques (gestion des spots, services fournisseurs, notifications automatisées)",
+        "Conçu une interface utilisateur moderne et responsive avec TailwindCSS et Radix UI, intégrant TanStack Query pour une gestion efficace de l'état",
+      ],
+      current: false,
+      img: "/img/aurigaia.webp",
+      link: "https://aurigaia.com",
+    },
+    {
       company: "Menorca Yacht Brokers",
       position: "Développeur IT et Co-propriétaire",
-      period: "Novembre 2024 - Présent",
+      period: "Novembre 2024 - Janvier 2026",
       location: "Barcelone, Catalogne, Espagne",
       description: [
         "Co-propriétaire et développeur du site web officiel de Menorca Yacht Brokers",
         "Gestionnaire IT, supervisant l'infrastructure technologique de l'entreprise",
         "Assurant l'innovation numérique et l'avancement technologique",
       ],
-      current: true,
+      current: false,
     },
     {
       company: "CET10 / Fundació CET10",
@@ -260,21 +260,6 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
   ],
   de: [
     {
-      company: "AurigaIA",
-      position: "Full Stack Entwickler & Gründungsingenieur",
-      period: "Oktober 2025 - Gegenwart",
-      location: "Remote",
-      description: [
-        "Erstellt eine Multi-Tenant-SaaS-Plattform für Logistikmanagement mit Next.js 15, React 19, TypeScript und Supabase",
-        "Entworfenes Authentifizierungssystem mit rollenbasierter Berechtigung, OAuth-Integration und Tenant-Schutzmuster für sichere Datenisolation",
-        "Entwickeltes skalierbares Backend mit Clean Architecture und implementierte Logistikfunktionen (Spot-Management, Lieferantenservices, automatisierte Benachrichtigungen)",
-        "Entworfenes modernes, responsives UI mit TailwindCSS und Radix UI, Integration von TanStack Query für effizientes State Management",
-      ],
-      current: true,
-      img: "/img/aurigaia.webp",
-      link: "https://aurigaia.com",
-    },
-    {
       company: "ENVIO x ENVIO - Der Digitale Spediteur Europas",
       position: "Full Stack Entwickler",
       period: "Oktober 2024 - Gegenwart",
@@ -290,16 +275,31 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
       link: "https://envioxenvio.es",
     },
     {
+      company: "AurigaIA",
+      position: "Full Stack Entwickler & Gründungsingenieur",
+      period: "Oktober 2025 - Februar 2026",
+      location: "Remote",
+      description: [
+        "Erstellt eine Multi-Tenant-SaaS-Plattform für Logistikmanagement mit Next.js 15, React 19, TypeScript und Supabase",
+        "Entworfenes Authentifizierungssystem mit rollenbasierter Berechtigung, OAuth-Integration und Tenant-Schutzmuster für sichere Datenisolation",
+        "Entwickeltes skalierbares Backend mit Clean Architecture und implementierte Logistikfunktionen (Spot-Management, Lieferantenservices, automatisierte Benachrichtigungen)",
+        "Entworfenes modernes, responsives UI mit TailwindCSS und Radix UI, Integration von TanStack Query für effizientes State Management",
+      ],
+      current: false,
+      img: "/img/aurigaia.webp",
+      link: "https://aurigaia.com",
+    },
+    {
       company: "Menorca Yacht Brokers",
       position: "IT-Entwickler & Mitinhaber",
-      period: "November 2024 - Gegenwart",
+      period: "November 2024 - Januar 2026",
       location: "Barcelona, Katalonien, Spanien",
       description: [
         "Mitinhaber und Entwickler der offiziellen Menorca Yacht Brokers Website",
         "IT-Manager, Überwachung der technologischen Infrastruktur des Unternehmens",
         "Gewährleistung digitaler Innovation und technologischen Fortschritts",
       ],
-      current: true,
+      current: false,
     },
     {
       company: "CET10 / Fundació CET10",
