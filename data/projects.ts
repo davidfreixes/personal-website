@@ -14,6 +14,16 @@ type Locale = "es" | "en" | "fr" | "de";
 export const projectsByLocale: Record<Locale, Project[]> = {
   en: [
     {
+      title: "ENVIO x ENVIO Platform",
+      description:
+        "Digital freight forwarding platform with GraphQL APIs and modern UI components.",
+      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/exe.webp",
+      live: "https://envioxenvio.es",
+    },
+    {
       title: "RegalarJuego",
       description:
         "AI-powered board game recommendation platform that helps users find the perfect board game gift in less than 60 seconds using BoardGameGeek data and intelligent matching.",
@@ -60,7 +70,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Stripe",
         "Sendgrid",
       ],
-      status: "In Development",
+      status: "Completed",
       category: "Full Stack",
       image: "/img/aurigaia.webp",
       live: "https://www.aurigaia.com/",
@@ -121,16 +131,6 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       live: "https://menorcabrokers.com",
     },
     {
-      title: "ENVIO x ENVIO Platform",
-      description:
-        "Digital freight forwarding platform with GraphQL APIs and modern UI components.",
-      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
-      status: "Live",
-      category: "Full Stack",
-      image: "/img/exe.webp",
-      live: "https://envioxenvio.es",
-    },
-    {
       title: "Java REST API Project",
       description:
         "Full-stack web application built during Fundación Esplai bootcamp with Spring Boot and MySQL.",
@@ -143,6 +143,16 @@ export const projectsByLocale: Record<Locale, Project[]> = {
     },
   ],
   es: [
+    {
+      title: "Plataforma ENVIO x ENVIO",
+      description:
+        "Plataforma digital de forwarding con APIs GraphQL y componentes UI modernos.",
+      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/exe.webp",
+      live: "https://envioxenvio.es",
+    },
     {
       title: "RegalarJuego",
       description:
@@ -190,7 +200,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Stripe",
         "Sendgrid",
       ],
-      status: "In Development",
+      status: "Completed",
       category: "Full Stack",
       image: "/img/aurigaia.webp",
       live: "https://www.aurigaia.com/",
@@ -251,16 +261,6 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       live: "https://menorcabrokers.com",
     },
     {
-      title: "Plataforma ENVIO x ENVIO",
-      description:
-        "Plataforma digital de forwarding con APIs GraphQL y componentes UI modernos.",
-      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
-      status: "Live",
-      category: "Full Stack",
-      image: "/img/exe.webp",
-      live: "https://envioxenvio.es",
-    },
-    {
       title: "Proyecto Java REST API",
       description:
         "Aplicación web full-stack construida durante el bootcamp de Fundación Esplai con Spring Boot y MySQL.",
@@ -273,6 +273,16 @@ export const projectsByLocale: Record<Locale, Project[]> = {
     },
   ],
   fr: [
+    {
+      title: "Plateforme ENVIO x ENVIO",
+      description:
+        "Plateforme de transit numérique avec APIs GraphQL et composants UI modernes.",
+      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/exe.webp",
+      live: "https://envioxenvio.es",
+    },
     {
       title: "RegalarJuego",
       description:
@@ -320,7 +330,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Stripe",
         "Sendgrid",
       ],
-      status: "In Development",
+      status: "Completed",
       category: "Full Stack",
       image: "/img/aurigaia.webp",
       live: "https://www.aurigaia.com/",
@@ -381,16 +391,6 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       live: "https://menorcabrokers.com",
     },
     {
-      title: "Plateforme ENVIO x ENVIO",
-      description:
-        "Plateforme de transit numérique avec APIs GraphQL et composants UI modernes.",
-      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
-      status: "Live",
-      category: "Full Stack",
-      image: "/img/exe.webp",
-      live: "https://envioxenvio.es",
-    },
-    {
       title: "Projet Java REST API",
       description:
         "Application web full-stack construite pendant le bootcamp de Fundación Esplai avec Spring Boot et MySQL.",
@@ -403,6 +403,16 @@ export const projectsByLocale: Record<Locale, Project[]> = {
     },
   ],
   de: [
+    {
+      title: "ENVIO x ENVIO Plattform",
+      description:
+        "Digitale Speditionsplattform mit GraphQL-APIs und modernen UI-Komponenten.",
+      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/exe.webp",
+      live: "https://envioxenvio.es",
+    },
     {
       title: "RegalarJuego",
       description:
@@ -450,7 +460,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Stripe",
         "Sendgrid",
       ],
-      status: "In Development",
+      status: "Completed",
       category: "Full Stack",
       image: "/img/aurigaia.webp",
       live: "https://www.aurigaia.com/",
@@ -509,16 +519,6 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       category: "Web Development",
       image: "/img/myb.webp",
       live: "https://menorcabrokers.com",
-    },
-    {
-      title: "ENVIO x ENVIO Plattform",
-      description:
-        "Digitale Speditionsplattform mit GraphQL-APIs und modernen UI-Komponenten.",
-      technologies: ["React", "Next.js", "GraphQL", "Mantine UI", "Cypher"],
-      status: "Live",
-      category: "Full Stack",
-      image: "/img/exe.webp",
-      live: "https://envioxenvio.es",
     },
     {
       title: "Java REST API Projekt",
