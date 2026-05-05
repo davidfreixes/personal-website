@@ -2,6 +2,10 @@
 
 @import "./fonts.css";
 
+html {
+  font-size: 93.75%;
+}
+
 :root {
   --background: #f8fbff;
   --background-alt: #eef3ff;
