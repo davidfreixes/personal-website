@@ -178,6 +178,21 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
   ],
   fr: [
     {
+      company: "AurigaIA",
+      position: "Développeur Full Stack et Ingénieur Fondateur",
+      period: "Octobre 2025 - Présent",
+      location: "Distant",
+      description: [
+        "Construit une plateforme SaaS multi-tenant full-stack pour la gestion logistique",
+        "Conçu un système d'authentification avec permissions basées sur les rôles, intégration OAuth et modèle de protection de tenant pour l'isolation sécurisée des données",
+        "Développé un backend scalable avec une architecture propre et implémenté des fonctionnalités logistiques (gestion des spots, services fournisseurs, notifications automatisées)",
+        "Conçu une interface utilisateur moderne et responsive avec TailwindCSS et Radix UI, intégrant TanStack Query pour une gestion efficace de l'état",
+      ],
+      current: true,
+      img: "/img/aurigaia.webp",
+      link: "https://aurigaia.com",
+    },
+    {
       company: "ENVIO x ENVIO - La Transitaire Digitale d'Europe",
       position: "Développeur Full Stack",
       period: "Octobre 2024 - Présent",
@@ -259,6 +274,21 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
     },
   ],
   de: [
+    {
+      company: "AurigaIA",
+      position: "Full Stack Entwickler & Gründungsingenieur",
+      period: "Oktober 2025 - Gegenwart",
+      location: "Remote",
+      description: [
+        "Erstellt eine Multi-Tenant-SaaS-Plattform für Logistikmanagement",
+        "Entworfenes Authentifizierungssystem mit rollenbasierter Berechtigung, OAuth-Integration und Tenant-Schutzmuster für sichere Datenisolation",
+        "Entwickeltes skalierbares Backend mit Clean Architecture und implementierte Logistikfunktionen (Spot-Management, Lieferantenservices, automatisierte Benachrichtigungen)",
+        "Entworfenes modernes, responsives UI mit TailwindCSS und Radix UI, Integration von TanStack Query für effizientes State Management",
+      ],
+      current: true,
+      img: "/img/aurigaia.webp",
+      link: "https://aurigaia.com",
+    },
     {
       company: "ENVIO x ENVIO - Der Digitale Spediteur Europas",
       position: "Full Stack Entwickler",
@@ -348,8 +378,8 @@ export const experiencesByLocale: Record<Locale, Experience[]> = {
  * @returns Array of experiences for the specified locale, defaults to 'en' if locale not found
  */
 export function getExperiences(locale: string): Experience[] {
-  const validLocale = (locale === "es" || locale === "en" || locale === "fr" || locale === "de") 
-    ? locale as Locale 
+  const validLocale = (locale === "es" || locale === "en" || locale === "fr" || locale === "de")
+    ? locale as Locale
     : "en";
   return experiencesByLocale[validLocale];
 }
