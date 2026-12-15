@@ -1,40 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# David Freixes · Portfolio
 
-## Getting Started
+My personal website and CV, live at **[dfreixes.vercel.app](https://dfreixes.vercel.app)**.
+Available in English, Spanish, French and German.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (Pages Router) with built-in i18n routing
+- **TypeScript**, **Tailwind CSS 4** and **Framer Motion**
+- **next-intl** for UI copy, plus typed data files for experience, projects and studies
+- **GitHub GraphQL API** for the contribution chart, served through a cached API route
+- Deployed on **Vercel**
+
+## Project structure
+
+```
+pages/              routes (/, /experience, /projects, /studies, /contact) and the GitHub API route
+client/             page sections and shared layout (header, footer, SEO)
+data/               experience, projects and studies, one array per locale
+public/locales/     UI copy per section and locale
+public/cv/          downloadable CV (PDF)
+scripts/cv/cv.html  source of the CV PDF
+lib/github/         GitHub GraphQL client and contributions query
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+See [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) for how translations are organised.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Running locally
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```bash
+npm install
+npm run dev
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+Then open [localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The GitHub activity chart needs a token in `.env.local`:
 
-## Learn More
+```bash
+GITHUB_TOKEN=github_pat_...   # fine-grained token, no extra permissions needed for public contributions
+GITHUB_USERNAME=davidfreixes  # optional, defaults to davidfreixes
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Updating the CV
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+1. Edit `data/experience.ts` and `data/studies.ts` (all four locales).
+2. Edit `scripts/cv/cv.html` to match.
+3. Regenerate the PDF with headless Chrome:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/cv/david-freixes-cv.pdf scripts/cv/cv.html
+```
 
-## Deploy on Vercel
+## Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Security headers (CSP, frame protection, referrer and permissions policies) are set in `next.config.ts`.
+If you add a third-party script, image or form endpoint, add its origin to the CSP there.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/david-freixes) · [GitHub](https://github.com/davidfreixes) · dfreixes32@gmail.com
