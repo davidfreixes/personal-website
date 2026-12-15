@@ -1,3 +1,4 @@
+import Seo from "@/client/landing/seo";
 import Contact from "@/client/general/components/contact";
 import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
@@ -26,6 +27,7 @@ function ContactPageContent() {
 
   return (
     <>
+      <Seo page="contact" />
       <Header isScrolled={isScrolled} />
       <Contact />
       <Footer />

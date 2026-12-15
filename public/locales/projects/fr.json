@@ -11,7 +11,8 @@
     "live": "En Direct",
     "status": {
       "live": "En Direct",
-      "inDevelopment": "En Développement"
+      "inDevelopment": "En Développement",
+      "completed": "Terminé"
     },
     "cta": {
       "title": "Construisons Quelque Chose d'Incroyable Ensemble",

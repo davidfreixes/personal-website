@@ -2,11 +2,11 @@
   "home": {
     "hero": {
       "title": "David Freixes",
-      "subtitle": "Softwareentwickler",
+      "subtitle": "Full Stack Entwickler",
       "location": "Barcelona, Spanien",
       "aboutMe": "Über mich",
-      "bio1": "I am a full-stack developer specializing in TypeScript, React, and Next.js. I build modern web applications using GraphQL and design systems such as Shadcn, Mantine, MUI, and Tailwind. I combine a strong product mindset with hands-on engineering experience. I am the developer behind ENVIOxENVIO and the co-founder and technical lead at Menorca Yacht Brokers, where I drive the evolution of their digital platform.",
-      "bio2": "Ich komme aus einer soliden Ingenieursgrundlage (UOC) und wurde als Java Full-Stack-Entwickler ausgebildet. Meine vorherige Karriere und ein Master in Lehre stärken meine Kommunikations-, Führungs- und kontinuierliche Lernfähigkeiten. Mein Ziel: skalierbare, nutzbare Lösungen mit realer Wirkung entwickeln.",
+      "bio1": "Ich bin Full-Stack-Entwickler mit Schwerpunkt auf React, Next.js und TypeScript. Ich entwickle produktive Webanwendungen, Logistikplattformen und Multi-Tenant-SaaS-Produkte mit GraphQL, REST-APIs, Authentifizierung und Drittanbieter-Integrationen. Zwei Jahre lang habe ich an der Frachtplattform von ENVIO x ENVIO gearbeitet; heute entwickle ich Mandora, ein persönliches Projekt mit KI-Agenten, die Kunden kleiner Unternehmen über WhatsApp, Web-Chat, Instagram und Telefon betreuen.",
+      "bio2": "Ich schließe mein Informatikstudium an der UOC ab (voraussichtlich vor Sommer 2027) und habe mich zum Java-Full-Stack-Entwickler weitergebildet. Meine frühere Laufbahn in Sport und Bildung sowie ein Master in Lehramt haben meine Kommunikation, Führung und Lernbereitschaft geprägt. Mein Ziel: skalierbare, nutzbare Software mit echter Wirkung.",
       "contact": "Kontakt",
       "downloadCV": "Lebenslauf herunterladen"
     },

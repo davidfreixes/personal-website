@@ -1,3 +1,4 @@
+import Seo from "@/client/landing/seo";
 import Projects from "@/client/general/components/projects";
 import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
@@ -26,6 +27,7 @@ function ProjectsPageContent() {
 
   return (
     <>
+      <Seo page="projects" />
       <Header isScrolled={isScrolled} />
       <Projects />
       <Footer />

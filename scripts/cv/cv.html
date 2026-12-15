@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>David Freixes Sans · CV</title>
+<!--
+  Source of public/cv/david-freixes-cv.pdf. Regenerate with headless Chrome:
+    chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/cv/david-freixes-cv.pdf scripts/cv/cv.html
+  Keep it in step with data/experience.ts and data/studies.ts.
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #0f172a; --muted: #475569; --accent: #3730a3; --rule: #c7d2fe; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    width: 210mm; height: 297mm; padding: 13mm 13mm 11mm;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.2pt; line-height: 1.38; color: var(--ink);
+  }
+  header h1 { font-size: 25pt; letter-spacing: -0.02em; line-height: 1.05; }
+  header .role { font-size: 11pt; font-weight: 600; color: var(--accent); margin-top: 3pt; }
+  .contact { display: flex; flex-wrap: wrap; gap: 4pt 14pt; margin-top: 6pt; font-size: 8.6pt; color: var(--muted); }
+  .contact a { color: inherit; text-decoration: none; }
+  .summary { margin-top: 8pt; color: #334155; max-width: 178mm; }
+  .cols { display: grid; grid-template-columns: 1fr 52mm; gap: 9mm; margin-top: 9pt; }
+  h2 {
+    font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+    border-bottom: 1.5pt solid var(--rule); padding-bottom: 2pt; margin: 11pt 0 6pt;
+  }
+  .cols > div > h2:first-child { margin-top: 0; }
+  .item { margin-bottom: 7pt; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; gap: 8pt; align-items: baseline; }
+  .item-head strong { font-size: 10pt; }
+  .when { font-size: 8.4pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sub { color: var(--muted); font-size: 8.8pt; }
+  ul { padding-left: 11pt; margin-top: 2.5pt; }
+  li { margin-bottom: 1.5pt; }
+  .side h3 { font-size: 8.8pt; margin: 6pt 0 3pt; }
+  .tags { display: flex; flex-wrap: wrap; gap: 3pt; }
+  .tags span { border: 0.75pt solid #cbd5e1; border-radius: 3pt; padding: 0.5pt 4pt; font-size: 8.2pt; }
+  .side p { margin-bottom: 4pt; }
+  .side .proj strong { display: block; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>David Freixes Sans</h1>
+    <div class="role">Full Stack Developer · React, Next.js &amp; TypeScript</div>
+    <div class="contact">
+      <a href="mailto:dfreixes32@gmail.com">dfreixes32@gmail.com</a>
+      <span>Barcelona, Spain</span>
+      <a href="https://dfreixes.vercel.app">dfreixes.vercel.app</a>
+      <a href="https://www.linkedin.com/in/david-freixes">linkedin.com/in/david-freixes</a>
+      <a href="https://github.com/davidfreixes">github.com/davidfreixes</a>
+    </div>
+    <p class="summary">Full stack developer building production web applications, logistics platforms and multi-tenant SaaS products.
+      Experienced in React, Next.js, TypeScript, GraphQL, REST APIs, authentication and third-party integrations.
+      Currently building Mandora, a personal project of AI agents for small businesses.</p>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Experience</h2>
+
+      <div class="item">
+        <div class="item-head"><strong>ENVIO x ENVIO · Full Stack Developer</strong><span class="when">Oct 2024 – Oct 2026</span></div>
+        <div class="sub">Barcelona, Spain · Digital freight forwarder</div>
+        <ul>
+          <li>Developed a digital freight forwarding platform with an instant freight quotation engine using React, Next.js and TypeScript.</li>
+          <li>Built order management and shipment tracking workflows, with automated invoicing through Holded and payments via Stripe.</li>
+          <li>Designed public REST APIs (ts-rest) and GraphQL endpoints for third-party integrations, including API key authentication.</li>
+          <li>Created reusable, responsive interfaces with Mantine UI and Tailwind CSS.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><strong>AurigaIA · Full Stack Developer &amp; Founding Engineer</strong><span class="when">Oct 2025 – Feb 2026</span></div>
+        <div class="sub">Barcelona, Spain</div>
+        <ul>
+          <li>Built a multi-tenant logistics SaaS platform using Next.js 15, React 19, TypeScript and Supabase.</li>
+          <li>Architected authentication and authorization with OAuth, role-based access control (RBAC) and tenant data isolation.</li>
+          <li>Developed backend functionality following clean architecture principles; UI with Tailwind CSS, Radix UI and TanStack Query.</li>
+        </ul>
+      </div>
+
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-head"><strong>B.Sc. in Computer Engineering</strong><span class="when">2020 – expected before summer 2027</span></div>
+        <div class="sub">Universitat Oberta de Catalunya (UOC)</div>
+      </div>
+      <div class="item">
+        <div class="item-head"><strong>Master's in Secondary Education Teaching</strong><span class="when">2022 – 2023</span></div>
+        <div class="sub">Universidad a Distancia de Madrid (UDIMA)</div>
+      </div>
+      <div class="item">
+        <div class="item-head"><strong>B.Sc. in Physical Activity &amp; Sports Sciences</strong><span class="when">2017 – 2021</span></div>
+        <div class="sub">INEFC, Barcelona</div>
+      </div>
+
+      <h2>Additional training</h2>
+      <ul>
+        <li>Full Stack Java Development (376 h), Fundació Esplai, 2024: Java, Spring Boot, REST APIs, React and MySQL.</li>
+        <li>Digital Transformation for SMEs (150 h), EAE Business School, 2023.</li>
+      </ul>
+    </div>
+
+    <div class="side">
+      <h2>Skills</h2>
+      <h3>Languages</h3>
+      <div class="tags"><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>C++</span><span>C#</span></div>
+      <h3>Frontend</h3>
+      <div class="tags"><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Mantine UI</span><span>Radix UI</span></div>
+      <h3>Backend &amp; data</h3>
+      <div class="tags"><span>REST APIs</span><span>GraphQL</span><span>Spring Boot</span><span>PostgreSQL</span><span>Supabase</span><span>MySQL</span></div>
+      <h3>AI &amp; integrations</h3>
+      <div class="tags"><span>LLM agents</span><span>WhatsApp Cloud API</span><span>Stripe</span><span>Holded</span></div>
+      <h3>Tools &amp; security</h3>
+      <div class="tags"><span>Git</span><span>OAuth</span><span>RBAC</span><span>TanStack Query</span><span>Vercel</span></div>
+
+      <h2>Projects</h2>
+      <p class="proj"><strong>Mandora · mandora.es</strong>AI agents that answer small businesses' customers on WhatsApp, web chat, Instagram and phone, and book appointments. Next.js, Supabase, WhatsApp Cloud API.</p>
+      <p class="proj"><strong>RegalarJuego</strong>AI-powered board game gift recommendations.</p>
+      <p class="proj"><strong>Promptinity SaaS</strong>AI prompt organization and management platform.</p>
+      <p class="proj"><strong>Personal portfolio</strong>dfreixes.vercel.app, in four languages.</p>
+
+      <h2>Languages</h2>
+      <p>Catalan · native<br>Spanish · native<br>English · B2</p>
+
+      <h2>Details</h2>
+      <p>Driver's licences: B, C, C1</p>
+    </div>
+  </div>
+</body>
+</html>

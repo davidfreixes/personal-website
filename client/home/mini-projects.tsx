@@ -60,7 +60,7 @@ export default function MiniProjects() {
                       : "bg-blue-100 text-blue-800"
                   }`}
                 >
-                  {p.status === "Live" ? tProjects("status.live") : p.status === "In Development" ? tProjects("status.inDevelopment") : p.status}
+                  {p.status === "Live" ? tProjects("status.live") : p.status === "In Development" ? tProjects("status.inDevelopment") : p.status === "Completed" ? tProjects("status.completed") : p.status}
                 </span>
               </div>
               <p className="text-slate-600 mb-4">{p.description}</p>

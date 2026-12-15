@@ -1,3 +1,4 @@
+import Seo from "@/client/landing/seo";
 import Experience from "@/client/general/components/experience";
 import Footer from "@/client/landing/footer";
 import Header from "@/client/landing/header";
@@ -26,6 +27,7 @@ function ExperiencePageContent() {
 
   return (
     <>
+      <Seo page="experience" />
       <Header isScrolled={isScrolled} />
       <Experience />
       <Footer />
