@@ -11,7 +11,8 @@
     "live": "En Vivo",
     "status": {
       "live": "En Vivo",
-      "inDevelopment": "En Desarrollo"
+      "inDevelopment": "En Desarrollo",
+      "completed": "Completado"
     },
     "cta": {
       "title": "Construyamos Algo Increíble Juntos",

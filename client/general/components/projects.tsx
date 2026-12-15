@@ -138,7 +138,7 @@ export default function Projects() {
                             : "bg-slate-100 text-slate-700"
                         }`}
                       >
-                        {project.status === "Live" ? t("status.live") : project.status === "In Development" ? t("status.inDevelopment") : project.status}
+                        {project.status === "Live" ? t("status.live") : project.status === "In Development" ? t("status.inDevelopment") : project.status === "Completed" ? t("status.completed") : project.status}
                       </div>
                     </div>
 
@@ -255,7 +255,7 @@ export default function Projects() {
                             : "bg-slate-100 text-slate-700"
                         }`}
                       >
-                        {project.status === "Live" ? t("status.live") : project.status === "In Development" ? t("status.inDevelopment") : project.status}
+                        {project.status === "Live" ? t("status.live") : project.status === "In Development" ? t("status.inDevelopment") : project.status === "Completed" ? t("status.completed") : project.status}
                       </div>
                     </div>
 

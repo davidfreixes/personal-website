@@ -1,3 +1,4 @@
+import Seo from "@/client/landing/seo";
 import Hero from "@/client/home/hero";
 import GithubActivity from "@/client/home/github-activity";
 import MiniContact from "@/client/home/mini-contact";
@@ -44,6 +45,7 @@ function HomeContent() {
   
   return (
     <>
+      <Seo page="home" />
       <Header isScrolled={isScrolled} />
       <Hero />
       <div className="bg-gradient-to-br from-white via-[#eef3ff] to-[#e0f2fe]">
@@ -53,26 +55,6 @@ function HomeContent() {
         <MiniProjects />
         <MiniStudies />
         <MiniContact />
-      </div>
-      <div className="group fixed bottom-0 right-6 z-50">
-        <div className="pointer-events-auto max-w-[320px] overflow-hidden transition-[max-height] duration-700 ease-out max-h-[2.8rem] group-hover:max-h-[420px]">
-          <div className="transition-transform duration-1000 ease-out group-hover:translate-y-0">
-            <div
-              className="badge-base LI-profile-badge" 
-              data-locale="es_ES"
-              data-size="medium"
-              data-theme="dark"
-              data-type="HORIZONTAL"
-              data-vanity="david-freixes"
-              data-version="v1"
-            >
-              <a
-                className="badge-base__link LI-simple-link"
-                href="https://es.linkedin.com/in/david-freixes?trk=profile-badge"
-              ></a>
-            </div>
-          </div>
-        </div>
       </div>
       <Footer />
     </>

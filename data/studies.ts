@@ -26,23 +26,23 @@ export const educationByLocale: Record<Locale, Education[]> = {
     {
       institution: "Universitat Oberta de Catalunya",
       degree: "Bachelor's in Computer Engineering",
-      period: "September 2020 - July 2026",
+      period: "September 2020 - Expected before summer 2027",
       status: "In Progress",
       type: "degree",
       description:
         "Comprehensive computer engineering program covering software development, algorithms, databases, and system architecture.",
     },
     {
-      institution: "Universidad UDIMA",
+      institution: "Universidad a Distancia de Madrid (UDIMA)",
       degree: "Master's in Teacher Training for Secondary Education",
-      period: "February 2023 - February 2024",
+      period: "2022 - 2023",
       status: "Completed",
       type: "master",
       description:
         "Master's degree focused on secondary education teaching methodologies and pedagogical approaches.",
     },
     {
-      institution: "Bootcamp Java Web Fullstack Developer",
+      institution: "Fundació Esplai",
       degree: "Java Web Full‑Stack Developer (376h)",
       period: "May 2024 - August 2024",
       status: "Completed",
@@ -66,7 +66,7 @@ export const educationByLocale: Record<Locale, Education[]> = {
         "Specialized program in digital transformation for small and medium enterprises, covering business strategy and technology implementation.",
     },
     {
-      institution: "Universitat de Barcelona",
+      institution: "INEFC - Universitat de Barcelona",
       degree: "Bachelor's in Physical Activity and Sports Sciences",
       period: "September 2017 - June 2021",
       status: "Completed",
@@ -79,23 +79,23 @@ export const educationByLocale: Record<Locale, Education[]> = {
     {
       institution: "Universitat Oberta de Catalunya",
       degree: "Grado en Ingeniería Informática",
-      period: "Septiembre 2020 - Julio 2026",
+      period: "Septiembre 2020 - Previsto antes del verano de 2027",
       status: "In Progress",
       type: "degree",
       description:
         "Programa integral de ingeniería informática que cubre desarrollo de software, algoritmos, bases de datos y arquitectura de sistemas.",
     },
     {
-      institution: "Universidad UDIMA",
+      institution: "Universidad a Distancia de Madrid (UDIMA)",
       degree: "Máster en Formación del Profesorado de Educación Secundaria",
-      period: "Febrero 2023 - Febrero 2024",
+      period: "2022 - 2023",
       status: "Completed",
       type: "master",
       description:
         "Máster centrado en metodologías de enseñanza de educación secundaria y enfoques pedagógicos.",
     },
     {
-      institution: "Bootcamp Java Web Fullstack Developer",
+      institution: "Fundació Esplai",
       degree: "Desarrollador Java Web Full‑Stack (376h)",
       period: "Mayo 2024 - Agosto 2024",
       status: "Completed",
@@ -119,7 +119,7 @@ export const educationByLocale: Record<Locale, Education[]> = {
         "Programa especializado en transformación digital para pequeñas y medianas empresas, cubriendo estrategia empresarial e implementación tecnológica.",
     },
     {
-      institution: "Universitat de Barcelona",
+      institution: "INEFC - Universitat de Barcelona",
       degree: "Grado en Ciencias de la Actividad Física y del Deporte",
       period: "Septiembre 2017 - Junio 2021",
       status: "Completed",
@@ -132,23 +132,23 @@ export const educationByLocale: Record<Locale, Education[]> = {
     {
       institution: "Universitat Oberta de Catalunya",
       degree: "Licence en Ingénierie Informatique",
-      period: "Septembre 2020 - Juillet 2026",
+      period: "Septembre 2020 - Prévu avant l'été 2027",
       status: "In Progress",
       type: "degree",
       description:
         "Programme complet d'ingénierie informatique couvrant le développement logiciel, les algorithmes, les bases de données et l'architecture des systèmes.",
     },
     {
-      institution: "Universidad UDIMA",
+      institution: "Universidad a Distancia de Madrid (UDIMA)",
       degree: "Master en Formation des Enseignants pour l'Enseignement Secondaire",
-      period: "Février 2023 - Février 2024",
+      period: "2022 - 2023",
       status: "Completed",
       type: "master",
       description:
         "Master axé sur les méthodologies d'enseignement de l'éducation secondaire et les approches pédagogiques.",
     },
     {
-      institution: "Bootcamp Java Web Fullstack Developer",
+      institution: "Fundació Esplai",
       degree: "Développeur Java Web Full‑Stack (376h)",
       period: "Mai 2024 - Août 2024",
       status: "Completed",
@@ -172,7 +172,7 @@ export const educationByLocale: Record<Locale, Education[]> = {
         "Programme spécialisé en transformation numérique pour les petites et moyennes entreprises, couvrant la stratégie commerciale et l'implémentation technologique.",
     },
     {
-      institution: "Universitat de Barcelona",
+      institution: "INEFC - Universitat de Barcelona",
       degree: "Licence en Sciences de l'Activité Physique et du Sport",
       period: "Septembre 2017 - Juin 2021",
       status: "Completed",
@@ -185,23 +185,23 @@ export const educationByLocale: Record<Locale, Education[]> = {
     {
       institution: "Universitat Oberta de Catalunya",
       degree: "Bachelor in Informatik",
-      period: "September 2020 - Juli 2026",
+      period: "September 2020 - Voraussichtlich vor Sommer 2027",
       status: "In Progress",
       type: "degree",
       description:
         "Umfassendes Informatikprogramm, das Softwareentwicklung, Algorithmen, Datenbanken und Systemarchitektur abdeckt.",
     },
     {
-      institution: "Universidad UDIMA",
+      institution: "Universidad a Distancia de Madrid (UDIMA)",
       degree: "Master in Lehrerausbildung für Sekundarstufe",
-      period: "Februar 2023 - Februar 2024",
+      period: "2022 - 2023",
       status: "Completed",
       type: "master",
       description:
         "Master-Abschluss mit Fokus auf Methodik des Sekundarschulunterrichts und pädagogischen Ansätzen.",
     },
     {
-      institution: "Bootcamp Java Web Fullstack Developer",
+      institution: "Fundació Esplai",
       degree: "Java Web Full‑Stack Entwickler (376h)",
       period: "Mai 2024 - August 2024",
       status: "Completed",
@@ -225,7 +225,7 @@ export const educationByLocale: Record<Locale, Education[]> = {
         "Spezialisiertes Programm für digitale Transformation kleiner und mittlerer Unternehmen, das Geschäftsstrategie und Technologieimplementierung abdeckt.",
     },
     {
-      institution: "Universitat de Barcelona",
+      institution: "INEFC - Universitat de Barcelona",
       degree: "Bachelor in Sportwissenschaften",
       period: "September 2017 - Juni 2021",
       status: "Completed",

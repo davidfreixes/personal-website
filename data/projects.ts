@@ -24,6 +24,16 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       live: "https://envioxenvio.es",
     },
     {
+      title: "Mandora",
+      description:
+        "Personal project: AI agents that answer small businesses' customers on WhatsApp, web chat, Instagram and phone, and book appointments into their online calendar. Multi-tenant platform plus the company website.",
+      technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "WhatsApp Cloud API", "LLM agents"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/mandora.png",
+      live: "https://mandora.es",
+    },
+    {
       title: "RegalarJuego",
       description:
         "AI-powered board game recommendation platform that helps users find the perfect board game gift in less than 60 seconds using BoardGameGeek data and intelligent matching.",
@@ -152,6 +162,16 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       category: "Full Stack",
       image: "/img/exe.webp",
       live: "https://envioxenvio.es",
+    },
+    {
+      title: "Mandora",
+      description:
+        "Proyecto personal: agentes de IA que atienden a los clientes de pequeños negocios por WhatsApp, chat web, Instagram y teléfono, y reservan citas en su agenda online. Plataforma multi-tenant y web de la empresa.",
+      technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "WhatsApp Cloud API", "LLM agents"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/mandora.png",
+      live: "https://mandora.es",
     },
     {
       title: "RegalarJuego",
@@ -284,6 +304,16 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       live: "https://envioxenvio.es",
     },
     {
+      title: "Mandora",
+      description:
+        "Projet personnel : agents d'IA qui répondent aux clients des petites entreprises sur WhatsApp, chat web, Instagram et par téléphone, et prennent les rendez-vous dans leur agenda en ligne. Plateforme multi-tenant et site de l'entreprise.",
+      technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "WhatsApp Cloud API", "LLM agents"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/mandora.png",
+      live: "https://mandora.es",
+    },
+    {
       title: "RegalarJuego",
       description:
         "Plateforme de recommandation de jeux de société alimentée par l'IA qui aide les utilisateurs à trouver le cadeau de jeu de société parfait en moins de 60 secondes en utilisant les données de BoardGameGeek et un appariement intelligent.",
@@ -313,7 +343,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Supabase",
         "React Query",
       ],
-      status: "In Development",
+      status: "Completed",
       category: "Full Stack",
       image: "/img/promptinity.webp",
       live: "https://promptinity.vercel.app/",
@@ -365,7 +395,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Tailwind CSS",
         "Framer Motion",
       ],
-      status: "Live",
+      status: "Completed",
       category: "Web Development",
       image: "/img/personal-website.webp",
       live: "https://dfreixes.vercel.app/",
@@ -375,7 +405,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       description:
         "Site web d'entreprise pour Stabiaoil avec un design moderne, informations sur l'entreprise et présentation professionnelle.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      status: "In Development",
+      status: "Completed",
       category: "Web Development",
       image: "/img/stabiaoil.webp",
       live: "https://stabiaoil.vercel.app/",
@@ -385,7 +415,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       description:
         "Site web officiel de l'entreprise de courtage de yachts avec un design moderne et fonctionnalité de listage de yachts.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      status: "Live",
+      status: "Completed",
       category: "Web Development",
       image: "/img/myb.webp",
       live: "https://menorcabrokers.com",
@@ -412,6 +442,16 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       category: "Full Stack",
       image: "/img/exe.webp",
       live: "https://envioxenvio.es",
+    },
+    {
+      title: "Mandora",
+      description:
+        "Persönliches Projekt: KI-Agenten, die Kunden kleiner Unternehmen über WhatsApp, Web-Chat, Instagram und Telefon betreuen und Termine im Online-Kalender buchen. Multi-Tenant-Plattform und Firmenwebsite.",
+      technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "WhatsApp Cloud API", "LLM agents"],
+      status: "Live",
+      category: "Full Stack",
+      image: "/img/mandora.png",
+      live: "https://mandora.es",
     },
     {
       title: "RegalarJuego",
@@ -443,7 +483,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Supabase",
         "React Query",
       ],
-      status: "In Development",
+      status: "Completed",
       category: "Full Stack",
       image: "/img/promptinity.webp",
       live: "https://promptinity.vercel.app/",
@@ -495,7 +535,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
         "Tailwind CSS",
         "Framer Motion",
       ],
-      status: "Live",
+      status: "Completed",
       category: "Web Development",
       image: "/img/personal-website.webp",
       live: "https://dfreixes.vercel.app/",
@@ -505,7 +545,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       description:
         "Unternehmens-Website für Stabiaoil mit modernem Design, Unternehmensinformationen und professioneller Präsentation.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      status: "In Development",
+      status: "Completed",
       category: "Web Development",
       image: "/img/stabiaoil.webp",
       live: "https://stabiaoil.vercel.app/",
@@ -515,7 +555,7 @@ export const projectsByLocale: Record<Locale, Project[]> = {
       description:
         "Offizielle Website der Yachtvermittlungsfirma mit modernem Design und Yachtlistungs-Funktionalität.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      status: "Live",
+      status: "Completed",
       category: "Web Development",
       image: "/img/myb.webp",
       live: "https://menorcabrokers.com",

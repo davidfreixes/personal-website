@@ -11,7 +11,8 @@
     "live": "Live",
     "status": {
       "live": "Live",
-      "inDevelopment": "In Development"
+      "inDevelopment": "In Development",
+      "completed": "Completed"
     },
     "cta": {
       "title": "Let's Build Something Amazing Together",

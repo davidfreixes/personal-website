@@ -15,34 +15,12 @@ export default function HomeClient({ children }: { children: React.ReactNode }) 
       setIsScrolled(scrolled);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
-
-  useEffect(() => {
-    if (typeof document === "undefined") {
-      return;
-    }
-
-    const scriptId = "linkedin-badge-script";
-    const existingScript = document.getElementById(scriptId);
-
-    if (existingScript) {
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.id = scriptId;
-    script.src = "https://platform.linkedin.com/badges/js/profile.js";
-    script.async = true;
-    script.defer = true;
-    script.type = "text/javascript";
-
-    document.body.appendChild(script);
   }, []);
 
   return (

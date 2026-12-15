@@ -2,11 +2,11 @@
   "home": {
     "hero": {
       "title": "David Freixes",
-      "subtitle": "Software Developer",
+      "subtitle": "Full Stack Developer",
       "location": "Barcelona, Spain",
       "aboutMe": "About Me",
-      "bio1": "I am a full-stack developer specializing in TypeScript, React, and Next.js. I build modern web applications using GraphQL and design systems such as Shadcn, Mantine, MUI, and Tailwind. I combine a strong product mindset with hands-on engineering experience. I am the developer behind ENVIOxENVIO and the co-founder and technical lead at Menorca Yacht Brokers, where I drive the evolution of their digital platform.",
-      "bio2": "I come from a solid engineering foundation (UOC) and trained as a Java Full-Stack developer. My previous career and a Master's in Teaching strengthen my communication, leadership, and continuous learning skills. My goal: build scalable, usable solutions with real-world impact.",
+      "bio1": "I'm a full-stack developer focused on React, Next.js and TypeScript. I build production web applications, logistics platforms and multi-tenant SaaS products, with GraphQL, REST APIs, authentication and third-party integrations. I spent two years building the ENVIO x ENVIO freight platform, and I'm now working on Mandora, a personal project of AI agents that answer small businesses' customers on WhatsApp, web chat, Instagram and phone.",
+      "bio2": "I'm finishing a Bachelor's in Computer Engineering at the UOC (expected before summer 2027) and trained as a Java full-stack developer. My earlier career in sports and education, plus a Master's in Teaching, shaped how I communicate, lead and keep learning. My goal: build scalable, usable software with real impact.",
       "contact": "Contact",
       "downloadCV": "Download CV"
     },

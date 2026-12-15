@@ -5,51 +5,11 @@ import { motion } from "framer-motion";
 import { Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 
 export default function Home() {
   const t = useTranslations("home.hero");
   const locale = useLocale();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrolled = window.scrollY > 20;
-      setIsScrolled(scrolled);
-
-      // Update active section based on scroll position
-      const sections = [
-        "home",
-        "about",
-        "experience",
-        "projects",
-        "studies",
-        "contact",
-      ];
-      const currentSection = sections.find((section) => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-
-      if (currentSection) {
-        setActiveSection(currentSection);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
   return (
     <>
       {/* Hero Section */}
@@ -224,111 +184,6 @@ export default function Home() {
         </main>
       </section>
 
-      {/* About Section */}
-      {/* <section
-        id="about"
-        className="py-20 bg-gradient-to-br from-slate-50 to-blue-50"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-8">
-                Apasionado por la Innovación
-              </h2>
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <Code className="w-4 h-4 text-blue-600" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                      Desarrollo Full-Stack
-                    </h3>
-                    <p className="text-slate-600">
-                      Experto en tecnologías web modernas, desde frontends con
-                      React hasta backends con Java Spring Boot y bases de
-                      datos.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <Briefcase className="w-4 h-4 text-purple-600" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                      Liderazgo & Coordinación
-                    </h3>
-                    <p className="text-slate-600">
-                      Experiencia liderando equipos técnicos y coordinando
-                      proyectos, desarrollando habilidades de gestión aplicables
-                      al desarrollo de software.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <GraduationCap className="w-4 h-4 text-green-600" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                      Aprendizaje Continuo
-                    </h3>
-                    <p className="text-slate-600">
-                      Siempre explorando nuevas tecnologías y metodologías para
-                      resolver problemas complejos de manera eficiente.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border border-white/30">
-                <h3 className="text-2xl font-bold text-slate-900 mb-6">
-                  Estadísticas Rápidas
-                </h3>
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-600 mb-2">
-                      2+
-                    </div>
-                    <div className="text-slate-600">Años Experiencia</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-purple-600 mb-2">
-                      10+
-                    </div>
-                    <div className="text-slate-600">Proyectos Completados</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-green-600 mb-2">
-                      8+
-                    </div>
-                    <div className="text-slate-600">Tecnologías</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-orange-600 mb-2">
-                      3
-                    </div>
-                    <div className="text-slate-600">Idiomas</div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section> */}
     </>
   );
 }
